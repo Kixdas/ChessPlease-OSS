@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessPlease — Scoresheet</title>
+  <link rel="icon" type="image/png" href="/static/knight-c.png">
+  <link rel="stylesheet" href="/static/review.css?v=play4">
+  <link rel="stylesheet" href="/static/scoresheet.css?v=play4">
+  <script type="module" src="/static/scoresheet.js?v=course1"></script>
+  <link rel="stylesheet" href="/static/appearance.css?v=course1">
+  <script type="module" src="/static/appearance.js"></script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <a class="brand" href="/" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a>
+      <nav class="workspace-nav" aria-label="ChessPlease">
+        <a href="/review">Analyze</a><a href="/scoresheet" aria-current="page">Scoresheet</a>
+      </nav>
+    </header>
+    <header class="sheet-heading">
+      <h1>Enter your scoresheet</h1>
+      <p>Tap the moves from your paper game, then review the moment that mattered.</p>
+    </header>
+    <div class="sheet-layout">
+      <section class="sheet-board-area" aria-label="Move entry board">
+        <div class="sheet-toolbar">
+          <strong id="sheet-turn" aria-live="polite">White to move</strong>
+          <button id="sheet-placeholder" type="button" class="secondary" aria-pressed="false">Mark unknown</button>
+          <button id="sheet-flip" type="button" class="secondary" aria-pressed="false">Flip board</button>
+        </div>
+        <div id="sheet-board" class="board"></div>
+        <p id="sheet-status" role="status"></p>
+      </section>
+      <section class="sheet-card" aria-labelledby="sheet-title">
+        <div class="sheet-toolbar">
+          <h2 id="sheet-title">Scoresheet</h2>
+          <button type="button" id="sheet-undo" class="secondary" disabled>Undo move</button>
+        </div>
+        <div class="sheet-players">
+          <label>White <input id="sheet-white" maxlength="80" placeholder="White player" autocomplete="off"></label>
+          <label>Black <input id="sheet-black" maxlength="80" placeholder="Black player" autocomplete="off"></label>
+        </div>
+        <div class="sheet-moves-scroll">
+          <table class="sheet-moves">
+            <thead><tr><th scope="col">Move</th><th scope="col">White</th><th scope="col">Black</th></tr></thead>
+            <tbody id="sheet-moves"></tbody>
+          </table>
+          <p id="sheet-empty" class="muted">Tap a piece and its destination to enter your first move.</p>
+        </div>
+        <form id="sheet-notation-form" class="sheet-notation">
+          <label for="sheet-notation">Type moves <span class="muted">(optional)</span></label>
+          <div class="sheet-toolbar">
+            <input id="sheet-notation" maxlength="1500" required placeholder="e4 e5 Nf3" autocomplete="off" spellcheck="false">
+            <button type="submit" class="secondary">Add</button>
+          </div>
+        </form>
+        <details id="sheet-gap">
+          <summary>Don’t know this move?</summary>
+          <form id="sheet-gap-form">
+            <label for="sheet-continuation">Enter the moves written immediately after the gap.</label>
+            <textarea id="sheet-continuation" rows="2" maxlength="1500" placeholder="For example, 3. Bb5 a6 4. Ba4" required spellcheck="false"></textarea>
+            <button type="submit" class="secondary">Find legal candidates</button>
+          </form>
+          <p id="sheet-gap-status" role="status"></p>
+          <div id="sheet-candidates" hidden>
+            <label for="sheet-candidate">Possible missing move</label>
+            <select id="sheet-candidate"></select>
+            <p id="sheet-candidate-line" class="muted"></p>
+            <button id="sheet-confirm" type="button">Confirm and add moves</button>
+          </div>
+        </details>
+        <div class="sheet-actions">
+          <button id="sheet-review" type="button" disabled>Open in Review</button>
+          <button id="sheet-export" type="button" class="secondary" disabled>Download PGN</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="sheet-move-menu" aria-labelledby="sheet-edit-title">
+    <h2 id="sheet-edit-title">Move actions</h2>
+    <form method="dialog">
+      <button value="edit">Edit move</button>
+      <button value="delete" class="secondary">Delete move</button>
+      <button value="confirm" id="sheet-confirm-placeholder" class="secondary">Confirm placeholder</button>
+      <button value="cancel" class="secondary">Cancel</button>
+    </form>
+  </dialog>
+</body>
+</html>

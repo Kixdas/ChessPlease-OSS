@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page not found · ChessPlease</title>
+  <link rel="icon" href="/static/knight-c.png">
+  <link rel="stylesheet" href="/static/review.css?v=board-replay">
+  <link rel="stylesheet" href="/static/brand.css">
+  <link rel="stylesheet" href="/static/not-found.css">
+  <script type="module" src="/static/not-found.js"></script>
+</head>
+<body>
+  <header><a href="/" class="brand" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a></header>
+  <main>
+    <section class="lost">
+      <h1><span>404</span>Page not found</h1>
+      <p>Even the best players take a wrong turn.</p>
+      <a class="button home" href="/">Return home <span aria-hidden="true">→</span></a>
+    </section>
+    <article hidden>
+      <div class="match"><div><p id="place"></p><h2 id="title"></h2></div><button class="secondary" id="another">Another game</button></div>
+      <div class="player"><i class="side-dot"></i><strong id="black"></strong></div>
+      <div class="stage">
+        <div class="board" id="position"></div>
+        <div id="impact" aria-hidden="true"><div class="ring"></div><b>??</b></div>
+      </div>
+      <div class="player"><i class="side-dot white"></i><strong id="white"></strong></div>
+      <div class="tools">
+        <strong id="move" aria-live="polite"></strong>
+        <button type="button" class="secondary" id="replay">↻ Replay</button>
+        <div id="steps"></div>
+      </div>
+      <p id="why"></p>
+    </article>
+  </main>
+</body>
+</html>

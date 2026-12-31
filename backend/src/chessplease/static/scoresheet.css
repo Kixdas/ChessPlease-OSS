@@ -1,0 +1,35 @@
+body { background: radial-gradient(ellipse at 72% 5%, #20383c, transparent 52%), var(--background); }
+.sheet-heading { margin-block: 30px 24px; }
+.sheet-heading h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.05em; line-height: 1; }
+.sheet-heading p { margin-top: .75rem; color: var(--muted); }
+.sheet-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(16px, 4vw, 46px); align-items: start; }
+.sheet-card { min-width: 0; display: grid; gap: 16px; padding: clamp(16px, 4vw, 26px); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.sheet-card h2 { font-size: 1.3rem; }
+.sheet-toolbar, .sheet-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet-actions { justify-content: start; flex-wrap: wrap; }
+.sheet-board-area > .sheet-toolbar { margin-bottom: 8px; }
+.sheet-board-area > .sheet-toolbar strong { color: var(--accent); }
+.sheet-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sheet-card label { display: grid; gap: 4px; font-size: .88rem; }
+.sheet-notation label { display: block; margin-bottom: 4px; }
+.sheet-card input, .sheet-card select, .sheet-card textarea { width: 100%; min-width: 0; padding: 9px; background: var(--background); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font: inherit; }
+.sheet-moves-scroll { max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.sheet-moves { width: 100%; table-layout: fixed; text-align: left; border-collapse: collapse; font-size: .9rem; }
+.sheet-moves :is(th, td), #sheet-empty { padding: 6px 10px; }
+.sheet-moves thead { position: sticky; top: 0; background: var(--raised); color: var(--muted); }
+.sheet-moves th:first-child { width: 3.6rem; }
+.sheet-moves tbody tr:nth-child(even) { background: #ffffff08; }
+.sheet-moves tbody tr:last-child { color: var(--accent); }
+#sheet-gap { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+#sheet-gap summary { color: var(--accent); }
+#sheet-gap :is(form, #sheet-candidates) { display: grid; gap: 8px; margin-top: 10px; }
+#sheet-gap button { justify-self: start; }
+#sheet-gap-status:not(:empty), #sheet-status:not(:empty) { margin-top: 8px; font-size: .9rem; }
+@media (max-width: 740px) {
+  .sheet-layout { grid-template-columns: minmax(0, 1fr); }
+  .sheet-heading { margin-top: 18px; }
+}
+
+#sheet-move-menu { max-width: calc(100vw - 28px); }
+#sheet-move-menu form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sheet-moves .text-button { text-align: left; min-height: 30px; padding-inline: 4px; }

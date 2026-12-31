@@ -1,0 +1,912 @@
+[
+  {
+    "title": "The queen can wait",
+    "white": "Donald Byrne",
+    "black": "Bobby Fischer",
+    "event": "Rosenwald Trophy, 1956",
+    "source": "https://en.wikipedia.org/wiki/The_Game_of_the_Century_(chess)",
+    "fen": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+    "line": [
+      {
+        "uci": "g4e6",
+        "san": "Be6"
+      },
+      {
+        "uci": "c5b6",
+        "san": "Bxb6"
+      },
+      {
+        "uci": "e6c4",
+        "san": "Bxc4+"
+      },
+      {
+        "uci": "f1g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "c3e2",
+        "san": "Ne2+"
+      },
+      {
+        "uci": "g1f1",
+        "san": "Kf1"
+      },
+      {
+        "uci": "e2d4",
+        "san": "Nxd4+"
+      },
+      {
+        "uci": "f1g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "d4e2",
+        "san": "Ne2+"
+      },
+      {
+        "uci": "g1f1",
+        "san": "Kf1"
+      },
+      {
+        "uci": "e2c3",
+        "san": "Nc3+"
+      },
+      {
+        "uci": "f1g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "a7b6",
+        "san": "axb6"
+      },
+      {
+        "uci": "a3b4",
+        "san": "Qb4"
+      },
+      {
+        "uci": "a8a4",
+        "san": "Ra4"
+      },
+      {
+        "uci": "b4b6",
+        "san": "Qxb6"
+      },
+      {
+        "uci": "c3d1",
+        "san": "Nxd1"
+      }
+    ],
+    "explanation": "After ...Bxc4+, the knight repeatedly moves out of the bishop’s way, giving discovered checks from c4. The knight takes the d4 pawn along the way. Black then takes the bishop on b6 and attacks the queen with ...Ra4 while the knight on c3 attacks the rook on d1. After Qxb6, ...Nxd1 picks up the rook. This is the continuation played in the game.",
+    "opening_explanation": "After ...Be6, Bxb6 takes the queen but allows ...Bxc4+ and a series of discovered checks. If White plays Qxc3 instead, Black can trade queens and keep the advantage. Here you play the line after White accepts the sacrifice.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Clear the way",
+    "white": "Paul Morphy",
+    "black": "Duke Karl and Count Isouard",
+    "event": "Paris Opera, 1858",
+    "source": "https://en.wikipedia.org/wiki/Opera_Game",
+    "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+    "line": [
+      {
+        "uci": "b5d7",
+        "san": "Bxd7+"
+      },
+      {
+        "uci": "f6d7",
+        "san": "Nxd7"
+      },
+      {
+        "uci": "b3b8",
+        "san": "Qb8+"
+      },
+      {
+        "uci": "d7b8",
+        "san": "Nxb8"
+      },
+      {
+        "uci": "d1d8",
+        "san": "Rd8#"
+      }
+    ],
+    "explanation": "Bxd7+ removes the rook on d7. After the knight recaptures, Qb8+ pulls it off the d-file. The rook lands on d8 with mate, protected by the bishop on g5.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "The first check matters",
+    "white": "Adolf Anderssen",
+    "black": "Jean Dufresne",
+    "event": "Berlin, 1852",
+    "source": "https://en.wikipedia.org/wiki/Evergreen_Game",
+    "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+    "line": [
+      {
+        "uci": "a4d7",
+        "san": "Qxd7+"
+      },
+      {
+        "uci": "e8d7",
+        "san": "Kxd7"
+      },
+      {
+        "uci": "d3f5",
+        "san": "Bf5+"
+      },
+      {
+        "uci": "d7e8",
+        "san": "Ke8"
+      },
+      {
+        "uci": "f5d7",
+        "san": "Bd7+"
+      },
+      {
+        "uci": "e8d8",
+        "san": "Kd8"
+      },
+      {
+        "uci": "f6e7",
+        "san": "fxe7#"
+      }
+    ],
+    "explanation": "Qxd7+ pulls the king onto the d-file. Bf5+ uncovers the rook's check, then Bd7+ drives the king to d8. The pawn takes on e7 with checkmate.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Look past the queen",
+    "white": "Adolf Anderssen",
+    "black": "Lionel Kieseritzky",
+    "event": "London, 1851",
+    "source": "https://en.wikipedia.org/wiki/Immortal_Game",
+    "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+    "line": [
+      {
+        "uci": "f3f6",
+        "san": "Qf6+"
+      },
+      {
+        "uci": "g8f6",
+        "san": "Nxf6"
+      },
+      {
+        "uci": "d6e7",
+        "san": "Be7#"
+      }
+    ],
+    "explanation": "Qf6+ forces the knight away from g8. Be7# uses the knight on d5 to cover e7 while Black's own pieces block the escape squares.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Follow the king",
+    "white": "Edward Lasker",
+    "black": "George Alan Thomas",
+    "event": "London, 1912",
+    "source": "https://en.wikipedia.org/wiki/Edward_Lasker_versus_George_Alan_Thomas",
+    "grade": "brilliant",
+    "opening_explanation": "Qxh7+ pulls the king into range of both knights. Nxf6+ checks with the knight and uncovers the bishop on d3.",
+    "explanation": "The knights and pawns drive the king down the board. Be2+ pushes it toward the corner, Rh2+ sends it to g1, and Kd2# clears e1 for the rook on a1 to give the final discovered check.",
+    "fen": "rn3rk1/pbppq1pp/1p2pb2/4N2Q/3PN3/3B4/PPP2PPP/R3K2R w KQ - 6 11",
+    "line": [
+      {
+        "uci": "h5h7",
+        "san": "Qxh7+"
+      },
+      {
+        "uci": "g8h7",
+        "san": "Kxh7"
+      },
+      {
+        "uci": "e4f6",
+        "san": "Nxf6+"
+      },
+      {
+        "uci": "h7h6",
+        "san": "Kh6"
+      },
+      {
+        "uci": "e5g4",
+        "san": "Neg4+"
+      },
+      {
+        "uci": "h6g5",
+        "san": "Kg5"
+      },
+      {
+        "uci": "h2h4",
+        "san": "h4+"
+      },
+      {
+        "uci": "g5f4",
+        "san": "Kf4"
+      },
+      {
+        "uci": "g2g3",
+        "san": "g3+"
+      },
+      {
+        "uci": "f4f3",
+        "san": "Kf3"
+      },
+      {
+        "uci": "d3e2",
+        "san": "Be2+"
+      },
+      {
+        "uci": "f3g2",
+        "san": "Kg2"
+      },
+      {
+        "uci": "h1h2",
+        "san": "Rh2+"
+      },
+      {
+        "uci": "g2g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "e1d2",
+        "san": "Kd2#"
+      }
+    ]
+  },
+  {
+    "title": "The pawn joins the attack",
+    "white": "José Raúl Capablanca",
+    "black": "Frank Marshall",
+    "event": "New York, 1918",
+    "source": "https://en.wikipedia.org/wiki/Ruy_Lopez#Marshall_Attack",
+    "fen": "5rk1/1P3pp1/R6p/3B4/6P1/2B1rQ2/2K3P1/6q1 w - - 1 36",
+    "line": [
+      {
+        "uci": "d5f7",
+        "san": "Bxf7+"
+      },
+      {
+        "uci": "f8f7",
+        "san": "Rxf7"
+      },
+      {
+        "uci": "b7b8q",
+        "san": "b8=Q+"
+      },
+      {
+        "uci": "g8h7",
+        "san": "Kh7"
+      },
+      {
+        "uci": "a6h6",
+        "san": "Rxh6+"
+      },
+      {
+        "uci": "h7h6",
+        "san": "Kxh6"
+      },
+      {
+        "uci": "b8h8",
+        "san": "Qh8+"
+      },
+      {
+        "uci": "h6g6",
+        "san": "Kg6"
+      },
+      {
+        "uci": "h8h5",
+        "san": "Qh5#"
+      }
+    ],
+    "opening_explanation": "Bxf7+ puts Black in check and draws the rook away from f8. The b-pawn can now promote with check.",
+    "explanation": "After b8=Q+ Kh7, the rook on a6 has a clear line to h6. Rxh6+ makes the king take there. The new queen checks from h8 while the other queen and the g4-pawn cover the escapes. If Black blocks the promotion check with ...Re8 instead, Qxe8+ keeps the attack going.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Two threats before recapturing",
+    "fen": "5k2/Q2b2n1/5p2/3N3P/8/4P3/p1R1q2r/6K1 w - - 0 2",
+    "line": [
+      {
+        "uci": "a7a3",
+        "san": "Qa3+"
+      },
+      {
+        "uci": "f8g8",
+        "san": "Kg8"
+      },
+      {
+        "uci": "d5f6",
+        "san": "Nxf6+"
+      },
+      {
+        "uci": "g8f7",
+        "san": "Kf7"
+      },
+      {
+        "uci": "a3a2",
+        "san": "Qxa2+"
+      },
+      {
+        "uci": "f7f6",
+        "san": "Kxf6"
+      },
+      {
+        "uci": "a2b2",
+        "san": "Qb2+"
+      },
+      {
+        "uci": "f6f7",
+        "san": "Kf7"
+      },
+      {
+        "uci": "c2e2",
+        "san": "Rxe2"
+      }
+    ],
+    "opening_explanation": "If you take the queen now, ...Rxe2 leaves Black’s a-pawn about to promote. Start with a check that puts your queen on the a-file.",
+    "explanation": "From a3 the queen can capture the a2-pawn with check once the knight has pulled the king to f7. Qb2+ forces the king to move again. Only then take on e2, keeping your queen and removing the promotion threat.",
+    "grade": "best"
+  },
+  {
+    "title": "Where the queen can be taken",
+    "white": "Stefan Levitsky",
+    "black": "Frank Marshall",
+    "event": "Breslau, 1912",
+    "source": "https://en.wikipedia.org/wiki/Levitsky_versus_Marshall",
+    "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+    "line": [
+      {
+        "uci": "c3g3",
+        "san": "Qg3"
+      },
+      {
+        "uci": "f2g3",
+        "san": "fxg3"
+      },
+      {
+        "uci": "d4e2",
+        "san": "Ne2+"
+      },
+      {
+        "uci": "g1h1",
+        "san": "Kh1"
+      },
+      {
+        "uci": "f8f1",
+        "san": "Rxf1#"
+      }
+    ],
+    "opening_explanation": "The move puts the queen where three white pieces can take it. Calculate what changes on the f-file and h-file after either pawn captures.",
+    "explanation": "If the f-pawn takes, ...Ne2+ drives the king to h1 and White’s rook falls with mate on f1. If the h-pawn takes, ...Ne2+ Kh2 Rh6# uses the open h-file. On Qxg3, ...Ne2+ forks the king and queen, keeping Black’s extra knight. White resigned before playing a reply in the game.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Open the rook’s road",
+    "white": "Louis Paulsen",
+    "black": "Paul Morphy",
+    "event": "New York, 1857",
+    "source": "https://en.wikipedia.org/wiki/Paul_Morphy",
+    "fen": "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17",
+    "line": [
+      {
+        "uci": "d3f3",
+        "san": "Qxf3"
+      },
+      {
+        "uci": "g2f3",
+        "san": "gxf3"
+      },
+      {
+        "uci": "e6g6",
+        "san": "Rg6+"
+      },
+      {
+        "uci": "g1h1",
+        "san": "Kh1"
+      },
+      {
+        "uci": "d7h3",
+        "san": "Bh3"
+      },
+      {
+        "uci": "f1d1",
+        "san": "Rd1"
+      },
+      {
+        "uci": "h3g2",
+        "san": "Bg2+"
+      },
+      {
+        "uci": "h1g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "g2f3",
+        "san": "Bxf3+"
+      },
+      {
+        "uci": "g1f1",
+        "san": "Kf1"
+      },
+      {
+        "uci": "f3g2",
+        "san": "Bg2+"
+      },
+      {
+        "uci": "f1g1",
+        "san": "Kg1"
+      },
+      {
+        "uci": "g2h3",
+        "san": "Bh3+"
+      },
+      {
+        "uci": "g1h1",
+        "san": "Kh1"
+      },
+      {
+        "uci": "b6f2",
+        "san": "Bxf2"
+      },
+      {
+        "uci": "a6f1",
+        "san": "Qf1"
+      },
+      {
+        "uci": "h3f1",
+        "san": "Bxf1"
+      }
+    ],
+    "opening_explanation": "If the g-pawn takes on f3, it opens the g-file all the way to the white king. The rook on e6 can swing across with check.",
+    "explanation": "After ...Rg6+ and ...Bh3, the bishop can use g2 to check from one side and then uncover the rook on the g-file from the other. The bishops and rook keep the king tied to the corner. After ...Bxf2 Black threatens ...Bg2#. White tries Qf1 to cover g2, and the bishop on h3 takes the queen.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "The last pawn in the way",
+    "white": "Emanuel Lasker",
+    "black": "Johann Bauer",
+    "event": "Amsterdam, 1889",
+    "source": "https://en.wikipedia.org/wiki/Lasker_versus_Bauer,_Amsterdam,_1889",
+    "fen": "r4rk1/1b2bpp1/ppq1p3/2ppB2Q/5P2/1P2P3/P1PP2PP/R4RK1 w - - 1 17",
+    "line": [
+      {
+        "uci": "e5g7",
+        "san": "Bxg7"
+      },
+      {
+        "uci": "g8g7",
+        "san": "Kxg7"
+      },
+      {
+        "uci": "h5g4",
+        "san": "Qg4+"
+      },
+      {
+        "uci": "g7h7",
+        "san": "Kh7"
+      },
+      {
+        "uci": "f1f3",
+        "san": "Rf3"
+      },
+      {
+        "uci": "e6e5",
+        "san": "e5"
+      },
+      {
+        "uci": "f3h3",
+        "san": "Rh3+"
+      },
+      {
+        "uci": "c6h6",
+        "san": "Qh6"
+      },
+      {
+        "uci": "h3h6",
+        "san": "Rxh6+"
+      },
+      {
+        "uci": "h7h6",
+        "san": "Kxh6"
+      },
+      {
+        "uci": "g4d7",
+        "san": "Qd7"
+      },
+      {
+        "uci": "f8e8",
+        "san": "Rfe8"
+      },
+      {
+        "uci": "d7b7",
+        "san": "Qxb7"
+      }
+    ],
+    "opening_explanation": "The second bishop removes g7, the pawn that prevents the queen from checking down the g-file.",
+    "explanation": "The rook lift to f3 sends the rook to h3 with check, forcing Black in this line to give up the queen for the rook. Qd7 then attacks both bishops. After ...Rfe8, the queen takes on b7 and White comes away with a material advantage.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Get the knight out of the way",
+    "fen": "2k5/1p6/2N5/n3P1b1/1pQ4P/1B6/2r1q3/6K1 w - - 0 2",
+    "line": [
+      {
+        "uci": "c4e6",
+        "san": "Qe6+"
+      },
+      {
+        "uci": "c8c7",
+        "san": "Kc7"
+      },
+      {
+        "uci": "e6d6",
+        "san": "Qd6+"
+      },
+      {
+        "uci": "c7b6",
+        "san": "Kb6"
+      },
+      {
+        "uci": "c6d4",
+        "san": "Nd4+"
+      },
+      {
+        "uci": "a5c6",
+        "san": "Nc6"
+      },
+      {
+        "uci": "d4e2",
+        "san": "Nxe2"
+      }
+    ],
+    "opening_explanation": "The queen on e2 can wait. Look for checks that move your queen into a useful place and get your knight closer to e2.",
+    "explanation": "A check from e6 and then d6 drives Black’s king to b6. Nd4+ clears c6, opening the queen’s check along the sixth rank and putting the knight one jump from e2. After the block on c6, Nxe2 wins the queen without trading your own.",
+    "grade": "best"
+  },
+  {
+    "title": "Keep the king on the run",
+    "white": "Wilhelm Steinitz",
+    "black": "Curt von Bardeleben",
+    "event": "Hastings, 1895",
+    "source": "https://en.wikipedia.org/wiki/Steinitz_versus_Von_Bardeleben",
+    "fen": "r1r4k/pp1q2R1/5pp1/3p2N1/6Q1/8/PP3PPP/2R3K1 w - - 3 27",
+    "line": [
+      {
+        "uci": "g4h4",
+        "san": "Qh4+"
+      },
+      {
+        "uci": "h8g7",
+        "san": "Kxg7"
+      },
+      {
+        "uci": "h4h7",
+        "san": "Qh7+"
+      },
+      {
+        "uci": "g7f8",
+        "san": "Kf8"
+      },
+      {
+        "uci": "h7h8",
+        "san": "Qh8+"
+      },
+      {
+        "uci": "f8e7",
+        "san": "Ke7"
+      },
+      {
+        "uci": "h8g7",
+        "san": "Qg7+"
+      },
+      {
+        "uci": "e7e8",
+        "san": "Ke8"
+      },
+      {
+        "uci": "g7g8",
+        "san": "Qg8+"
+      },
+      {
+        "uci": "e8e7",
+        "san": "Ke7"
+      },
+      {
+        "uci": "g8f7",
+        "san": "Qf7+"
+      },
+      {
+        "uci": "e7d8",
+        "san": "Kd8"
+      },
+      {
+        "uci": "f7f8",
+        "san": "Qf8+"
+      },
+      {
+        "uci": "d7e8",
+        "san": "Qe8"
+      },
+      {
+        "uci": "g5f7",
+        "san": "Nf7+"
+      },
+      {
+        "uci": "d8d7",
+        "san": "Kd7"
+      },
+      {
+        "uci": "f8d6",
+        "san": "Qd6#"
+      }
+    ],
+    "opening_explanation": "If the king takes the rook, the queen can check on h7. Keep the king exposed and watch when the knight can join with tempo.",
+    "explanation": "Black’s queen and rook threaten along the c-file, so each white move keeps giving check. Qf8+ forces the queen to e8 in this line. Nf7+ then brings the knight in to protect d6, and Qd6# finishes. This is a mating continuation after von Bardeleben left the board.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "A quiet move in a king hunt",
+    "white": "John William Schulten",
+    "black": "Paul Morphy",
+    "event": "New York, 1857",
+    "source": "https://en.wikipedia.org/wiki/Paul_Morphy",
+    "fen": "r2q2k1/pp3ppp/8/8/2Pn1Pn1/3P4/P1PBb1PP/RQ4KR b - - 3 17",
+    "line": [
+      {
+        "uci": "d4f3",
+        "san": "Nf3+"
+      },
+      {
+        "uci": "g2f3",
+        "san": "gxf3"
+      },
+      {
+        "uci": "d8d4",
+        "san": "Qd4+"
+      },
+      {
+        "uci": "g1g2",
+        "san": "Kg2"
+      },
+      {
+        "uci": "d4f2",
+        "san": "Qf2+"
+      },
+      {
+        "uci": "g2h3",
+        "san": "Kh3"
+      },
+      {
+        "uci": "f2f3",
+        "san": "Qxf3+"
+      },
+      {
+        "uci": "h3h4",
+        "san": "Kh4"
+      },
+      {
+        "uci": "g4f2",
+        "san": "Nf2"
+      },
+      {
+        "uci": "h1g1",
+        "san": "Rg1"
+      },
+      {
+        "uci": "f3h3",
+        "san": "Qh3+"
+      },
+      {
+        "uci": "h4g5",
+        "san": "Kg5"
+      },
+      {
+        "uci": "f7f6",
+        "san": "f6#"
+      }
+    ],
+    "opening_explanation": "The knight sacrifice deflects the g-pawn and gives the queen access to d4. Count where the king can go after the first two checks.",
+    "explanation": "After ...Qxf3+, the king lands on h4. In the game Morphy played the quiet ...Nf2, taking away h3 and defending it for the queen. ...Qh3+ sends the king to g5, where the f-pawn gives the final check. The queen controls h4 and g4, and the g7-pawn protects f6.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Trade the order of the captures",
+    "fen": "1k6/7p/1N6/2pr2Q1/2nb1q2/8/P1RP4/2K5 w - - 0 2",
+    "line": [
+      {
+        "uci": "g5f4",
+        "san": "Qxf4+"
+      },
+      {
+        "uci": "d4e5",
+        "san": "Be5"
+      },
+      {
+        "uci": "f4f8",
+        "san": "Qf8+"
+      },
+      {
+        "uci": "b8b7",
+        "san": "Kb7"
+      },
+      {
+        "uci": "b6d5",
+        "san": "Nxd5"
+      }
+    ],
+    "opening_explanation": "If White starts with Rxc4, ...Qf1+ gives Black the initiative. Take on f4 with check so Black has to deal with the king first.",
+    "explanation": "After the bishop blocks on e5, Qf8+ sends the king to b7. Only then does the knight take the loose rook on d5. The two checks give Black no chance to move the rook or counterattack with the queen.",
+    "grade": "best"
+  },
+  {
+    "title": "Stop the pawn before it moves",
+    "white": "Bobby Fischer",
+    "black": "Pal Benko",
+    "event": "U.S. Championship, 1963",
+    "source": "https://en.wikipedia.org/wiki/Bobby_Fischer#U.S._Championships",
+    "fen": "r3qr1k/pp3pbp/2pn4/7Q/3pP3/2NB3P/PPP3P1/R4RK1 w - - 0 19",
+    "line": [
+      {
+        "uci": "f1f6",
+        "san": "Rf6"
+      },
+      {
+        "uci": "h8g8",
+        "san": "Kg8"
+      },
+      {
+        "uci": "e4e5",
+        "san": "e5"
+      },
+      {
+        "uci": "h7h6",
+        "san": "h6"
+      },
+      {
+        "uci": "c3e2",
+        "san": "Ne2"
+      },
+      {
+        "uci": "c6c5",
+        "san": "c5"
+      },
+      {
+        "uci": "f6d6",
+        "san": "Rxd6"
+      },
+      {
+        "uci": "c5c4",
+        "san": "c4"
+      },
+      {
+        "uci": "d3c4",
+        "san": "Bxc4"
+      }
+    ],
+    "opening_explanation": "The rook stops ...f5, a defense to the mating threat White intends to create with e5. If ...Bxf6, e5 opens the bishop’s line to h7.",
+    "explanation": "In the continuation after ...Kg8 and e5, ...h6 prevents a quick mate but leaves the knight on d6 attacked by the rook. Ne2 saves White’s knight from the d4-pawn, and the rook can take on d6. Fischer’s opponent resigned after Ne2. The final four plies show how White can collect the piece and the c-pawn.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "A pawn breaks the king’s cover",
+    "white": "Garry Kasparov",
+    "black": "Veselin Topalov",
+    "event": "Wijk aan Zee, 1999",
+    "source": "https://en.wikipedia.org/wiki/Kasparov%27s_Immortal",
+    "fen": "3r3r/1R3p1p/p4Qp1/1p6/1Pq5/k4PPB/2P4P/1K6 w - - 0 32",
+    "line": [
+      {
+        "uci": "f6a6",
+        "san": "Qxa6+"
+      },
+      {
+        "uci": "a3b4",
+        "san": "Kxb4"
+      },
+      {
+        "uci": "c2c3",
+        "san": "c3+"
+      },
+      {
+        "uci": "b4c3",
+        "san": "Kxc3"
+      },
+      {
+        "uci": "a6a1",
+        "san": "Qa1+"
+      },
+      {
+        "uci": "c3d2",
+        "san": "Kd2"
+      },
+      {
+        "uci": "a1b2",
+        "san": "Qb2+"
+      },
+      {
+        "uci": "d2d1",
+        "san": "Kd1"
+      },
+      {
+        "uci": "h3f1",
+        "san": "Bf1"
+      },
+      {
+        "uci": "d8d2",
+        "san": "Rd2"
+      },
+      {
+        "uci": "b7d7",
+        "san": "Rd7"
+      },
+      {
+        "uci": "d2d7",
+        "san": "Rxd7"
+      },
+      {
+        "uci": "f1c4",
+        "san": "Bxc4"
+      },
+      {
+        "uci": "b5c4",
+        "san": "bxc4"
+      },
+      {
+        "uci": "b2h8",
+        "san": "Qxh8"
+      }
+    ],
+    "opening_explanation": "Black’s king is far from home. After Qxa6+ and ...Kxb4, a pawn can give check and open a route for your queen to a1.",
+    "explanation": "The queen and rook checks drive the king to d1. Bf1 stops the king from slipping to e2, and Rd7 piles pressure on d2. In the game the rooks came off, the queen on c4 was captured, and Qxh8 won Black’s remaining rook.",
+    "grade": "brilliant"
+  },
+  {
+    "title": "Promote before the other pawn",
+    "fen": "6k1/2P1pnB1/6r1/2q4P/3Q4/2R5/4b2p/2K5 w - - 0 2",
+    "line": [
+      {
+        "uci": "c7c8q",
+        "san": "c8=Q+"
+      },
+      {
+        "uci": "c5c8",
+        "san": "Qxc8"
+      },
+      {
+        "uci": "c3c8",
+        "san": "Rxc8+"
+      },
+      {
+        "uci": "g8h7",
+        "san": "Kh7"
+      },
+      {
+        "uci": "h5g6",
+        "san": "hxg6+"
+      },
+      {
+        "uci": "h7g6",
+        "san": "Kxg6"
+      },
+      {
+        "uci": "d4e4",
+        "san": "Qe4+"
+      },
+      {
+        "uci": "g6g5",
+        "san": "Kg5"
+      },
+      {
+        "uci": "e4g2",
+        "san": "Qg2+"
+      },
+      {
+        "uci": "g5f5",
+        "san": "Kf5"
+      },
+      {
+        "uci": "g2h2",
+        "san": "Qxh2"
+      }
+    ],
+    "opening_explanation": "Black’s h2-pawn is ready to promote. Use your own passed pawn to gain time by checking.",
+    "explanation": "With ...Qxc8, Black gives up its queen after Rxc8+. Taking on g6 removes the rook and draws the king out. Qe4+ and Qg2+ keep Black busy until Qxh2 takes away the last promotion threat.",
+    "grade": "best"
+  }
+]

@@ -1,0 +1,71 @@
+:root { --background:#101c29; --panel:#192b3d; --raised:#223b50; --line:#344e63; --accent:#85efd0; --muted:#b1c6d8; }
+body[data-workspace] { min-height:100vh; background:radial-gradient(ellipse at 18% 0%,#20455470,transparent 48%),radial-gradient(ellipse at 98% 30%,#38316a45,transparent 46%),#101b28; background-attachment:fixed; }
+.page-heading { border-bottom-color:#89b7ce38; }
+.page-heading .workspace-nav a { border-radius:20px; font-weight:600; }
+.page-heading .workspace-nav a[aria-current] { background:#214947; color:#98ffe0; box-shadow:inset 0 0 0 1px #78eac442; }
+button:not(.board-square,.text-button,.board-tool,.choice),.button { border-radius:10px; }
+.bot-card,.coach-card,.lesson-card,.analysis-panel,.daily-plan,.dashboard-practice,.coach-report-header,.account-settings-page,.review-settings {
+  border-radius:18px; background:linear-gradient(140deg,#21394b,#192a3c 65%); box-shadow:0 12px 34px #06101a33,inset 0 1px #c5e8ff0c;
+}
+#coach-board,#board { box-shadow:0 12px 34px #030c1990,0 0 0 1px #d3f4ff29; }
+.bot-card h2,.coach-card h3 { display:flex; gap:10px; align-items:center; }
+.bot-card h2::before,.coach-card h3::before { content:""; width:5px; height:1em; border-radius:4px; background:linear-gradient(#82f4cf,#7399ff); }
+#bot-resign { color:#ffc0ba; border-color:#985757; }
+#resign-confirm [value=resign] { background:#ffaba2; color:#301011; }
+.native-value, .native-value[hidden] + .switches { display:none!important; }
+.switches { display:inline-flex; gap:4px; flex-wrap:wrap; align-items:center; min-width:0; max-width:100%; }
+.switches button,[data-studio] fieldset button { color:var(--muted); background:#122334; border:1px solid var(--line); padding:7px 10px; font-size:.82rem; }
+.switches button[aria-pressed=true],[data-studio] fieldset button[aria-pressed=true] { background:#204746; color:var(--accent); border-color:var(--accent); }
+.switches input { min-width:0; width:65%; flex:1; accent-color:var(--accent); }
+.switches output { color:var(--accent); font-weight:bold; font-size:.95rem; }
+.settings-header,.settings-sections { flex-wrap:wrap; gap:8px; }
+#account-board:not([hidden]) ~ #edit-coaching { display:none; }
+[data-studio] { display:grid; grid-template-columns:minmax(100px,34%) 1fr; gap:16px; align-items:start; margin-block:12px; }
+[data-studio] .board { width:100%; margin-top:8px; }
+[data-studio] fieldset { display:flex; flex-wrap:wrap; min-width:0; padding:0; margin:0 0 12px; border:none; gap:5px; }
+[data-studio] legend { padding:0; margin:0 0 6px; font-size:.88rem; font-weight:650; }
+[data-studio] button[data-theme]::before { content:""; display:inline-block; vertical-align:middle; margin-right:6px; width:18px; height:18px; border-radius:5px; background:conic-gradient(var(--board-light) 25%,var(--board-dark) 0 50%,var(--board-light) 0 75%,var(--board-dark) 0); }
+button[data-theme=slate] { --board-light:#dde1db; --board-dark:#7b919b; }
+#guide { width:min(92vw,460px); border:1px solid #44647a; border-radius:22px; padding:22px; color:var(--ink); background:linear-gradient(145deg,#21394e,#121e30); box-shadow:0 25px 90px #010915cc; }
+#guide::backdrop { background:#06111ec4; backdrop-filter:blur(6px); }
+.guide-top { display:flex; align-items:center; justify-content:space-between; }
+#guide-count { color:var(--accent); font-size:.77rem; font-weight:750; letter-spacing:.08em; }
+.guide-track { height:4px; background:var(--line); border-radius:4px; margin:12px 0; }
+.guide-track div { height:100%; background:linear-gradient(90deg,#8a9bff,var(--accent)); border-radius:4px; }
+.guide-scene { display:grid; place-items:center; margin:18px 0; padding:14px; border-radius:14px; background:radial-gradient(ellipse at top,#39736e,#101e32); }
+.guide-scene .board { width:min(52vw,28dvh,200px); box-shadow:0 8px 25px #06121c66; }
+#guide-title { font-size:1.6rem; letter-spacing:-.03em; }
+#guide-text { color:#cae0ee; min-height:5em; margin-block:10px; }
+#guide-next { min-width:100px; }
+#guide .bot-row { margin:0; }
+@media(max-width:580px) {
+  [data-studio] { grid-template-columns:minmax(0,1fr); gap:10px; }
+  [data-studio] .board { width:min(44vw,160px); margin:auto; }
+  .settings-header h2 { width:100%; }
+  .account-content { padding-inline:10px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .page-heading a,.bot-card button,.switches button,.lesson-card,[data-studio] button,.guide-track div { transition:transform .2s ease,background-color .2s,color .2s,border-color .2s,width .35s; }
+  .page-heading a:hover,.bot-card button:enabled:hover,.lesson-card:hover,[data-studio] button:hover { transform:translateY(-2px); }
+  #guide[open],.coach-modal[open],#bot-result[open],.review-settings[open],#coach-match:not([hidden]),#lessons-page:not([hidden]),#account-settings:not([hidden]),#workspace:not([hidden]) { animation:surface-in .35s cubic-bezier(.2,.7,.3,1); }
+  #coach-profile .coach-card.report-visible { animation:surface-in .55s cubic-bezier(.2,.7,.3,1); }
+  #coach-profile .coach-record.entered { animation:record-in .8s ease-out; }
+  #coach-profile .rating-trend.entered > * { animation:stats-grow .6s cubic-bezier(.2,.7,.3,1) both; transform-origin:bottom; }
+  #coach-profile .rating-trend.entered > :nth-child(3n) { animation-delay:.12s; }
+  #coach-profile .rating-trend.entered > :nth-child(3n+2) { animation-delay:.06s; }
+  #coach-profile .rating-trend span:hover { background:#ffcc87; }
+}
+@keyframes surface-in { from { opacity:.15; translate:0 16px; } }
+@keyframes record-in { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+#account-board .check { grid-column:1/-1; border-top:1px solid var(--line); padding-top:12px; }
+#account-board small { display:block; color:var(--muted); margin-top:4px; }
+@media(max-width:580px) {
+  .page-heading > .workspace-nav { width:100%; display:grid; grid-template-columns:repeat(4,auto); gap:5px 0; justify-content:space-between; }
+  .page-heading > .workspace-nav a { padding:6px 4px; text-align:center; font-size:.8rem; }
+  .page-heading > .workspace-nav small { display:none; }
+  .bot-card .bot-row { gap:6px; }
+  .bot-card .bot-row button { padding:8px; }
+}

@@ -1,0 +1,647 @@
+[
+  {
+    "id": "early-queen",
+    "title": "Develop with tempo against an early queen",
+    "concept": "tempo",
+    "category": "opening",
+    "minutes": 6,
+    "theory": "An early queen move can create a real threat. Answer the threat with a useful move, then use the time gained to develop or fight for the center.",
+    "conditions": [
+      "What can the queen on h5 take right now?",
+      "Is there another white piece helping it attack f7?",
+      "Can you defend e5 and develop a piece in one move?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+        "prompt": "Separate the immediate threat from the threat that might come next.",
+        "line": [],
+        "explanation": "The queen on h5 attacks e5. It also points toward f7, but White needs another piece to threaten mate there. Can you protect e5 and develop a piece at the same time?"
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+        "prompt": "Develop the knight and see how the queen reacts after the bishop comes out.",
+        "line": [
+          "b8c6",
+          "f1c4",
+          "g7g6",
+          "h5f3",
+          "g8f6"
+        ],
+        "explanation": "Nc6 protects e5. Once Bc4 joins the attack, ...g6 breaks the queen’s route to f7 and attacks h5. Qf3 renews the threat, so ...Nf6 blocks the queen’s line and develops another piece.",
+        "replies": [
+          {
+            "line": [
+              "b8c6",
+              "f1c4",
+              "g7g6",
+              "h5d1",
+              "g8f6"
+            ],
+            "explanation": "After Qd1, Black can develop with Nf6. If White plays d3, Bg7 prepares castling."
+          },
+          {
+            "line": [
+              "b8c6",
+              "f1c4",
+              "g7g6",
+              "h5e2",
+              "c6d4"
+            ],
+            "explanation": "On e2 the queen is attacked by ...Nd4. Before jumping, check that the knight is supported and that White no longer has the same attack on f7."
+          }
+        ],
+        "illustrations": [
+          [
+            "b8c6",
+            "f1c4",
+            "g7g6",
+            "h5d1",
+            "g8f6",
+            "d2d3",
+            "f8g7"
+          ]
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+        "prompt": "The queen moved. What did White’s last move actually threaten?",
+        "line": [],
+        "explanation": "The f3 queen and c4 bishop both target f7 again. ...Nf6 develops while interrupting the queen’s line. The rule is to answer the concrete threat first. Attacking a queen is only useful if it leaves you safe."
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+        "prompt": "Which knight development answers the attack on e5?",
+        "line": [
+          "b8c6",
+          "f1c4",
+          "g7g6"
+        ],
+        "explanation": "...Nc6 develops and covers e5. Compare it with ...Nf6, which attacks the queen but gives it a pawn with check.",
+        "choices": [
+          {
+            "uci": "g8f6",
+            "explanation": "The queen takes e5 with check. Defending the pawn matters more than hitting h5 when the queen can escape by capturing."
+          },
+          {
+            "uci": "b8c6",
+            "explanation": "The c6 knight guards e5, so Qxe5+ would lose the queen to ...Nxe5. You develop without conceding the pawn."
+          }
+        ],
+        "replies": [
+          {
+            "line": [
+              "g8f6",
+              "h5e5",
+              "f8e7"
+            ],
+            "explanation": "The queen takes the pawn with check, so Black must spend a move answering it."
+          }
+        ],
+        "illustrations": [
+          [
+            "b8c6",
+            "h5e5",
+            "c6e5"
+          ]
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+        "prompt": "Develop the b1 knight with an attack. After the queen moves away, stake a claim in the center and develop your other knight.",
+        "line": [
+          "b1c3",
+          "d5a5",
+          "d2d4",
+          "g8f6",
+          "g1f3"
+        ],
+        "explanation": "Nc3 makes the queen move. After ...Qa5, d4 occupies the center and Nf3 brings a second piece into the game. You invested the extra time in useful moves instead of following the queen around."
+      },
+      {
+        "kind": "example",
+        "fen": "r1b1kbnr/pppp1ppp/2n2q2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+        "prompt": "Find the threats after the developed knight jumps into d5.",
+        "line": [
+          "c3d5",
+          "f6d8",
+          "d2d4",
+          "d7d6",
+          "f1b5"
+        ],
+        "explanation": "Nd5 attacks f6 and c7. Returning to d8 guards c7 with the queen. Moving to g6 drops the c7 fork against the king and a8 rook. Check what the queen’s retreat stops before deciding whether the fork is still available.",
+        "replies": [
+          {
+            "line": [
+              "c3d5",
+              "f6g6",
+              "d5c7",
+              "e8d8",
+              "c7a8"
+            ],
+            "explanation": "After ...Qg6 the queen no longer guards c7. Nxc7+ wins the a8 rook in this line. Before leaving the knight in the corner, check Black’s counterplay on e4."
+          },
+          {
+            "line": [
+              "c3d5",
+              "f6d6",
+              "f1c4",
+              "g8e7",
+              "e1g1"
+            ],
+            "explanation": "...Qd6 also covers c7. Bc4 and castling develop with a safe king while the queen stays exposed."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1b1kbnr/pppp1ppp/2n2q2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+        "prompt": "Play the d5 tempo. Against the retreat to d8, open the center with your d-pawn, develop the bishop to pin c6, and castle when Black breaks the pin.",
+        "line": [
+          "c3d5",
+          "f6d8",
+          "d2d4",
+          "d7d6",
+          "f1b5",
+          "c8d7",
+          "e1g1"
+        ],
+        "explanation": "Nd5 makes Black spend a turn retreating. d4 challenges the center. Bb5 gets the bishop off its starting square with a pin, and after ...Bd7, castling finishes the job. Each useful move is worth more than another queen chase."
+      }
+    ]
+  },
+  {
+    "id": "bishop-pair",
+    "title": "Keep the bishop pair and open the board",
+    "concept": null,
+    "category": "middlegame",
+    "minutes": 7,
+    "theory": "A light-squared and a dark-squared bishop complement each other. Before keeping or giving up the pair, identify the pawn break that will give them real work.",
+    "conditions": [
+      "After the trade, which side keeps a bishop of each color?",
+      "Will the center open soon? Look at the pawns on c4 and d5.",
+      "Which diagonals would open for each bishop after the pawn trade?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PPQ2PPP/2R1KB1R b K - 1 8",
+        "prompt": "Count what remains after an equal exchange, then look at the pawn structure.",
+        "line": [],
+        "explanation": "Both players have two bishops here. On a closed board, the knight may be just as useful. An exchange can be attractive when your two bishops will get open diagonals later. Ask which pawns are likely to trade before you commit to preserving the pair."
+      },
+      {
+        "kind": "example",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PPQ2PPP/2R1KB1R b K - 1 8",
+        "prompt": "Watch Black gain the bishop pair without changing the material balance.",
+        "line": [
+          "h7h6",
+          "g5f4",
+          "f6h5",
+          "f4g3",
+          "h5g3",
+          "h2g3",
+          "e7d6"
+        ],
+        "explanation": "...h6 asks the bishop on g5 what it wants to do. In the Bf4 line, ...Nh5 and ...Nxg3 trade a knight for the dark-squared bishop. Black has both bishops and can activate the one on e7 with ...Bd6.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "g5h4",
+              "d5c4",
+              "f1c4",
+              "f6d5"
+            ],
+            "explanation": "Bh4 keeps the bishop out of the same exchange. Black can change plans, clear the center and offer a knight on d5. The bishop pair is a possibility, not something ...h6 guarantees."
+          },
+          {
+            "line": [
+              "h7h6",
+              "g5f6",
+              "d7f6",
+              "f1d3"
+            ],
+            "explanation": "White can choose to trade the bishop for a knight immediately. After ...Nxf6 Black’s bishop pair is intact, but White has a healthy center and no material deficit."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "r1bq1rk1/pp1n1pp1/2pbp2p/3p4/2PP4/2N1PNP1/PPQ2PP1/2R1KB1R w K - 1 12",
+        "prompt": "Getting the pair is step one. Look for the break after White challenges the center.",
+        "line": [
+          "e3e4",
+          "e6e5"
+        ],
+        "explanation": "After White plays e4, ...e5 is one way to contest the center before White rolls forward. Black’s bishop on d6 now works on both sides of the board. The c8 bishop is still blocked, so future development or a pawn trade matters more than owning the pair on paper."
+      },
+      {
+        "kind": "choice",
+        "fen": "6k1/5ppp/5n2/3b4/2B5/2N5/1B3PPP/6K1 w - - 0 1",
+        "prompt": "Both captures trade a minor piece. Which capture keeps White’s bishop pair?",
+        "line": [
+          "c3d5",
+          "f6d5"
+        ],
+        "explanation": "Use the knight on c3. Black can recapture with the knight, and White retains a bishop on each color.",
+        "choices": [
+          {
+            "uci": "c4d5",
+            "explanation": "This bishop capture also trades pieces, but White gives up the light-squared bishop. After ...Nxd5 the remaining minor pieces are a bishop and a knight."
+          },
+          {
+            "uci": "c3d5",
+            "explanation": "This swaps the knight for Black’s bishop, leaving White’s two bishops against a knight. Consider which diagonal each bishop can use next."
+          }
+        ],
+        "replies": [
+          {
+            "line": [
+              "c4d5",
+              "f6d5"
+            ],
+            "explanation": "The recapture leaves one bishop and one knight rather than the two bishops."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "rnb1k1nr/ppq2ppp/4p3/2ppP3/3P4/P1P5/2P2PPP/R1BQKBNR w KQkq - 1 7",
+        "prompt": "Watch White make squares for both bishops instead of trying to repair every pawn.",
+        "line": [
+          "a3a4",
+          "g8e7",
+          "g1f3",
+          "b7b6",
+          "f1b5",
+          "c8d7",
+          "e1g1"
+        ],
+        "explanation": "a4 clears a3 as a possible diagonal for the c1 bishop. After ...Ne7, Nf3 develops and after ...b6 the light-squared bishop can come out with check. The bishops offset some structural drawbacks only if White actually activates them.",
+        "replies": [
+          {
+            "line": [
+              "a3a4",
+              "b8c6",
+              "g1f3",
+              "g8e7",
+              "f1d3"
+            ],
+            "explanation": "With the knight on c6, the bishop on f1 can develop to d3 and look toward h7. White keeps the pair without having to force the same bishop check."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2N1PN2/PPQ2PPP/2R1KB1R b K - 1 8",
+        "prompt": "As Black, ask the g5 bishop to decide. Against Bf4, attack it again with your knight and make the exchange on g3.",
+        "line": [
+          "h7h6",
+          "g5f4",
+          "f6h5",
+          "f4g3",
+          "h5g3"
+        ],
+        "explanation": "...h6 and ...Nh5 maneuver a knight into an exchange for the bishop. Once it reaches g3, ...Nxg3 completes the intended trade. Black still has to develop the bishop on c8."
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+        "prompt": "As Black with both bishops, exchange on d4, use your front c-pawn to hit the knight after it recaptures, and take the open-file queen trade. In the resulting position activate the f8 bishop to d6.",
+        "line": [
+          "e5d4",
+          "f3d4",
+          "c6c5",
+          "d4b3",
+          "d8d1",
+          "f1d1",
+          "f8d6"
+        ],
+        "explanation": "...exd4 and ...c5 change the pawn structure and open the d-file. Black trades queens on d1, then ...Bd6 develops with the pair intact and adds a defender to e5 if that square becomes relevant. The doubled c-pawn helped drive the knight back."
+      }
+    ]
+  },
+  {
+    "id": "prophylaxis",
+    "title": "See the opponent’s idea first",
+    "concept": null,
+    "category": "concepts",
+    "minutes": 8,
+    "theory": "Prophylaxis means spotting an opponent’s plan while you can still change the position. Ask what they would do if you passed your turn. Then find a move that limits that plan and builds something you want.",
+    "conditions": [
+      "What check does White want if you chase the knight on g5?",
+      "If the bishop on d3 moves with check, what stands between the two queens?",
+      "Can you develop a piece that protects d8 before chasing the knight?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "prompt": "You are Black. The knight on g5 looks easy to kick. Before touching the h-pawn, trace the d-file.",
+        "line": [],
+        "explanation": "Nxf7 can pull the king onto f7. The bishop on d3 can then move with check, opening d1–d8 for the queen. Look for a way to protect the queen so the combination stops working."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "prompt": "See how the trap works when Black chases the knight. Try both king replies.",
+        "line": [
+          "h7h6",
+          "g5f7",
+          "e8f7",
+          "d3g6",
+          "f7g6",
+          "d1d8"
+        ],
+        "explanation": "Bishop check clears the file, drawing the king toward g6. The queen takes on d8. Black spent a move on h6 before protecting a critical square.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "g5f7",
+              "e8f7",
+              "d3g6",
+              "f7g8",
+              "d1d8"
+            ],
+            "explanation": "The king can retreat, but the bishop already left the d-file with check. The queen is still exposed on d8."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "prompt": "Which move develops and adds a defender to d8 before White can force a queen capture?",
+        "line": [
+          "b8c6",
+          "g5f7",
+          "e8f7",
+          "d3g6",
+          "h7g6",
+          "d1d8",
+          "c6d8"
+        ],
+        "explanation": "After …Nc6, the knight guards d8 and the h-pawn still covers g6. White’s old combination now loses material.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "g5f7",
+              "e8f7",
+              "d3g6",
+              "f7g6",
+              "d1d8"
+            ],
+            "explanation": "The capture sequence leaves the queen undefended on d8."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h7h6",
+            "explanation": "This questions the knight but leaves d8 undefended. White can gain time with checks and take the queen."
+          },
+          {
+            "uci": "b8c6",
+            "explanation": "The knight develops and covers d8. If White uses the same sacrifice, it can capture the queen on d8."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+        "prompt": "Find a quieter threat. What would the bishop on c8 do if White gave it a free turn?",
+        "line": [],
+        "explanation": "…Bg4 would pin the f3 knight to the queen on d1. h3 challenges a bishop that tries g4 and gives the king an escape square on h2. White can then build the center with fewer distractions."
+      },
+      {
+        "kind": "example",
+        "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+        "prompt": "Compare preparing d4 with a move that allows the pin. Watch how Black’s plan changes.",
+        "line": [
+          "h2h3",
+          "c6a5",
+          "b3c2",
+          "c7c5",
+          "d2d4",
+          "d8c7",
+          "b1d2"
+        ],
+        "explanation": "Black turns to the queenside with …Na5. Bc2 preserves the bishop. The prepared d4 advance opens lines while White develops the b1 knight.",
+        "replies": [
+          {
+            "line": [
+              "a2a4",
+              "c8g4",
+              "a4b5",
+              "a6b5",
+              "a1a8",
+              "d8a8"
+            ],
+            "explanation": "a4 is active queenside play, and Black can use …Bg4 in reply. The position changes after the rook trade and the pin still needs attention."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bqkb1r/ppp1pNpp/2n2n2/8/8/3B4/PPP2PPP/RNBQK2R b KQkq - 0 6",
+        "prompt": "Play as Black. Take the knight on f7, meet the bishop check, then look for the recapture if White takes your queen.",
+        "line": [
+          "e8f7",
+          "d3g6",
+          "h7g6",
+          "d1d8",
+          "c6d8"
+        ],
+        "guidance": {
+          "d3g6": "White’s bishop gives check from g6. Your pawn on h7 can take it.",
+          "d1d8": "White took your queen. Your knight on c6 can take White’s queen on d8."
+        },
+        "explanation": "The pawn on h7 took the bishop. The knight on c6 took White’s queen back. Both queens came off, and White’s attack cost a knight and a bishop."
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 2 8",
+        "prompt": "Final challenge. Black is pressing d4 and wants a kingside pawn break. Advance your d-pawn with tempo, reroute the f3 knight, then reinforce e4 as Black uses the f-pawn.",
+        "line": [
+          "d4d5",
+          "c6e7",
+          "f3e1",
+          "f6d7",
+          "c1e3",
+          "f7f5",
+          "f2f3",
+          "f5f4",
+          "e3f2"
+        ],
+        "explanation": "d5 moves the target and attacks c6. Ne1 frees f3 for the pawn, and Be3 develops before the center is challenged. After …f5, f3 stabilizes e4. Bf2 keeps the bishop when the f-pawn advances again."
+      }
+    ],
+    "themes": [
+      "back_rank_weakness",
+      "hanging_piece",
+      "king_safety"
+    ]
+  },
+  {
+    "id": "open-the-center",
+    "title": "Open the center while you lead in development",
+    "concept": null,
+    "category": "opening",
+    "minutes": 8,
+    "theory": "Open files make active pieces more dangerous. Before exchanging central pawns, count the pieces that can use the open lines and check both kings. A lead in development can disappear if you spend it chasing a pawn.",
+    "conditions": [
+      "Whose pieces are ready to use an open file?",
+      "After d4, can White recapture while developing or improving a piece?",
+      "Can Black check your king before you get it to safety?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+        "prompt": "Both kings are still home. Find the pawn break that opens lines for White’s pieces.",
+        "line": [],
+        "explanation": "White can play d4 because the f3 knight and e4 pawn already support central play. When pawns exchange, the c1 bishop and d1 queen can enter the game. Plan how to develop with tempo while Black is still uncastled."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+        "prompt": "Follow the opening of Morphy’s Opera Game. Compare the pin with an immediate pawn trade.",
+        "line": [
+          "d2d4",
+          "c8g4",
+          "d4e5",
+          "g4f3",
+          "d1f3",
+          "d6e5",
+          "f1c4"
+        ],
+        "explanation": "The exchanges on e5 let the queen recapture on f3 and the bishop develop to c4 with pressure on f7.",
+        "replies": [
+          {
+            "line": [
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "g8f6",
+              "b1c3"
+            ],
+            "explanation": "If Black takes first, the knight recaptures and the other knight develops. The opened center has helped White bring in pieces either way."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQ1RK1 w kq - 1 6",
+        "prompt": "You have already castled. Use the c-pawn to support the d4 break, reclaim the center, and develop the b1 knight.",
+        "line": [
+          "d2d4",
+          "e5d4",
+          "c3d4",
+          "c5b6",
+          "b1c3"
+        ],
+        "explanation": "The c-pawn replaces the d-pawn and attacks the c5 bishop. When the bishop retreats, Nc3 develops while keeping control of d5 and e4."
+      },
+      {
+        "kind": "example",
+        "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+        "prompt": "Look for a sacrifice that opens a line toward Black’s king. Then see what changes if Black declines.",
+        "line": [
+          "c3b5",
+          "c6b5",
+          "c4b5",
+          "b8d7",
+          "e1c1"
+        ],
+        "explanation": "After …cxb5, Bxb5+ brings pressure down the b5–e8 diagonal. The b8 knight blocks on d7. Castling long puts a rook on the file behind that knight.",
+        "replies": [
+          {
+            "line": [
+              "c3b5",
+              "e7b4",
+              "b5c3",
+              "b4b3",
+              "a2b3"
+            ],
+            "explanation": "If Black checks with the queen instead, Nc3 blocks. A queen trade leaves White with active bishops without the same attack on e8."
+          },
+          {
+            "line": [
+              "c3b5",
+              "c6b5",
+              "c4b5",
+              "e8d8",
+              "e1c1"
+            ],
+            "explanation": "The king can step onto d8. Then queenside castling develops the rook with check."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+        "prompt": "Either castle is legal. Which one puts a rook on the open file while keeping the king safe?",
+        "line": [
+          "e1c1",
+          "a8d8",
+          "d1d7",
+          "d8d7"
+        ],
+        "explanation": "Long castling moves the a1 rook onto d1. It can attack the pinned knight right away.",
+        "replies": [
+          {
+            "line": [
+              "e1g1",
+              "e7b4",
+              "b3b4",
+              "f8b4"
+            ],
+            "explanation": "Castling short allows Black to challenge the queen and exchange it. Without the rook on d1, White loses the chance to use the pin immediately."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "e1g1",
+            "explanation": "Short castling secures the king, but the rook on f1 does not pressure d7. Black has time to trade queens."
+          },
+          {
+            "uci": "e1c1",
+            "explanation": "The king leaves e1 and the a1 rook reaches the open d-file in one move."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+        "prompt": "Track who controls d8 after the rooks exchange. Which defender could leave its square with check?",
+        "line": [],
+        "explanation": "The knight on d7 stands between White’s rook and d8. Offering the queen with check on b8 makes the knight leave the file. Verify that Black has no king move or block before you sacrifice."
+      },
+      {
+        "kind": "practice",
+        "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+        "prompt": "Final challenge. Castle onto the d-file, then use the pin and the two rooks to finish Morphy’s combination.",
+        "line": [
+          "e1c1",
+          "a8d8",
+          "d1d7",
+          "d8d7",
+          "h1d1",
+          "e7e6",
+          "b5d7",
+          "f6d7",
+          "b3b8",
+          "d7b8",
+          "d1d8"
+        ],
+        "explanation": "The first rook takes on d7. The second arrives with tempo on d1. After the bishop removes the remaining rook, the queen sacrifice on b8 draws the knight away from d7 and allows Rd8#."
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+#mini-games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+#mini-games a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: linear-gradient(115deg, #234144, var(--panel) 78%);
+  border: 1px solid #416362;
+  border-radius: 14px;
+  text-decoration: none;
+}
+#mini-games a + a { background: linear-gradient(115deg, #263a53, var(--panel) 78%); border-color: #435774; }
+#mini-games a:nth-child(2) { background: linear-gradient(115deg, #493547, var(--panel) 78%); border-color: #67445f; }
+.mini-play:has(#mini-board[hidden]) { grid-template-columns: 1fr; }
+#mini-games a:is(:hover, :focus-visible) { border-color: var(--accent); }
+#mini-games img { width: 42px; }
+#mini-games a::after { content: "→"; margin-left: auto; font-size: 1.3rem; }
+#mini-games small { display: block; color: var(--ink); }
+#mini-game { max-width: 1040px; margin: auto; }
+.mini-heading, .mini-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.mini-heading { justify-content: space-between; }
+.mini-play {
+  display: grid;
+  grid-template-columns: min(55%, max(360px, calc(100svh - 180px))) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 16px;
+}
+#mini-board { --board-dark: #62938d; --board-light: #eee8d8; }
+.mini-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 30px);
+}
+#mini-title { font-size: clamp(1.3rem, 2.5vw, 2rem); }
+#mini-score { border-radius: 8px; padding: 5px 10px; background: #1b4041; color: var(--accent); }
+#mini-stage { font-weight: 700; font-variant-numeric: tabular-nums; }
+#mini-progress { width: 100%; height: 10px; accent-color: var(--accent); }
+#mini-note { min-height: 3em; }
+#mini-note[data-miss="true"] { color: var(--warning); }
+@media (max-width: 720px) {
+  #mini-games, .mini-play { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #mini-games a { padding: 10px 14px; }
+  #mini-game, #mini-games { max-width: 500px; margin-inline: auto; }
+  .mini-panel { gap: 9px; }
+  #mini-note { font-size: .93rem; }
+}

@@ -1,0 +1,52 @@
+.personal-coach { max-width: 1020px; margin: 0 auto 3rem; }
+.personal-coach-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+.personal-coach-heading h1 { font-size: clamp(1.8rem, 4vw, 2.45rem); }
+.personal-coach .button { text-decoration: none; }
+#personal-coach-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+#personal-coach-plan > .button, #personal-coach-plan > button { justify-self: start; }
+.personal-coach-priority {
+  display: grid;
+  gap: 9px;
+  padding: clamp(16px, 3vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  align-content: start;
+  min-width: 0;
+}
+.personal-coach-priority p { margin: 0; }
+.personal-coach-featured { grid-column: 1 / -1; background: linear-gradient(155deg, #254347, var(--panel) 58%); }
+.personal-coach-priority .personal-coach-habit { font-size: 1.04rem; font-weight: 630; }
+.personal-coach-actions, .personal-coach-compare { display: flex; flex-wrap: wrap; gap: 8px; }
+.personal-coach-actions { margin-top: 5px; }
+.personal-coach-position { margin-top: 5px; padding-top: 10px; border-top: 1px solid var(--line); }
+.personal-coach-position summary { cursor: pointer; color: var(--accent); }
+.personal-coach-example {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 14px; margin-top: 12px; align-items: start;
+}
+.personal-coach-board { width: 100%; }
+.personal-coach-compare { align-content: start; }
+.personal-coach-compare [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.personal-coach-compare > p { flex-basis: 100%; overflow-wrap: anywhere; }
+.personal-coach-priority:not(.personal-coach-featured) .personal-coach-example { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 680px) {
+  #personal-coach-plan, .personal-coach-example { grid-template-columns: minmax(0, 1fr); }
+  .personal-coach-board { max-width: 340px; }
+}
+.personal-coach-drill { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 5px; }
+.personal-coach-drill > button { justify-self: start; }
+.personal-coach-drill .personal-coach-example { margin-top: 0; }
+.personal-coach-drill h3, .personal-coach-drill .personal-coach-compare > div { flex-basis: 100%; }
+.personal-coach-drill .personal-coach-compare:empty { display: none; }
+.personal-coach-example .move-nav + .muted { margin-top: 6px; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .personal-coach-example { grid-template-columns: min(48%, calc(100svh - 64px)) minmax(0, 1fr); }
+}

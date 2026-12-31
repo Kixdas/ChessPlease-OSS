@@ -1,0 +1,611 @@
+[
+  {
+    "id": "smothered-mate",
+    "title": "Seal the corner with a smothered mate",
+    "category": "tactics",
+    "concept": "forced_mating_combination",
+    "minutes": 6,
+    "theory": "A knight can deliver mate through a wall of pieces. Work backward from the final check. If the king still has one escape, see whether you can force an enemy rook to occupy it.",
+    "conditions": [
+      "Which squares do the king’s own pieces occupy?",
+      "Can a defender take the checking knight?",
+      "Who protects your queen when you offer it?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Count the black king’s escape squares.",
+        "line": [],
+        "explanation": "The rook seals g8. The pawns occupy g7 and h7. A knight check cannot be blocked."
+      },
+      {
+        "kind": "example",
+        "fen": "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Deliver the final check.",
+        "line": [
+          "h6f7"
+        ],
+        "explanation": "Nf7# attacks the corner. None of the three pieces around the king can take the knight."
+      },
+      {
+        "kind": "example",
+        "fen": "5r1k/6pp/4Q2N/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Compare checking with the knight immediately and closing the exit first.",
+        "line": [
+          "e6g8",
+          "f8g8",
+          "h6f7"
+        ],
+        "explanation": "The knight guards g8. The king cannot take the queen, so the rook has to take it.",
+        "replies": [
+          {
+            "line": [
+              "h6f7",
+              "h8g8"
+            ],
+            "explanation": "The knight blocks the queen’s diagonal and leaves g8 available."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "5r1k/6pp/4Q2N/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Which check forces Black to block its own escape?",
+        "line": [
+          "e6g8",
+          "f8g8"
+        ],
+        "explanation": "The queen draws the rook onto the only exit.",
+        "replies": [
+          {
+            "line": [
+              "h6f7",
+              "h8g8"
+            ],
+            "explanation": "The corner is still open."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h6f7",
+            "explanation": "The corner is still open."
+          },
+          {
+            "uci": "e6g8",
+            "explanation": "The queen draws the rook onto the only exit."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "5r1k/6pp/4Q2N/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Offer the queen, then find the knight check.",
+        "line": [
+          "e6g8",
+          "f8g8",
+          "h6f7"
+        ],
+        "explanation": "The rook that saved the king from the queen now traps it."
+      },
+      {
+        "kind": "theory",
+        "fen": "5rk1/5Npp/4Q3/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Find a knight move that also uncovers a queen check.",
+        "line": [],
+        "explanation": "The knight on f7 screens the diagonal from e6 to g8. A double check forces the king itself to move."
+      },
+      {
+        "kind": "practice",
+        "fen": "5rk1/5Npp/4Q3/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Set up the corner with double check, seal it, then deliver mate.",
+        "line": [
+          "f7h6",
+          "g8h8",
+          "e6g8",
+          "f8g8",
+          "h6f7"
+        ],
+        "explanation": "The same knight uncovers the diagonal, guards the sacrifice and finishes the game."
+      }
+    ]
+  },
+  {
+    "id": "knight-forks",
+    "title": "Set up a knight fork",
+    "category": "tactics",
+    "concept": "fork",
+    "minutes": 6,
+    "theory": "Start with two valuable targets. Trace a knight move backward from each. A shared square is a candidate, but check whether the knight can survive there.",
+    "conditions": [
+      "Can you check the king and attack a second piece?",
+      "Can a pawn take the knight?",
+      "Could a forcing move bring a target closer?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "4k3/7q/8/3N4/8/8/P7/4K3 w - - 0 1",
+        "prompt": "From which square can a knight attack both the king and the queen?",
+        "line": [],
+        "explanation": "From f6 the knight attacks e8 and h7. A check buys time to collect the queen."
+      },
+      {
+        "kind": "example",
+        "fen": "4k3/7q/8/3N4/8/8/P7/4K3 w - - 0 1",
+        "prompt": "Compare two king retreats after the fork.",
+        "line": [
+          "d5f6",
+          "e8d8",
+          "f6h7"
+        ],
+        "explanation": "The check forces a king move. The queen stays on h7.",
+        "replies": [
+          {
+            "line": [
+              "d5f6",
+              "e8f7",
+              "f6h7"
+            ],
+            "explanation": "The king attacks the knight but cannot save the queen in time."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "4k3/6pq/8/3N4/8/8/P7/4K3 w - - 0 1",
+        "prompt": "A pawn has appeared. Test the same fork.",
+        "line": [
+          "d5f6",
+          "g7f6"
+        ],
+        "explanation": "The pawn can remove the check immediately. Two targets alone do not guarantee a win."
+      },
+      {
+        "kind": "choice",
+        "fen": "4k3/7q/8/3N4/8/8/P7/4K3 w - - 0 1",
+        "prompt": "Which knight check also hits the queen?",
+        "line": [
+          "d5f6",
+          "e8d8",
+          "f6h7"
+        ],
+        "explanation": "The queen is a knight move from f6.",
+        "replies": [
+          {
+            "line": [
+              "d5c7",
+              "e8d7"
+            ],
+            "explanation": "The king must move but the queen is safe."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d5c7",
+            "explanation": "The king must move but the queen is safe."
+          },
+          {
+            "uci": "d5f6",
+            "explanation": "The queen is a knight move from f6."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "4k3/7q/8/3N4/8/8/P7/4K3 w - - 0 1",
+        "prompt": "Fork the two pieces and collect the queen.",
+        "line": [
+          "d5f6",
+          "e8d8",
+          "f6h7"
+        ],
+        "explanation": "Always finish the calculation with the second capture."
+      },
+      {
+        "kind": "theory",
+        "fen": "3q2k1/5ppp/8/3N4/8/8/8/4R1RK w - - 0 1",
+        "prompt": "Study the g-file. Why is the pawn on g7 tied down?",
+        "line": [],
+        "explanation": "The rook on g1 pins that pawn to the king. The black queen would be vulnerable on e8."
+      },
+      {
+        "kind": "practice",
+        "fen": "3q2k1/5ppp/8/3N4/8/8/8/4R1RK w - - 0 1",
+        "prompt": "Offer your e-rook with check. If the queen captures, use the pin to fork king and queen.",
+        "line": [
+          "e1e8",
+          "d8e8",
+          "d5f6",
+          "g8h8",
+          "f6e8"
+        ],
+        "explanation": "The g-pawn could not take on f6 without exposing its king. White trades a rook for a queen."
+      }
+    ]
+  },
+  {
+    "id": "skewer",
+    "title": "Look through the king to the prize",
+    "category": "tactics",
+    "concept": "skewer",
+    "minutes": 6,
+    "theory": "A skewer attacks a valuable piece with another target behind it. Start with checks from a distance. Trace the line past the king and check for blocks before counting the material.",
+    "conditions": [
+      "What sits on the far side of the king?",
+      "Can the checking piece be taken or blocked?",
+      "Can you safely collect the second target?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "3q4/8/8/3k4/8/8/8/R5K1 w - - 0 1",
+        "prompt": "Look up the d-file. Which piece is behind the king?",
+        "line": [],
+        "explanation": "The king stands between d1 and the queen on d8. A rook can use that file from a safe distance."
+      },
+      {
+        "kind": "example",
+        "fen": "3q4/8/8/3k4/8/8/8/R5K1 w - - 0 1",
+        "prompt": "Check along the file. Compare both king moves.",
+        "line": [
+          "a1d1",
+          "d5e6",
+          "d1d8"
+        ],
+        "explanation": "The king steps aside and exposes the queen.",
+        "replies": [
+          {
+            "line": [
+              "a1d1",
+              "d5c4",
+              "d1d8"
+            ],
+            "explanation": "Moving to the other side still opens the same file."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "3q4/8/8/3k4/8/8/8/R5K1 w - - 0 1",
+        "prompt": "Which rook move gives check and lines up the queen?",
+        "line": [
+          "a1d1",
+          "d5e6",
+          "d1d8"
+        ],
+        "explanation": "The rook sees both targets on the d-file.",
+        "replies": [
+          {
+            "line": [
+              "a1a5",
+              "d5e6"
+            ],
+            "explanation": "A rank check drives the king away but misses the queen."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "a1a5",
+            "explanation": "A rank check drives the king away but misses the queen."
+          },
+          {
+            "uci": "a1d1",
+            "explanation": "The rook sees both targets on the d-file."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "3q4/8/8/3k4/8/8/8/R5K1 w - - 0 1",
+        "prompt": "Give a file check and take the piece behind the king.",
+        "line": [
+          "a1d1",
+          "d5e6",
+          "d1d8"
+        ],
+        "explanation": "The rook moved onto the file shared by the king and queen. Once the king steps aside, the rook can take the queen."
+      },
+      {
+        "kind": "example",
+        "fen": "8/7Q/5k2/8/1K6/8/8/q7 w - - 0 1",
+        "prompt": "Try a diagonal skewer. Can the queen get past its own king to block?",
+        "line": [
+          "h7h8",
+          "f6g6",
+          "h8a1"
+        ],
+        "explanation": "The corner check uncovers the other corner when the king moves.",
+        "replies": [
+          {
+            "line": [
+              "h7h8",
+              "f6f7",
+              "h8a1"
+            ],
+            "explanation": "Even on this retreat, the queen is lost. The king itself stood in the way of a block."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/8/5k1P/8/1K6/8/p7/8 w - - 0 1",
+        "prompt": "Race the pawn to promotion. When Black queens and moves the king aside, take the new queen.",
+        "line": [
+          "h6h7",
+          "a2a1q",
+          "h7h8q",
+          "f6g6",
+          "h8a1"
+        ],
+        "explanation": "White queens with check. Black promoted first, but the king stood on the diagonal connecting the two promotion squares."
+      }
+    ]
+  },
+  {
+    "id": "two-knights",
+    "title": "Test the Fried Liver sacrifice",
+    "category": "opening",
+    "concept": null,
+    "minutes": 6,
+    "theory": "In the Italian Game, a bishop and knight can both attack f7. Learn how Black can break the attack, then calculate what happens after a greedy recapture.",
+    "conditions": [
+      "Who defends f7?",
+      "Can Black interrupt the bishop’s diagonal?",
+      "What happens to the knight in the center after a king capture?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "prompt": "Trace the bishop’s diagonal toward f7.",
+        "line": [],
+        "explanation": "The king is the only defender of f7. A knight joining the attack will force Black to respond."
+      },
+      {
+        "kind": "example",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "prompt": "Compare a central counterstrike with ignoring the threat.",
+        "line": [
+          "f3g5",
+          "d7d5",
+          "e4d5",
+          "c6a5"
+        ],
+        "explanation": "The pawn cuts off the bishop. The knight then attacks it from the edge.",
+        "replies": [
+          {
+            "line": [
+              "f3g5",
+              "h7h6",
+              "g5f7"
+            ],
+            "explanation": "The knight forks the queen and rook. The bishop guards the knight."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+        "prompt": "Follow Black’s two ways of dealing with the pawn.",
+        "line": [
+          "c6a5",
+          "c4b5",
+          "c7c6",
+          "d5c6",
+          "b7c6"
+        ],
+        "explanation": "Black gives up a pawn to attack the bishop and gain time.",
+        "replies": [
+          {
+            "line": [
+              "f6d5",
+              "g5f7",
+              "e8f7",
+              "d1f3"
+            ],
+            "explanation": "Taking back immediately invites a sacrifice that brings the king out."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+        "prompt": "Which move draws the king forward if Black takes?",
+        "line": [
+          "g5f7",
+          "e8f7"
+        ],
+        "explanation": "The knight attacks the queen and rook. Taking it exposes the king.",
+        "replies": [
+          {
+            "line": [
+              "e1g1",
+              "f8e7"
+            ],
+            "explanation": "Castling secures your own king but gives Black time to develop."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "e1g1",
+            "explanation": "Castling secures your own king but gives Black time to develop."
+          },
+          {
+            "uci": "g5f7",
+            "explanation": "The knight attacks the queen and rook. Taking it exposes the king."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R w KQ - 0 7",
+        "prompt": "Check along the f-file. When the king steps forward, develop a knight with pressure on d5.",
+        "line": [
+          "d1f3",
+          "f7e6",
+          "b1c3"
+        ],
+        "explanation": "The queen and bishop attack d5 and the new knight adds a third attacker."
+      },
+      {
+        "kind": "example",
+        "fen": "r1bq1b1r/ppp2kpp/2n5/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R b KQ - 1 7",
+        "prompt": "Compare defending the knight to retreating to the back rank.",
+        "line": [
+          "f7e6",
+          "b1c3"
+        ],
+        "explanation": "The king protects d5. White develops another attacker.",
+        "replies": [
+          {
+            "line": [
+              "f7e8",
+              "c4d5"
+            ],
+            "explanation": "The king leaves the knight behind and the bishop captures it."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+        "prompt": "Play the sacrifice through the king chase. Finish by developing the knight that attacks d5.",
+        "line": [
+          "g5f7",
+          "e8f7",
+          "d1f3",
+          "f7e6",
+          "b1c3"
+        ],
+        "explanation": "White has a dangerous attack. Black still has defensive choices, so keep calculating."
+      }
+    ]
+  },
+  {
+    "id": "ladder-mate",
+    "title": "Build a ladder with two rooks",
+    "category": "endgame",
+    "concept": null,
+    "minutes": 6,
+    "theory": "One rook builds a wall while the other gives check. Swap their jobs to push the king to the edge. If the king approaches a rook, slide it to safety along its rank.",
+    "conditions": [
+      "Which rook stops the king from coming back?",
+      "Can the king capture the checking rook?",
+      "Which rook should give the next check?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "4k3/R7/1R6/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Count Black’s exits from the eighth rank.",
+        "line": [],
+        "explanation": "The rook on a7 covers the seventh rank. The second rook only has to check along the edge."
+      },
+      {
+        "kind": "example",
+        "fen": "4k3/R7/1R6/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Keep the wall and finish the game.",
+        "line": [
+          "b6b8"
+        ],
+        "explanation": "The king cannot move sideways or step down."
+      },
+      {
+        "kind": "example",
+        "fen": "8/4k3/1R6/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "Drive the king back. Try both escapes.",
+        "line": [
+          "a5a7",
+          "e7e8",
+          "b6b8"
+        ],
+        "explanation": "The b-rook controls the sixth rank, then gives the last check.",
+        "replies": [
+          {
+            "line": [
+              "a5a7",
+              "e7f8",
+              "b6b8"
+            ],
+            "explanation": "A diagonal retreat still lands on the last rank."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "8/4k3/1R6/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "Which rook can check without dismantling the wall?",
+        "line": [
+          "a5a7",
+          "e7e8",
+          "b6b8"
+        ],
+        "explanation": "The b-rook keeps the sixth rank closed.",
+        "replies": [
+          {
+            "line": [
+              "b6b7",
+              "e7e6"
+            ],
+            "explanation": "The sixth rank opens and Black slips back."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "b6b7",
+            "explanation": "The sixth rank opens and Black slips back."
+          },
+          {
+            "uci": "a5a7",
+            "explanation": "The b-rook keeps the sixth rank closed."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/4k3/1R6/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "Keep the sixth rank covered and force mate in two.",
+        "line": [
+          "a5a7",
+          "e7e8",
+          "b6b8"
+        ],
+        "explanation": "After the first check the a-rook becomes the wall."
+      },
+      {
+        "kind": "example",
+        "fen": "8/1k6/5R2/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "What if the king comes too close? Compare checking with moving across.",
+        "line": [
+          "a5h5",
+          "b7b8",
+          "h5h7"
+        ],
+        "explanation": "The rook moves to the far side before taking the seventh rank.",
+        "replies": [
+          {
+            "line": [
+              "a5a7",
+              "b7a7"
+            ],
+            "explanation": "The king can take an unprotected rook on a7."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/8/4k3/R7/1R6/8/8/6K1 w - - 0 1",
+        "prompt": "Start one rank farther back. Walk the king to the edge in three checks.",
+        "line": [
+          "b4b6",
+          "e6e7",
+          "a5a7",
+          "e7e8",
+          "b6b8"
+        ],
+        "explanation": "Each check turns the previous wall into the next attacking rook."
+      }
+    ]
+  }
+]

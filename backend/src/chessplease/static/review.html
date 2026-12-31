@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/static/knight-c.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessPlease — Game Review</title>
+  <link rel="stylesheet" href="/static/review.css?v=studio2">
+  <script type="module" src="/static/review.js?v=course3"></script>
+  <link rel="stylesheet" href="/static/accounts.css?v=personal">
+  <link rel="stylesheet" href="/static/daily-plan.css?v=2">
+  <link rel="stylesheet" href="/static/dashboard.css?v=studio2">
+  <script type="module" src="/static/accounts.js?v=course2"></script>
+  <link rel="stylesheet" href="/static/learning-workspace.css?v=studio2">
+  <link rel="stylesheet" href="/static/personal-coach.css?v=studio1">
+  <link rel="stylesheet" href="/static/mini-games.css?v=mates">
+  <link rel="stylesheet" href="/static/coach-play.css?v=studio1">
+  <link rel="stylesheet" href="/static/appearance.css?v=course1">
+  <link rel="stylesheet" href="/static/studio.css">
+  <script type="module" src="/static/studio.js?v=course1"></script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+  <link rel="stylesheet" href="/static/workspace.css">
+  <script type="module" src="/static/workspace.js"></script>
+  <link rel="stylesheet" href="/static/study.css?v=3">
+  <script type="module" src="/static/study.js?v=3"></script>
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <a class="brand" href="/home" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a>
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="app-nav" class="secondary" aria-label="Navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="21" height="21" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="workspace-nav" id="app-nav" aria-label="ChessPlease">
+        <a href="/home" data-workspace>Home</a>
+        <a href="/review" data-workspace>Analyze</a>
+        <a href="/stats" data-workspace>Stats</a>
+        <a href="/coach" data-workspace>Coach <small class="lesson-beta">Beta</small></a>
+        <a href="/bot" data-workspace>Play bot</a>
+        <a href="/puzzles" data-workspace>Puzzles</a>
+        <a href="/lessons" data-workspace>Lessons <small class="lesson-beta">Beta</small></a>
+        <a href="/feed" data-workspace>Feed</a>
+        <a href="/settings" id="nav-settings" data-workspace hidden>Settings</a>
+      </nav>
+      <div id="account-controls" class="account-controls" hidden>
+        <button type="button" class="secondary" id="account-signin">Sign in</button>
+        <button type="button" class="secondary" id="account-signup">Create account</button>
+        <a id="account-username" href="/home" data-workspace hidden><img class="account-knight" src="/static/knight-c.png" alt=""><span id="account-name"></span></a>
+        <span id="account-header-status" role="status"></span>
+      </div>
+    </header>
+
+    <p id="launch-help" hidden>Open ChessPlease through the <a href="http://127.0.0.1:8000/review">local server</a> to analyze a game.</p>
+    <section id="daily-home" hidden aria-labelledby="daily-title">
+      <div class="dashboard-center">
+        <div class="dashboard-welcome">
+          <div><p>Welcome back</p><h1 id="dashboard-player">Your training</h1></div>
+          <a href="/review" data-workspace class="button">Review a game</a>
+        </div>
+        <div class="daily-plan">
+          <div class="daily-plan-body">
+            <header class="daily-heading">
+              <h2 id="daily-title">Daily plan</h2>
+              <a href="/stats" data-workspace>View stats</a>
+            </header>
+            <p id="daily-date"></p>
+            <ol id="daily-week" aria-label="This week in UTC"></ol>
+            <div class="daily-progress">
+              <div><label for="daily-progress">Today’s progress</label><output id="daily-percent">0%</output></div>
+              <progress id="daily-progress" max="9" value="0"></progress>
+            </div>
+            <ul class="daily-list">
+              <li><img src="/static/pieces/cburnett/wN.svg" width="22" height="22" alt=""><span>Tactics</span><output id="daily-tactics-count">0 / 6</output></li>
+              <li><img src="/static/pieces/cburnett/wR.svg" width="22" height="22" alt=""><span>Blunder Preventer</span><output id="daily-blunders-count">0 / 2</output></li>
+              <li><img src="/static/pieces/cburnett/wQ.svg" width="22" height="22" alt=""><span>Advantage Capitalization</span><output id="daily-advantage-count">0 / 1</output></li>
+            </ul>
+            <button id="daily-start" type="button">Start</button>
+            <p id="daily-status" class="muted" role="status"></p>
+          </div>
+        </div>
+        <article class="dashboard-practice" aria-labelledby="home-lesson-title">
+          <div><p class="featured-label">Daily lesson</p><h2 id="home-lesson-title">Chess lessons</h2></div>
+          <a class="button secondary" href="/lessons" data-workspace data-daily-lesson>Open daily lesson</a>
+        </article>
+        <article class="dashboard-practice featured-puzzle" aria-labelledby="featured-title">
+          <div>
+            <p class="featured-label">Daily Puzzle</p>
+            <h2 id="featured-title">Today’s position</h2>
+            <a id="featured-source" class="muted" target="_blank" rel="noopener" hidden></a>
+            <p id="featured-status" class="muted" role="status"></p>
+          </div>
+          <button id="featured-start" type="button" disabled>Play puzzle</button>
+        </article>
+      </div>
+      <aside class="dashboard-account" aria-label="Your account">
+        <a class="dashboard-plus" href="/premium">Explore Premium <span aria-hidden="true">→</span></a>
+        <dl class="dashboard-scores">
+          <div><dt>Daily puzzle streak</dt><dd id="dashboard-featured-streak">—</dd></div>
+          <div><dt>Training streak</dt><dd id="dashboard-streak">—</dd></div>
+          <div><dt>Puzzle rating</dt><dd id="dashboard-rating">—</dd></div>
+        </dl>
+        <button type="button" id="my-games" class="dashboard-history secondary" aria-haspopup="dialog" aria-controls="my-games-dialog" data-open-saved-games hidden>Saved Games <span aria-hidden="true"></span></button>
+        <button type="button" id="open-recent-history" class="dashboard-history secondary" hidden>Recent Games <span aria-hidden="true"></span></button>
+        <a href="/scoresheet" class="dashboard-history button secondary">Enter a scoresheet</a>
+        <div class="dashboard-account-actions">
+          <a href="/settings" id="account-settings-open" data-workspace>Settings</a>
+          <button type="button" id="account-signout">Log out</button>
+        </div>
+      </aside>
+    </section>
+    <section id="coach-match" hidden aria-labelledby="match-heading">
+      <div class="bot-play">
+        <div class="bot-row">
+          <h1 id="match-heading">Play bot</h1>
+          <button id="bot-flip" class="secondary">Flip board</button>
+        </div>
+        <div id="coach-board" class="board" aria-label="Practice game"></div>
+        <nav class="bot-row" aria-label="Replay game">
+          <button id="bot-first" class="secondary" aria-label="Starting position">|‹</button>
+          <button id="bot-back" class="secondary" aria-label="Previous move">‹</button>
+          <button id="bot-forward" class="secondary" aria-label="Next move">›</button>
+          <button id="bot-live">Live board</button>
+        </nav>
+        <div class="bot-row">
+          <button id="bot-mark" class="secondary" aria-pressed="false">Draw arrows</button>
+          <span class="muted">Right-drag, or turn on drawing and tap two squares.</span>
+        </div>
+      </div>
+      <div class="bot-side">
+        <section class="bot-card">
+          <div class="level-heading">
+            <label for="coach-strength">Bot strength</label>
+            <output for="coach-strength" id="bot-level"></output>
+          </div>
+          <input type="range" min="200" max="2400" step="200" value="200" id="coach-strength">
+          <div class="level-range"><span>200</span><span>2400</span></div>
+          <div class="bot-row bot-setup">
+            <fieldset class="side-options">
+              <legend>Play as</legend>
+              <label title="White"><input type="radio" name="bot-side" value="w" checked aria-label="White"><img src="/static/pieces/cburnett/wK.svg" alt=""></label>
+              <label title="Random"><input type="radio" name="bot-side" value="random" aria-label="Random color"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></label>
+              <label title="Black"><input type="radio" name="bot-side" value="b" aria-label="Black"><img src="/static/pieces/cburnett/bK.svg" alt=""></label>
+            </fieldset>
+            <button id="coach-new">New game</button>
+          </div>
+          <p id="bot-source" class="muted"></p>
+          <p id="coach-turn" role="status"></p>
+          <p id="coach-tip"></p>
+          <div class="bot-row">
+            <button id="coach-hint">Hint</button><button id="coach-undo" class="secondary">Take back</button>
+            <button id="coach-retry" hidden>Retry</button>
+            <button id="bot-resign" class="secondary" type="button">Resign</button>
+            <button id="bot-review" class="secondary" disabled>Game review</button>
+          </div>
+        </section>
+        <section class="bot-card"><h2>Game moves</h2><div id="bot-moves"></div></section>
+        <section class="bot-card"><h2>Move feedback</h2><div id="bot-feedback" aria-live="polite"></div></section>
+      </div>
+      <dialog id="resign-confirm" class="coach-modal" aria-labelledby="resign-title">
+        <h2 id="resign-title">Resign this game?</h2>
+        <p>The bot will win. You can still review your moves.</p>
+        <form method="dialog" class="bot-row"><button value="cancel" class="secondary" autofocus>Keep playing</button><button value="resign">Resign game</button></form>
+      </dialog>
+      <dialog id="bot-result" aria-labelledby="result-title">
+        <button id="result-close" class="secondary" aria-label="Close game result">×</button>
+        <div class="result-banner">
+          <img id="result-king" alt="">
+          <h2 id="result-title"></h2>
+          <p id="result-reason"></p>
+        </div>
+        <div class="result-score"><span>You</span><strong id="result-score"></strong><span id="result-bot"></span></div>
+        <div class="result-actions">
+          <button id="result-review">Game review</button>
+          <button id="result-again" class="secondary">Play again</button>
+        </div>
+      </dialog>
+    </section>
+    <section id="ai-coach" class="personal-coach" aria-labelledby="personal-coach-title" hidden>
+      <div class="guest-intro" style="--piece: url('/static/pieces/cburnett/wK.svg')">
+        <p class="eyebrow">Personal coach · Beta</p>
+        <h1>Build a practice plan</h1>
+        <p>Your coach uses your reviews to pick positions to revisit and lessons to try next.</p>
+        <button type="button" class="guest-signin">Sign in</button>
+        <a href="/review" data-workspace>Review a game →</a>
+      </div>
+      <header class="personal-coach-heading">
+        <h1 id="personal-coach-title">Personal Coach <small class="lesson-beta">Beta</small></h1>
+        <a href="/stats" class="secondary button" data-workspace>Open Stats</a>
+      </header>
+      <button id="edit-coaching" type="button" class="secondary" hidden>
+        <span>Coaching profile<small id="coach-profile-summary">Rating and playing style</small></span>
+        <span>Edit profile →</span>
+      </button>
+      <p id="personal-coach-status" class="muted" role="status"></p>
+      <div id="personal-coach-plan"></div>
+    </section>
+    <section id="coach-profile" hidden aria-labelledby="coach-report-title">
+      <div class="guest-intro" style="--piece: url('/static/pieces/cburnett/wR.svg')">
+        <p class="eyebrow">Stats</p>
+        <h1>Track your progress</h1>
+        <p>Connect Chess.com or Lichess to see your accuracy, recurring mistakes and strongest phases of play.</p>
+        <button type="button" class="guest-signin">Sign in</button>
+        <a href="/review" data-workspace>Review a game →</a>
+      </div>
+      <header class="coach-report-header">
+        <div>
+          <h2 id="coach-report-title">Your playing profile</h2>
+          <p id="coach-source" class="muted">Sign in and link your Chess.com or Lichess username to build your report.</p>
+        </div>
+        <a href="/settings" id="link-for-stats" class="button" data-workspace hidden>Link account</a>
+        <button type="button" id="build-coach-profile" disabled>Build report</button>
+      </header>
+      <div id="coach-history-label" hidden>
+        <label for="coach-history">Saved reports</label>
+        <select id="coach-history" hidden></select>
+        <div id="report-list" aria-label="Saved reports"></div>
+      </div>
+      <p id="coach-profile-status" class="muted" role="status"></p>
+      <div id="coach-profile-results"></div>
+    </section>
+    <section id="lessons-page" class="learning-page" hidden aria-labelledby="lessons-title">
+      <div class="guest-intro" style="--piece: url('/static/pieces/cburnett/wN.svg')">
+        <p class="eyebrow">Lessons · Beta</p>
+        <h1>Start with the basics</h1>
+        <p>Learn how the pieces move, spot tactics and play through positions on the board. Sign in to save your progress.</p>
+        <button type="button" class="guest-signin">Sign in</button>
+        <a href="/review" data-workspace>Review a game →</a>
+      </div>
+      <header class="learning-heading">
+        <h1 id="lessons-title">Lessons <small class="lesson-beta">Beta</small></h1>
+        <p class="muted">Lessons are in beta. Explanations may contain errors.</p>
+      </header>
+      <div id="study-tabs" role="group" aria-label="Choose a course">
+        <button data-category="library" aria-pressed="true">Lessons</button>
+        <button data-category="endgames" aria-pressed="false">Endgames</button>
+        <button data-category="openings" aria-pressed="false">Opening repertoire</button>
+      </div>
+      <section id="study" hidden>
+        <div id="study-menu"></div>
+        <article id="study-reader" hidden>
+          <button id="study-close" class="text-button">← Courses</button>
+          <div class="study-grid">
+            <div>
+              <div id="study-board" class="board"></div>
+              <div class="bot-row">
+                <button id="study-back" class="secondary">← Back</button>
+                <button id="study-hint" class="secondary">Hint</button>
+                <button id="study-forward">Next move →</button>
+              </div>
+            </div>
+            <section class="bot-card">
+              <p id="study-group" class="eyebrow"></p>
+              <h2 id="study-heading"></h2>
+              <p id="study-status" role="status"></p>
+              <p id="study-notes"></p>
+              <p id="study-moves"></p>
+              <div id="study-branches" hidden></div>
+              <div id="study-feedback" role="status"></div>
+              <div class="study-tools">
+                <button id="study-setup" class="secondary">Opening tree</button>
+                <button id="study-watch" class="secondary">Walkthrough</button>
+                <button id="study-rehearse">Recall the line</button>
+                <button id="study-play">Play against Stockfish</button>
+              </div>
+              <aside id="study-database">
+                <a id="study-explorer" target="_blank" rel="noopener noreferrer">Open position on Lichess ↗</a>
+                <button id="study-frequency" class="text-button">Check trap move frequency</button>
+                <p id="study-data" role="status"></p>
+              </aside>
+            </section>
+          </div>
+        </article>
+      </section>
+      <p id="lesson-status" role="status"></p>
+      <div id="lesson-library">
+        <button type="button" id="lesson-daily" class="lesson-daily" hidden>
+          <div>
+            <p class="featured-label">Daily lesson</p>
+            <h2 id="lesson-daily-title"></h2>
+            <p id="lesson-daily-meta" class="muted"></p>
+          </div>
+          <span aria-hidden="true">→</span>
+        </button>
+        <section id="lesson-personal" hidden aria-labelledby="lesson-personal-title">
+          <h2 id="lesson-personal-title">Your lessons</h2>
+          <p id="lesson-week" class="muted"></p>
+          <div id="lesson-recommendations" class="lesson-list"></div>
+          <div id="lesson-progress-list" class="lesson-list"></div>
+        </section>
+        <section id="lesson-collection" hidden aria-labelledby="lesson-collection-title">
+          <div class="lesson-library-heading">
+            <h2 id="lesson-collection-title">Lesson library</h2>
+            <label class="lesson-filter">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M3 5h3m4 0h11M3 12h11m4 0h3M3 19h5m4 0h9"/>
+                <circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/>
+              </svg>
+              <select id="lesson-filter" aria-label="Filter lessons by completion">
+                <option value="all">All progress</option>
+                <option value="incomplete">Uncompleted</option>
+                <option value="complete">Completed</option>
+              </select>
+            </label>
+          </div>
+          <div class="lesson-search">
+            <input type="search" id="lesson-search" aria-label="Search the lesson library" placeholder="Search lessons, e.g. fork or Réti" autocomplete="off">
+            <button type="button" id="lesson-clear" class="secondary" hidden>Clear filters</button>
+          </div>
+          <div id="lesson-categories" role="group" aria-label="Lesson categories"></div>
+          <div id="lesson-cards" class="lesson-list"></div>
+          <p id="lesson-filter-empty" class="muted" role="status" hidden>No lessons match these filters.</p>
+        </section>
+      </div>
+      <article id="lesson-reader" hidden>
+        <header class="lesson-reader-heading">
+          <button id="lesson-back" class="secondary" type="button">All lessons</button>
+          <h2 id="lesson-title"></h2>
+          <div class="lesson-progress">
+            <span id="lesson-stage-count"></span>
+            <progress id="lesson-stage-progress" aria-label="Current lesson step"></progress>
+          </div>
+        </header>
+        <div class="lesson-reader-grid">
+          <div class="lesson-board-frame">
+            <div id="lesson-board" class="board" aria-label="Lesson position"></div>
+            <div id="lesson-line-controls" hidden></div>
+            <div class="lesson-board-tools">
+              <p id="lesson-turn" class="muted"></p>
+              <button type="button" id="lesson-flip" class="secondary" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg>
+                Flip board
+              </button>
+            </div>
+          </div>
+          <section class="lesson-reader-panel" aria-labelledby="lesson-step">
+            <h3 id="lesson-step"></h3>
+            <div class="lesson-tabs" id="lesson-tabs" role="group" aria-label="Lesson introduction" hidden>
+              <button id="lesson-read" type="button" class="secondary" aria-pressed="true">Theory</button>
+              <button id="lesson-checklist" type="button" class="secondary" aria-pressed="false" aria-controls="lesson-conditions">Conditions</button>
+            </div>
+            <ol id="lesson-conditions" hidden></ol>
+            <p id="lesson-theory"></p>
+            <p id="lesson-prompt"></p>
+            <div id="lesson-answers" class="lesson-variations" role="group" aria-label="Yes or No" hidden></div>
+            <div id="lesson-choices-panel" hidden>
+              <div id="lesson-choices" class="lesson-variations" role="group" aria-label="Candidate moves"></div>
+            </div>
+            <div id="lesson-replies-panel" hidden>
+              <p class="muted">Possible continuations</p>
+              <div id="lesson-replies" class="lesson-variations" role="group" aria-label="Possible continuations"></div>
+            </div>
+            <p id="lesson-notation" class="lesson-notation"></p>
+            <p id="lesson-explanation" class="explanation" hidden></p>
+            <p id="lesson-guidance" class="muted" hidden></p>
+            <p id="lesson-feedback" role="status"></p>
+            <div class="lesson-stage-actions">
+              <button id="lesson-hint" class="secondary" type="button" hidden>Hint</button>
+              <button id="lesson-resume" class="secondary" type="button" hidden>Resume position</button>
+              <button id="lesson-explore-reset" class="secondary" type="button" hidden>Return to example</button>
+              <button id="lesson-reset" class="secondary" type="button" hidden>Restart position</button>
+              <button id="lesson-reply-retry" class="secondary" type="button" hidden>Retry opponent’s move</button>
+            </div>
+            <footer class="lesson-reader-actions">
+              <button id="lesson-stage-back" class="secondary" type="button">Previous step</button>
+              <button id="lesson-continue" type="button" hidden>Continue</button>
+              <p id="lesson-arrow-status" class="muted" role="status"></p>
+            </footer>
+          </section>
+        </div>
+        <div class="lesson-reader-tools">
+          <button id="lesson-game" class="secondary" type="button" hidden>See a position from your games</button>
+          <p id="lesson-sync-status" class="muted" role="status"></p>
+          <button id="lesson-save-retry" class="secondary" type="button" hidden>Retry save</button>
+        </div>
+      </article>
+    </section>
+    <section id="feed-page" class="learning-page" hidden aria-labelledby="feed-title">
+      <header class="learning-heading"><h1 id="feed-title">ChessPlease Feed</h1></header>
+      <form id="feed-composer" class="feed-post" hidden>
+        <h2>Publish an announcement</h2>
+        <label>Title <input name="title" required maxlength="100"></label>
+        <label>Announcement <textarea name="body" required maxlength="4000" rows="4"></textarea></label>
+        <button type="submit">Publish</button>
+      </form>
+      <p id="feed-status" role="status"></p>
+      <div id="feed-posts"></div>
+      <button id="feed-more" class="secondary" type="button" hidden>Load more</button>
+    </section>
+    <section id="puzzle-empty" class="coach-report-header" hidden>
+      <div><h2>Puzzles</h2><p id="puzzle-load-status" class="muted" role="status">Practice a fresh position from the puzzle library or your games.</p></div>
+      <button type="button" id="start-rated-puzzles">Start puzzles</button>
+    </section>
+    <section id="mini-game" hidden aria-labelledby="mini-title">
+      <div class="mini-heading">
+        <a href="/puzzles" data-workspace>← Puzzles</a>
+        <span class="muted">Unrated · No streak changes</span>
+      </div>
+      <div class="mini-play">
+        <div id="mini-board" class="board"></div>
+        <div class="mini-panel">
+          <div class="mini-heading"><h1 id="mini-title"></h1><strong id="mini-score"></strong></div>
+          <p id="mini-stage"></p>
+          <progress id="mini-progress" aria-label="Game progress"></progress>
+          <p id="mini-note" role="status"></p>
+          <div class="mini-actions">
+            <button type="button" id="mini-action"></button>
+            <button type="button" class="secondary" id="mini-flip">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="featured-play" class="review-grid" hidden aria-labelledby="featured-play-title">
+      <div class="featured-board-frame">
+        <div id="featured-board" class="board" aria-label="Daily Puzzle board"></div>
+        <div id="featured-navigation"></div>
+      </div>
+      <section class="analysis-panel featured-analysis">
+        <header>
+          <p id="featured-step" class="muted"></p>
+          <h1 id="featured-play-title">Daily Puzzle</h1>
+        </header>
+        <p id="featured-play-status" role="status"></p>
+        <button id="featured-retry" class="secondary" type="button" hidden>Retry request</button>
+        <div class="featured-move">
+          <strong id="featured-notation"></strong>
+          <span id="featured-grade" class="finding" hidden></span>
+        </div>
+        <p id="featured-opening" class="muted" hidden></p>
+        <section id="featured-solution" class="explanation" hidden>
+          <h2>How the combination works</h2>
+          <p id="featured-explanation"></p>
+        </section>
+        <div class="live-actions">
+          <button type="button" id="featured-flip" class="secondary" aria-pressed="false">Flip board</button>
+          <button type="button" id="featured-reveal" class="secondary" hidden>Reveal line</button>
+          <button type="button" id="featured-resume" hidden>Resume puzzle</button>
+        </div>
+      </section>
+    </section>
+    <div id="workspace" class="review-grid">
+      <section class="board-panel" aria-label="Review board">
+        <div class="board-heading">
+          <span class="player"><span id="top-side" class="side-dot" aria-hidden="true"></span><strong id="top-player">Black</strong></span>
+          <div class="board-tools">
+            <button id="save-game" type="button" class="secondary">Save game</button>
+            <button id="flip" class="board-tool" type="button" aria-label="Flip board" title="Flip board" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg></button>
+            <button id="open-settings" class="board-tool" type="button" aria-label="Review settings" title="Review settings" aria-haspopup="dialog" aria-controls="settings-panel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3-.5 2.5-1.7 1-2.4-.8-2 3.5 1.9 1.7v2.2l-1.9 1.7 2 3.5 2.4-.8 1.7 1 .5 2.5h4l.5-2.5 1.7-1 2.4.8 2-3.5-1.9-1.7v-2.2l1.9-1.7-2-3.5-2.4.8-1.7-1L14 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div id="save-game-controls" hidden>
+          <label for="saved-game-side">I played</label>
+          <select id="saved-game-side">
+            <option value="">Choose a side</option>
+            <option value="white">White</option>
+            <option value="black">Black</option>
+          </select>
+          <label id="save-line-option" hidden><input id="save-current-line" type="checkbox"> Save played line</label>
+          <label id="save-copy-option" hidden><input id="save-as-copy" type="checkbox"> Save as new</label>
+          <span id="save-game-status" role="status"></span>
+        </div>
+        <div class="board-with-eval">
+          <div id="eval-bar" class="eval-bar" role="img" aria-label="No evaluation yet">
+            <span id="eval-fill"></span>
+            <span id="eval-value" aria-hidden="true"></span>
+          </div>
+          <div id="board" class="board"></div>
+        </div>
+        <div class="board-footer">
+          <span class="player"><span id="bottom-side" class="side-dot white" aria-hidden="true"></span><strong id="bottom-player">White</strong></span>
+          <p id="position-status" class="position-status" aria-live="polite">Starting position</p>
+        </div>
+        <div id="review-navigation"></div>
+        <div class="board-export-actions">
+          <button type="button" id="review-board-line" class="secondary" disabled>Review board moves</button>
+          <details class="copy-position">
+            <summary>Copy position</summary>
+            <div>
+              <button type="button" id="copy-board-pgn" class="secondary">Copy PGN</button>
+              <button type="button" id="copy-board-fen" class="secondary">Copy FEN</button>
+            </div>
+          </details>
+          <span id="board-export-status" class="muted" role="status"></span>
+        </div>
+        <p id="threat-caption" class="threat-caption" hidden></p>
+      </section>
+
+      <header class="analysis-heading">
+        <div class="review-intro">
+          <p id="engine-status" class="eyebrow">Stockfish</p>
+          <h2 id="analysis-heading">Analyze</h2>
+          <p class="review-prompt">Play either side on the board, explore a line or review a finished game.</p>
+        </div>
+        <div class="review-actions">
+          <button id="open-import" aria-haspopup="dialog" aria-controls="import-game" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+            New review
+          </button>
+          <button id="fresh-analysis" type="button" class="secondary">Fresh board</button>
+          <button id="sample-review" type="button" class="text-button">Try a sample</button>
+        </div>
+        <p id="analysis-status" role="status" aria-live="polite"></p>
+      </header>
+      <section class="analysis-panel" aria-label="Analysis">
+        <section id="review-moves" class="moves-panel" hidden aria-labelledby="moves-title">
+          <div class="moves-heading">
+            <h3 id="moves-title">Game review</h3>
+            <button id="review-view-toggle" class="secondary" type="button" aria-controls="game-overview move-playback">
+              <span aria-hidden="true">☷</span> <span id="review-view-label">Moves</span>
+            </button>
+          </div>
+          <label id="game-picker" class="game-picker" hidden>
+            <span id="game-file-info"></span>
+            <select id="game-select" aria-label="Game from the PGN file"></select>
+          </label>
+          <details id="game-overview">
+            <summary>Game overview</summary>
+            <table id="overview-stats" aria-label="Player accuracy and move counts"><thead></thead><tbody></tbody></table>
+            <button id="start-review" type="button">Start review</button>
+          </details>
+          <div id="move-playback" hidden>
+            <button id="next-mate" class="text-button" type="button" hidden>Next missed mate</button>
+            <div class="moves-scroll">
+              <table class="moves">
+                <thead>
+                  <tr><th scope="col">Move</th><th scope="col">White</th><th scope="col">Black</th></tr>
+                </thead>
+                <tbody id="moves"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="coach-session" class="feature-panel" hidden>
+          <p id="puzzle-rating-status" role="status" class="muted"></p>
+          <p id="coach-session-progress" class="muted" role="status"></p>
+          <details id="puzzle-engine-lines" hidden>
+            <summary>Engine lines before your move</summary>
+            <ol></ol>
+          </details>
+          <button id="next-coach-mistake" type="button" class="secondary" hidden>Next mistake</button>
+        </section>
+
+        <section id="retry-panel" class="feature-panel" aria-labelledby="retry-title" hidden>
+          <h3 id="retry-title">Find the better move</h3>
+          <p id="daily-candidates" hidden></p>
+          <p id="retry-played" class="muted"></p>
+          <p id="retry-hint" class="muted" role="status"></p>
+          <p id="retry-status" class="muted" role="status"></p>
+          <div class="live-actions">
+            <button id="hint-piece" type="button" class="secondary">Hint: Piece to move</button>
+            <button id="hint-tactic" type="button" class="secondary" hidden>Hint: Tactic</button>
+            <button id="reveal-retry" type="button">Reveal solution</button>
+            <button id="skip-retry" class="secondary" type="button">Skip</button>
+          </div>
+        </section>
+
+        <section id="standalone-variation" aria-label="Active variation" hidden>
+          <div id="standalone-variation-content"></div>
+        </section>
+
+        <section id="live-review" aria-labelledby="live-title">
+          <div class="moment-heading">
+            <h3 id="live-title">Live board</h3>
+            <span id="live-grade" class="finding" hidden></span>
+          </div>
+          <p id="live-status" class="muted" role="status">Click or drag a piece to explore.</p>
+          <section id="live-explanation" class="explanation" aria-labelledby="live-explanation-heading" hidden>
+            <h4 id="live-explanation-heading">Move explanation</h4>
+            <p id="live-reason"></p>
+          </section>
+          <section id="position-explanation" class="explanation" aria-labelledby="position-explanation-heading" hidden>
+            <h4 id="position-explanation-heading">Position explanation</h4>
+            <p id="position-reason"></p>
+          </section>
+          <div class="live-actions">
+            <button id="live-best" class="secondary" type="button" hidden></button>
+            <button id="live-return" class="text-button" type="button" hidden>Return to game</button>
+          </div>
+        </section>
+
+        <div id="results" hidden>
+
+          <section id="move-detail" class="move-detail" aria-labelledby="move-title">
+            <div class="moment-heading">
+              <h3 id="move-title">Starting position</h3>
+              <span id="finding" class="finding" hidden></span>
+              <span id="mate-finding" class="finding warning" hidden></span>
+            </div>
+            <div id="move-comparison" class="move-comparison" aria-label="Compare moves from this position" hidden>
+              <button id="attempt-preview" class="choice" type="button" aria-pressed="false" hidden>
+                <span>Your puzzle move</span><strong id="attempt-san"></strong>
+                <span id="attempt-eval" class="eval"></span>
+              </button>
+              <button id="played-preview" class="choice" type="button" aria-pressed="false">
+                <span id="played-preview-label">Played in game</span>
+                <strong id="played-san"></strong>
+                <span id="played-eval" class="eval"></span>
+              </button>
+              <button id="best-preview" class="choice" type="button" aria-pressed="false">
+                <span>Stockfish suggestion</span>
+                <strong id="best-san"></strong>
+                <span id="best-eval" class="eval"></span>
+              </button>
+            </div>
+            <section id="move-explanation" class="explanation" aria-labelledby="move-explanation-heading" hidden>
+              <h4 id="move-explanation-heading">Move explanation</h4>
+              <p id="classification-reason"></p>
+            </section>
+            <button id="start-retry" class="secondary" type="button" hidden>Try a better move</button>
+            <p id="retry-feedback" class="muted" role="status"></p>
+          </section>
+
+          <div class="game-practice-controls">
+            <select id="fix-game-side" aria-label="Side to practice">
+              <option value="">Choose your side</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+            <button id="fix-game-mistakes" type="button" class="secondary">Fix your mistakes</button>
+          </div>
+          <div id="review-detail" hidden>
+            <div id="critical-nav" class="feature-panel critical-nav" aria-label="Critical moment navigation" hidden>
+              <span id="critical-status" class="muted">Critical moments</span>
+              <div>
+                <button id="previous-critical" type="button" class="secondary" aria-label="Previous critical moment">‹</button>
+                <button id="next-critical" type="button" class="secondary" aria-label="Next critical moment">›</button>
+              </div>
+            </div>
+
+            <details id="game-coaching" class="json-panel" hidden>
+              <summary>Coaching summary</summary>
+              <div id="coaching-sides"></div>
+              <ol id="coaching-moments"></ol>
+            </details>
+            <details id="export-panel" class="json-panel">
+              <summary>Analysis JSON</summary>
+              <button id="download" type="button" class="secondary">Download JSON</button>
+              <pre id="json"></pre>
+            </details>
+          </div>
+        </div>
+        <details id="engine-lines">
+          <summary>Engine lines</summary>
+          <p id="engine-lines-status" class="muted" role="status"></p>
+          <ol id="engine-line-list"></ol>
+        </details>
+
+      </section>
+    </div>
+    <nav id="mini-games" aria-label="Unrated mini-games" hidden>
+      <a href="/puzzles/fork-sprint" data-workspace>
+        <img src="/static/pieces/cburnett/wN.svg" alt="">
+        <span><strong>Fork Sprint</strong><small>Fork the king and queen in 60 seconds.</small></span>
+      </a>
+      <a href="/puzzles/mate-sprint" data-workspace>
+        <img src="/static/pieces/cburnett/wQ.svg" alt="">
+        <span><strong>Mate Sprint</strong><small>Find mates in one against the clock.</small></span>
+      </a>
+      <a href="/puzzles/move-memory" data-workspace>
+        <img src="/static/pieces/cburnett/wB.svg" alt="">
+        <span><strong>Move Memory</strong><small>Watch an opening and play it back.</small></span>
+      </a>
+    </nav>
+    <aside id="term-popover" class="review-popover" role="dialog" aria-labelledby="term-dialog-title" hidden>
+      <div class="popover-heading">
+        <h4 id="term-dialog-title"></h4>
+        <button type="button" class="term-close text-button" aria-label="Close definition">×</button>
+      </div>
+      <p class="term-definition"></p>
+      <p class="term-detail muted" hidden></p>
+      <p class="term-context muted" hidden></p>
+      <button type="button" class="term-highlight secondary" hidden>Highlight on board</button>
+    </aside>
+
+    <aside id="line-preview" class="review-popover" aria-hidden="true" hidden>
+      <p class="preview-caption muted"></p>
+      <div class="board variation-mini"></div>
+    </aside>
+
+    <dialog id="my-games-dialog" class="review-settings" aria-labelledby="my-games-title">
+      <header class="settings-header">
+        <h2 id="my-games-title">Saved Games</h2>
+        <form method="dialog"><button class="board-tool" type="submit" aria-label="Close My Games">×</button></form>
+      </header>
+      <div class="account-content">
+        <div class="collection-controls">
+          <select id="game-collection-filter" aria-label="Filter saved games by collection"><option value="">All saved games</option></select>
+          <button id="review-collection" type="button" class="secondary" hidden>Review collection</button>
+        </div>
+        <p id="my-games-status" class="muted" role="status"></p>
+        <ul id="my-games-list"></ul>
+        <button type="button" id="my-games-more" class="secondary" hidden>Load more</button>
+        <section class="recent-history" aria-labelledby="recent-history-title">
+          <h3 id="recent-history-title">Recent games</h3>
+          <p id="recent-history-status" class="muted" role="status"></p>
+          <label for="recent-history-select" hidden>Choose a recent game</label>
+          <select id="recent-history-select" aria-label="Recent games from your linked account" hidden></select>
+          <button id="recent-history-analyze" type="button" hidden>Analyze game</button>
+          <button id="recent-history-retry" type="button" class="secondary" hidden>Try again</button>
+        </section>
+      </div>
+    </dialog>
+
+    <div id="move-actions" aria-label="Move actions" hidden>
+      <button type="button" data-move-action="before">Comment before</button>
+      <button type="button" data-move-action="after">Comment after</button>
+      <button type="button" data-move-action="edit">Edit move</button>
+      <button type="button" data-move-action="remove">Delete move</button>
+      <button type="button" data-move-action="continue">Insert continuation</button>
+    </div>
+    <dialog id="move-annotation" class="review-settings" aria-labelledby="move-annotation-title">
+      <form method="dialog">
+        <header class="settings-header">
+          <h2 id="move-annotation-title">Comment</h2>
+        </header>
+        <div class="account-content">
+          <textarea id="move-comment" aria-labelledby="move-annotation-title" rows="4" maxlength="500"></textarea>
+          <div class="live-actions">
+            <button value="save">Save comment</button>
+            <button value="cancel" class="secondary">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="daily-finished" class="review-settings" aria-labelledby="daily-finished-title">
+      <div id="daily-confetti" aria-hidden="true"></div>
+      <div class="daily-celebration">
+        <h2 id="daily-finished-title">Daily plan complete!</h2>
+        <p>New exercises arrive at 12:00 AM UTC.</p>
+        <a class="button" href="/home">Return home</a>
+      </div>
+    </dialog>
+    <section id="account-settings" class="account-settings-page" aria-labelledby="account-settings-title" hidden>
+      <header class="settings-header">
+        <h2 id="account-settings-title">Account settings</h2>
+        <div class="settings-actions">
+          <button type="button" class="secondary" id="tour-replay">Replay guide</button>
+          <a href="/home" data-workspace>Back to Home</a>
+        </div>
+      </header>
+      <div class="account-content">
+        <div class="settings-sections" role="group" aria-label="Settings sections">
+          <button type="button" id="settings-chess" class="secondary" aria-pressed="true">Chess</button>
+          <button type="button" id="settings-appearance" class="secondary" aria-pressed="false">Board</button>
+          <button type="button" id="settings-personal" class="secondary" aria-pressed="false">Personal</button>
+        </div>
+        <section id="account-board" class="settings-content" hidden aria-label="Board settings" data-studio></section>
+        <form id="account-settings-form" class="account-form" hidden>
+          <label for="profile-platform">Link a platform (optional)</label>
+          <select id="profile-platform" name="platform">
+            <option value="">Skip linking and use a rating range</option>
+            <option value="chesscom">Chess.com</option>
+            <option value="lichess">Lichess</option>
+          </select>
+          <label for="profile-chesscom">Chess.com username</label>
+          <input id="profile-chesscom" name="chesscom_username" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_\-]{1,30}">
+          <small id="profile-chesscom-hint" class="muted">One username correction is allowed after linking.</small>
+          <label for="profile-lichess">Lichess username</label>
+          <input id="profile-lichess" name="lichess_username" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_\-]{1,30}">
+          <label for="profile-review-mode">Main mode for AI review</label>
+          <select id="profile-review-mode" name="review_mode"><option value="">Choose a game mode</option></select>
+          <fieldset id="profile-training-modes"><legend>Modes for lessons and puzzles</legend></fieldset>
+          <button type="submit">Save preferences</button>
+        </form>
+        <form id="personal-settings-form" class="account-form" hidden>
+          <label for="personal-name">Name or nickname</label>
+          <input id="personal-name" name="display_name" maxlength="48" autocomplete="nickname" aria-describedby="personal-name-note">
+          <small id="personal-name-note" class="muted">Shown on your home page. A nickname is fine.</small>
+          <button type="submit">Save name</button>
+        </form>
+        <div id="personal-credentials" hidden>
+          <section class="credential-section">
+            <div class="settings-header">
+              <div><h3>Email</h3><p id="personal-email-display"></p></div>
+              <button id="edit-personal-email" class="secondary" type="button" aria-label="Edit email" aria-expanded="false" aria-controls="personal-email-form">✎</button>
+            </div>
+            <form id="personal-email-form" class="account-form" hidden>
+              <label for="personal-email-current">Current email</label>
+              <input id="personal-email-current" type="email" readonly>
+              <label for="personal-email">New email</label>
+              <input id="personal-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+              <label for="personal-email-password">Current password</label>
+              <input id="personal-email-password" name="current_password" type="password" maxlength="128" autocomplete="current-password" required>
+              <button type="submit">Update email</button>
+            </form>
+          </section>
+          <section class="credential-section">
+            <button id="edit-personal-password" class="secondary" type="button" aria-expanded="false" aria-controls="personal-password-form">Change password</button>
+            <form id="personal-password-form" class="account-form" hidden>
+              <label for="personal-current">Current password</label>
+              <input id="personal-current" name="current_password" type="password" maxlength="128" autocomplete="current-password" required>
+              <label for="personal-password">New password</label>
+              <input id="personal-password" name="new_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+              <label for="personal-confirm">Confirm new password</label>
+              <input id="personal-confirm" type="password" maxlength="128" autocomplete="new-password" required>
+              <button type="submit">Update password</button>
+            </form>
+          </section>
+        </div>
+        <p id="account-settings-status" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ACCOUNT_DIALOG -->
+
+    <dialog id="settings-panel" class="review-settings" aria-labelledby="settings-title">
+      <header class="settings-header">
+        <h2 id="settings-title">Review settings</h2>
+        <form method="dialog"><button class="board-tool" type="submit" aria-label="Close settings">×</button></form>
+      </header>
+      <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+        <button type="button" id="settings-tab-engine" role="tab" aria-controls="settings-engine" aria-selected="true" autofocus>Engine</button>
+        <button type="button" id="settings-tab-analysis" role="tab" aria-controls="settings-analysis" aria-selected="false" tabindex="-1">Analysis</button>
+        <button type="button" id="settings-tab-board" role="tab" aria-controls="settings-board" aria-selected="false" tabindex="-1">Board</button>
+      </div>
+      <section class="settings-content" id="settings-engine" role="tabpanel" aria-labelledby="settings-tab-engine">
+        <label class="check"><input type="checkbox" data-preference="showEngineLines" checked> Show engine lines</label>
+        <div class="settings-fields">
+          <label>Lines
+            <select id="multipv" name="multipv" form="analysis-form" data-preference="multipv">
+              <option>1</option><option>2</option><option value="3" selected>3</option><option>4</option><option>5</option>
+            </select>
+          </label>
+          <label>Depth
+            <select id="depth" name="depth" form="analysis-form" data-preference="depth">
+              <option>8</option><option>10</option><option>12</option><option value="14" selected>14</option>
+              <option>16</option><option>18</option><option>20</option><option>22</option>
+            </select>
+          </label>
+          <label>Threads
+            <select id="threads" name="threads" form="analysis-form" data-preference="threads">
+              <option value="1" selected>1</option><option>2</option><option>4</option><option>8</option>
+            </select>
+          </label>
+          <label>Hash (MiB)
+            <select id="hash" name="hash_mb" form="analysis-form" data-preference="hash_mb">
+              <option>16</option><option>32</option><option>64</option><option value="128" selected>128</option>
+              <option>256</option><option>512</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted">Game review and live lines use browser Stockfish with one thread and up to 128 MiB of hash. <a href="/static/stockfish/SOURCE.txt" target="_blank" rel="noopener">Engine source and license</a></p>
+        <p id="engine-pending" class="muted" hidden>Engine changes take effect when you reanalyze.</p>
+        <button id="reanalyze" type="button" class="secondary" disabled>Apply &amp; reanalyze</button>
+      </section>
+      <section class="settings-content" id="settings-analysis" role="tabpanel" aria-labelledby="settings-tab-analysis" hidden>
+        <label class="check"><input type="checkbox" data-preference="findBetterMove"><span>Find the better move<small>Offer a retry on significant mistakes and misses.</small></span></label>
+        <label class="check"><input type="checkbox" data-preference="showThreats"><span>Threat visualization<small>Mark one verified immediate threat when available.</small></span></label>
+        <label class="check"><input type="checkbox" data-preference="interactiveTerms" checked><span>Interactive terminology<small>Underline tactical terms and open their definitions.</small></span></label>
+        <label class="check"><input type="checkbox" data-preference="criticalMoments" checked><span>Critical moment navigation<small>Show shortcuts to important moments in the game.</small></span></label>
+      </section>
+      <section class="settings-content" id="settings-board" role="tabpanel" aria-labelledby="settings-tab-board" hidden>
+        <div data-studio></div>
+        <label class="check"><input type="checkbox" data-preference="variationPreviews" checked><span>Engine variation previews<small>Preview the board when you hover or focus a move in an engine line.</small></span></label>
+        <label class="check"><input type="checkbox" data-preference="bestMoveArrows" checked><span>Best-move arrows<small>Draw the engine’s recommendation on the board.</small></span></label>
+      </section>
+      <footer class="settings-footer">
+        <button id="restore-preferences" type="button" class="text-button">Restore defaults</button>
+        <form method="dialog"><button type="submit" class="settings-done">Done</button></form>
+      </footer>
+    </dialog>
+
+    <dialog id="import-game" class="review-dialog" aria-labelledby="import-title">
+      <header>
+        <h2 id="import-title">New review</h2>
+        <button id="close-import" type="button" class="secondary" aria-label="Close">×</button>
+      </header>
+      <div class="source-tabs" role="group" aria-label="Game source">
+        <button type="button" aria-pressed="true" aria-controls="import-panel">Paste or upload</button>
+        <button type="button" aria-pressed="false" aria-controls="recent-games-panel">Recent games</button>
+      </div>
+      <div id="recent-games-panel" hidden>
+        <form id="recent-game-search">
+          <label for="recent-platform">Platform</label>
+          <select id="recent-platform">
+            <option value="chesscom">Chess.com</option>
+            <option value="lichess">Lichess</option>
+          </select>
+          <label for="recent-username">Username</label>
+          <input id="recent-username" required pattern="[A-Za-z0-9_\-]{1,30}" maxlength="30" autocapitalize="none" spellcheck="false">
+          <button id="load-recent-games" type="submit" class="secondary">Find games</button>
+        </form>
+        <p id="recent-games-status" class="muted" role="status"></p>
+        <div id="recent-game-results" hidden>
+          <label for="recent-game-select">Recent public games</label>
+          <select id="recent-game-select"></select>
+          <button id="analyze-recent-game" type="button">Analyze selected game</button>
+        </div>
+      </div>
+      <div id="import-panel">
+        <form id="analysis-form">
+          <div class="import-format">
+            <label for="import-format">Format</label>
+            <select id="import-format"><option value="pgn">PGN game</option><option value="fen">FEN position</option></select>
+            <button id="open-import-help" class="board-tool" type="button" aria-label="How to import a game or position" aria-haspopup="dialog" aria-controls="import-help">?</button>
+          </div>
+          <label id="import-hint" for="pgn">Paste a game or analyze the sample</label>
+          <textarea id="pgn" spellcheck="false" rows="5" required maxlength="1000000">[Event "Legal's Mate"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Nc6 4. Nc3 Bg4 5. h3 Bh5 6. Nxe5 Bxd1
+7. Bxf7+ Ke7 8. Nd5# 1-0</textarea>
+          <div class="import-actions">
+            <label class="button secondary file-button">
+              Choose file
+              <input id="file" type="file" accept=".pgn,.fen,.txt">
+            </label>
+            <button id="analyze" type="submit">Analyze game</button>
+          </div>
+        </form>
+      </div>
+      <a class="scoresheet-link" href="/scoresheet">Enter a paper scoresheet</a>
+      <p id="import-status" role="status"></p>
+    </dialog>
+    <dialog id="review-progress" class="review-dialog" aria-labelledby="progress-title" aria-describedby="progress-stage">
+      <div class="engine-art" aria-hidden="true">
+        <img src="/static/pieces/cburnett/wN.svg" alt="">
+        <img src="/static/pieces/cburnett/wK.svg" alt="">
+        <img src="/static/pieces/cburnett/wR.svg" alt="">
+      </div>
+      <p class="eyebrow">Stockfish · Game review</p>
+      <h2 id="progress-title">Analyzing your game</h2>
+      <div class="progress-track">
+        <progress id="review-bar" aria-label="Moves analyzed"></progress>
+      </div>
+      <div class="progress-caption">
+        <span id="progress-stage" aria-live="polite"></span>
+        <span id="progress-percent" aria-hidden="true"></span>
+      </div>
+      <button id="cancel-review" type="button" class="secondary">Cancel</button>
+    </dialog>
+
+    <dialog id="import-help" class="review-settings" aria-labelledby="import-help-title">
+      <header class="settings-header">
+        <h2 id="import-help-title">How to import a game or position</h2>
+        <form method="dialog"><button class="board-tool" type="submit" aria-label="Close import help" autofocus>×</button></form>
+      </header>
+      <div class="import-help-steps">
+        <h3>Upload a game</h3>
+        <ol>
+          <li>Open a finished game on your chess site and download or copy its PGN.</li>
+          <li>Select <strong>PGN game</strong>. Click <strong>Choose file</strong> to open the download, or replace the sample text with the PGN you copied.</li>
+          <li>Click <strong>Analyze game</strong>. Once it loads, select a move to read its explanation.</li>
+        </ol>
+
+        <h3>Import a position</h3>
+        <p>Select <strong>FEN position</strong>, paste the full FEN into the text box, and click <strong>Analyze position</strong>.</p>
+      </div>
+    </dialog>
+
+
+
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#workspace").hidden = true;
+        document.querySelector("#launch-help").hidden = false;
+      }
+    </script>
+  </main>
+  <footer class="site-credit">
+    <span class="mobile-policy-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span>
+
+
+  </footer>
+  <dialog id="coach-welcome" class="coach-modal" aria-labelledby="welcome-heading">
+    <form id="coach-questions">
+      <h2 id="welcome-heading">Meet your coach</h2>
+      <p class="muted">Choose a practice focus. You can change your preferences in Settings.</p>
+      <div id="coach-link">
+        <label>Link a chess account (optional)
+          <select id="coach-platform" required>
+            <option value="">Choose a platform or skip</option>
+            <option value="skip">Skip linking · enter my range</option><option value="chesscom">Chess.com</option>
+            <option value="lichess">Lichess</option>
+          </select>
+        </label>
+        <div id="coach-fields" hidden>
+          <label>Public username<input id="coach-username" autocomplete="off" maxlength="30" pattern="[a-zA-Z0-9_\-]{1,30}"></label>
+          <label>Preferred time control<select id="coach-mode"></select></label>
+          <small>ChessPlease uses your public rating. You can correct a linked Chess.com username once.</small>
+        </div>
+      </div>
+      <p id="coach-linked" class="muted"></p>
+      <label id="coach-range">What’s your usual rating?
+        <select name="rating_range" required>
+          <option value="">Choose a range</option><option value="new">New or unrated</option>
+          <option value="under800">Under 800</option><option value="800-1199">800–1199</option>
+          <option value="1200-1599">1200–1599</option><option value="1600-1999">1600–1999</option>
+          <option value="2000+">2000+</option>
+        </select>
+      </label>
+      <label>How do you like to play?
+        <select name="play_style" required>
+          <option value="">Choose a style</option><option value="learning">Still learning the rules</option>
+          <option value="attacking">I like to attack</option><option value="positional">I build up slowly</option>
+          <option value="defensive">I defend and counterattack</option><option value="balanced">A little of everything</option>
+        </select>
+      </label>
+      <p role="status"></p>
+      <div class="coach-actions"><button type="submit">Save preferences</button>
+        <button type="button" class="secondary" id="coach-later">Later</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-top"><span id="guide-count"></span><button id="guide-skip" class="text-button">Skip guide</button></div>
+    <div class="guide-track"><div></div></div>
+    <h2 id="guide-title"></h2><p id="guide-text"></p>
+    <div class="bot-row"><button class="secondary" id="guide-back">Back</button><button id="guide-next">Next</button></div>
+  </dialog>
+</body>
+</html>

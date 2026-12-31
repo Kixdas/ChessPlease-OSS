@@ -1,0 +1,202 @@
+[
+  {
+    "id": "evergreen-game",
+    "title": "Find the double check in the Evergreen Game",
+    "category": "tactics",
+    "concept": "double_check",
+    "minutes": 7,
+    "theory": "Berlin, 1852. Adolf Anderssen has given up his queen to draw Jean Dufresne’s king onto a file with a white rook. Look for a bishop move that uncovers the rook and gives a second check. Against two checks, the king itself has to move.",
+    "conditions": [
+      "What is standing between the rook and the king?",
+      "Which bishop move gives a second check?",
+      "Which bishop will deliver mate?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 22",
+        "prompt": "Trace the d-file. Which white piece is blocking its own rook?",
+        "line": [],
+        "explanation": "The bishop on d3 is the only obstacle. It can step off the file while attacking the king along a diagonal."
+      },
+      {
+        "kind": "example",
+        "fen": "1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 22",
+        "prompt": "Watch the bishop clear the file and then cut off the king.",
+        "line": [
+          "d3f5",
+          "d7e8",
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "Both the rook and bishop check on the first move. The light-squared bishop then takes away e8 and the dark-squared bishop finishes."
+      },
+      {
+        "kind": "choice",
+        "fen": "1r2k1r1/pbp1np1p/1b3P2/5B2/8/B1P2q2/P4PPP/3R2K1 w - - 2 23",
+        "prompt": "Should you take the knight now or force the king away first?",
+        "line": [
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "The bishop checks from a square protected by the rook. The knight stays on e7 until White takes it.",
+        "replies": [
+          {
+            "line": [
+              "a3e7",
+              "f3d1"
+            ],
+            "explanation": "Taking the knight too early lets the black queen capture the rook with mate."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "f5d7",
+            "explanation": "The bishop checks from a square protected by the rook. The knight stays on e7 until White takes it."
+          },
+          {
+            "uci": "a3e7",
+            "explanation": "Taking the knight too early lets the black queen capture the rook with mate."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "1r2k1r1/pbp1np1p/1b3P2/5B2/8/B1P2q2/P4PPP/3R2K1 w - - 2 23",
+        "prompt": "Drive the king away from the knight, then deliver mate.",
+        "line": [
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "The bishops cover opposite colors. The pawn on f6 guards e7 and g7."
+      },
+      {
+        "kind": "example",
+        "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+        "prompt": "Go back one move. Why is it worth giving up a queen?",
+        "line": [
+          "a4d7",
+          "e8d7",
+          "d3f5"
+        ],
+        "explanation": "The king takes the queen on the d-file and walks straight into the double check."
+      },
+      {
+        "kind": "practice",
+        "fen": "1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20",
+        "prompt": "Recreate Anderssen’s finish. Start with a rook capture on e7. Draw the king onto the d-file and use both bishops.",
+        "line": [
+          "e1e7",
+          "c6e7",
+          "a4d7",
+          "e8d7",
+          "d3f5",
+          "d7e8",
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "Black threatened mate on g2, so every white move came with check. The rook and queen cleared the way for the two bishops."
+      }
+    ]
+  },
+  {
+    "id": "shilling-trap",
+    "title": "See the danger in the Blackburne Shilling trap",
+    "category": "opening",
+    "concept": null,
+    "minutes": 7,
+    "theory": "The Blackburne Shilling trap tempts White to collect material with an early knight raid. Black spends that time attacking g2 and then e4. Follow the threat to the king before you decide whether to take a rook.",
+    "conditions": [
+      "What does the black queen attack?",
+      "Which knight can give check on f3?",
+      "Can the pinned bishop capture it?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "prompt": "White can take the pawn on e5. What would the knight stop defending?",
+        "line": [],
+        "explanation": "The knight on f3 guards the pawn on g2. White can instead exchange the knight on d4 and avoid the trap."
+      },
+      {
+        "kind": "example",
+        "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "prompt": "See one way for White to sidestep the trap.",
+        "line": [
+          "f3d4",
+          "e5d4",
+          "e1g1"
+        ],
+        "explanation": "White trades the advanced knight off the board and gets the king to safety."
+      },
+      {
+        "kind": "choice",
+        "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+        "prompt": "Play as Black. Attack the knight and the unguarded pawn with one queen move.",
+        "line": [
+          "d8g5",
+          "e5f7",
+          "g5g2"
+        ],
+        "explanation": "The queen attacks e5 and g2. White’s knight fork gives Black time to threaten the rook.",
+        "replies": [
+          {
+            "line": [
+              "d7d6",
+              "e5f7"
+            ],
+            "explanation": "The pawn attacks the knight, but it can escape with a fork of the queen and rook."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d7d6",
+            "explanation": "The pawn attacks the knight, but it can escape with a fork of the queen and rook."
+          },
+          {
+            "uci": "d8g5",
+            "explanation": "The queen attacks e5 and g2. White’s knight fork gives Black time to threaten the rook."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+        "prompt": "Why can’t the bishop on e2 take the knight?",
+        "line": [
+          "d4f3"
+        ],
+        "explanation": "The queen pins the bishop to the king. The white rook and queen occupy the king’s escape squares."
+      },
+      {
+        "kind": "practice",
+        "fen": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+        "prompt": "Check on the e-file. When the bishop blocks, finish with a knight.",
+        "line": [
+          "g2e4",
+          "c4e2",
+          "d4f3"
+        ],
+        "explanation": "The bishop looks like a defender until you notice what lies behind it."
+      },
+      {
+        "kind": "practice",
+        "fen": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+        "prompt": "Ignore the fork. Take the pawn beside the rook and finish the trap if White saves the rook and blocks with the bishop.",
+        "line": [
+          "g5g2",
+          "h1f1",
+          "g2e4",
+          "c4e2",
+          "d4f3"
+        ],
+        "explanation": "The knight on f7 never gets to collect the queen. This finish depends on White blocking with the bishop."
+      }
+    ]
+  }
+]

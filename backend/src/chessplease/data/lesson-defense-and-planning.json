@@ -1,0 +1,429 @@
+[
+  {
+    "id": "square-of-the-pawn",
+    "title": "Win a pawn race with the square rule",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 8,
+    "theory": "Picture a square whose sides are the distance the passed pawn has left to run. One corner is the pawn and one is its promotion square. If a lone defending king can reach the square in time, it usually catches the pawn. Count the move order and check for a two-square opening push.",
+    "conditions": [
+      "Count the pushes from a5 to a8. Is a two-square first move available?",
+      "Can the king on e5 enter the square whose far corner is d8?",
+      "Who moves first? Redraw the square after each pawn push."
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "8/8/8/P3k3/8/8/8/6K1 w - - 0 1",
+        "prompt": "White’s a-pawn is three moves from promotion. Picture the square ending at d8.",
+        "line": [],
+        "explanation": "The other two corners are a5 and d5. The black king on e5 is outside it, and White moves first. When a6 is played, the square shrinks before the king can enter."
+      },
+      {
+        "kind": "example",
+        "fen": "8/8/8/P3k3/8/8/8/6K1 w - - 0 1",
+        "prompt": "Push immediately. Compare it with spending a turn moving the king.",
+        "line": [
+          "a5a6",
+          "e5d6",
+          "a6a7",
+          "d6c7",
+          "a7a8q"
+        ],
+        "explanation": "The king reaches c7, one file too far away to take a new queen on a8.",
+        "replies": [
+          {
+            "line": [
+              "g1f2",
+              "e5d5",
+              "a5a6",
+              "d5c6",
+              "a6a7",
+              "c6b7",
+              "a7a8q",
+              "b7a8"
+            ],
+            "explanation": "The wasted turn lets Black enter the square on d5. After getting to b7, the king can capture the promoted piece."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "8/8/8/P3k3/8/8/8/6K1 w - - 0 1",
+        "prompt": "Which move wins the race before Black gets into the square?",
+        "line": [
+          "a5a6",
+          "e5d6",
+          "a6a7",
+          "d6c7",
+          "a7a8q"
+        ],
+        "explanation": "Pushing now means Black arrives too late.",
+        "replies": [
+          {
+            "line": [
+              "g1f2",
+              "e5d5",
+              "a5a6",
+              "d5c6",
+              "a6a7",
+              "c6b7",
+              "a7a8q",
+              "b7a8"
+            ],
+            "explanation": "The king enters on d5 and arrives on b7 in time."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "g1f2",
+            "explanation": "Black gains the turn needed to enter the square."
+          },
+          {
+            "uci": "a5a6",
+            "explanation": "This shrinks the square while the king is still outside it."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "6k1/8/8/8/p3K3/8/8/8 b - - 0 1",
+        "prompt": "Race as Black. Use the first turn to keep your pawn outside the white king’s reach.",
+        "line": [
+          "a4a3",
+          "e4d3",
+          "a3a2",
+          "d3c2",
+          "a2a1q"
+        ],
+        "explanation": "The white king cannot get from c2 to a1 in one move."
+      },
+      {
+        "kind": "theory",
+        "fen": "8/8/8/8/7k/8/1P6/6K1 w - - 0 1",
+        "prompt": "The b-pawn has never moved. Count the race twice, using a one-square push and a two-square push.",
+        "line": [],
+        "explanation": "b3 uses a turn to reach a square the pawn can skip. b4 saves a turn. That turn matters because the black king is near the edge of the pawn’s square."
+      },
+      {
+        "kind": "example",
+        "fen": "8/8/8/8/7k/8/1P6/6K1 w - - 0 1",
+        "prompt": "Compare the one-square push with the two-square push.",
+        "line": [
+          "b2b4",
+          "h4g5",
+          "b4b5",
+          "g5f5",
+          "b5b6",
+          "f5e6",
+          "b6b7",
+          "e6d7",
+          "b7b8q"
+        ],
+        "explanation": "After b4 the king is still on d7 when the pawn promotes. It cannot capture on b8 from there.",
+        "replies": [
+          {
+            "line": [
+              "b2b3",
+              "h4g5",
+              "b3b4",
+              "g5f5",
+              "b4b5",
+              "f5e5",
+              "b5b6",
+              "e5d6",
+              "b6b7",
+              "d6c7",
+              "b7b8q",
+              "c7b8"
+            ],
+            "explanation": "After b3, the king reaches c7 before promotion. Even promoting with check cannot save the new queen."
+          }
+        ]
+      },
+      {
+        "kind": "conversion",
+        "fen": "8/8/8/8/7k/8/1P6/6K1 w - - 0 1",
+        "prompt": "Choose the winning push, promote, and use your queen and king to finish.",
+        "line": [
+          "b2b4",
+          "h4g5",
+          "b4b5",
+          "g5f5",
+          "b5b6",
+          "f5e6",
+          "b6b7",
+          "e6d7",
+          "b7b8q",
+          "d7c6",
+          "b8e5",
+          "c6d7",
+          "e5d5",
+          "d7c7",
+          "d5e6",
+          "c7b7",
+          "e6d6",
+          "b7c8",
+          "d6e7",
+          "c8b8",
+          "g1g2",
+          "b8c8",
+          "g2f3",
+          "c8b8",
+          "f3e4",
+          "b8c8",
+          "e4d5",
+          "c8b8",
+          "d5c6",
+          "b8c8",
+          "e7c7"
+        ],
+        "explanation": "The double-step beat the king by one turn. The queen then limited the king’s room until your king could support mate.",
+        "goal": "promotion-mate"
+      }
+    ]
+  },
+  {
+    "id": "philidor-defense",
+    "title": "Hold the Philidor rook ending",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 9,
+    "theory": "With the defending king in front of the pawn, place the rook on the attacker’s sixth rank to keep the attacking king out. If the pawn advances to that rank, send the rook behind the attacker and check from a distance.",
+    "conditions": [
+      "Is your king in front of the pawn, near its promotion square?",
+      "Can the rook on a6 stop the attacking king from reaching the sixth rank?",
+      "Once the pawn advances, is there space to check the king from behind?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "4k3/1R6/r7/3KP3/8/8/8/8 b - - 0 1",
+        "prompt": "As Black, find the rank that keeps the white king from reaching d6 or f6.",
+        "line": [],
+        "explanation": "The rook on a6 is already blocking the sixth rank. The king on e8 sits on the pawn’s promotion file. White needs its king on the sixth before it can shepherd the pawn forward."
+      },
+      {
+        "kind": "example",
+        "fen": "4k3/1R6/r7/3KP3/8/8/8/8 b - - 0 1",
+        "prompt": "Keep the rook on the sixth rank. Compare moving it behind the pawn after e6 with holding the line against a rook wait.",
+        "line": [
+          "a6h6",
+          "e5e6",
+          "h6h1",
+          "d5d6",
+          "h1d1"
+        ],
+        "explanation": "After e6, the pawn itself occupies e6 and cannot shelter the white king from checks along the files. The rook drops behind White before Kd6 gains a permanent foothold.",
+        "replies": [
+          {
+            "line": [
+              "a6h6",
+              "b7b2",
+              "h6g6"
+            ],
+            "explanation": "When White waits with Rb2, you can keep the sixth rank. Dropping back is most useful once the pawn advances."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "4k3/1R6/4P2r/3K4/8/8/8/8 b - - 0 2",
+        "prompt": "Which rook move prepares checks from behind without losing the rook?",
+        "line": [
+          "h6h1",
+          "d5d6",
+          "h1d1"
+        ],
+        "explanation": "From h1 the rook can check on d1 as soon as White’s king comes to d6.",
+        "replies": [
+          {
+            "line": [
+              "h6h7",
+              "b7h7"
+            ],
+            "explanation": "The rook on b7 takes along the open seventh rank."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h6h7",
+            "explanation": "The white rook can take it immediately."
+          },
+          {
+            "uci": "h6h1",
+            "explanation": "The rook gets checking distance and can switch files as White’s king moves."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "4k3/1R6/3KP3/8/8/8/8/3r4 w - - 3 4",
+        "prompt": "The white king has to move. What changes if it switches from d6 to e5?",
+        "line": [],
+        "explanation": "Match the file of the king. From d1 your rook can switch to e1 with check. Keep your own king near e8 so the pawn cannot advance securely all the way to promotion."
+      },
+      {
+        "kind": "practice",
+        "fen": "4k3/1R6/4P3/4K3/8/8/8/3r4 b - - 4 4",
+        "prompt": "Give three consecutive checks as the king moves between e5 and f6.",
+        "line": [
+          "d1e1",
+          "e5f6",
+          "e1f1",
+          "f6e5",
+          "f1e1"
+        ],
+        "explanation": "Alternating checking files prevents White from settling in front of the pawn."
+      },
+      {
+        "kind": "practice",
+        "fen": "4k3/1R6/4P2r/3K4/8/8/8/8 b - - 0 2",
+        "prompt": "Final challenge. Get behind the pawn, then check until the position repeats for a draw.",
+        "line": [
+          "h6h1",
+          "d5d6",
+          "h1d1",
+          "d6e5",
+          "d1e1",
+          "e5f6",
+          "e1f1",
+          "f6e5",
+          "f1e1",
+          "e5f6",
+          "e1f1",
+          "f6e5",
+          "f1e1"
+        ],
+        "explanation": "The same checked position has occurred three times. The defender held by switching from a barrier to checks at the right moment."
+      }
+    ]
+  },
+  {
+    "id": "attack-the-pawn-chain",
+    "title": "Find the base of a pawn chain",
+    "concept": null,
+    "category": "middlegame",
+    "minutes": 8,
+    "theory": "A pawn chain uses each pawn to support the next. Against a locked center, identify which pawn supports the chain and how the opponent can reinforce it. Calculate how an exchange might open a file or let a piece take over the pressure.",
+    "conditions": [
+      "Which pawn holds up e5? Trace the chain back to d4.",
+      "Can you attack that base with a pawn of your own?",
+      "If White supports it with c3, which pieces can add pressure?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Black to move. White’s d4 pawn supports e5. Which push makes d4 a target?",
+        "line": [],
+        "explanation": "Playing …c5 puts a pawn directly on the line of attack to d4. White can reinforce d4 with c3, so decide how the knight and queen will add pressure after c3."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Follow the pressure against d4, then compare what changes if White captures on c5.",
+        "line": [
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "g1f3",
+          "d8b6"
+        ],
+        "explanation": "The knight on c6 attacks d4 and the queen on b6 eyes b2. The c5 pawn is still blocking the queen’s diagonal to d4. That line can open when the c-pawn exchanges.",
+        "replies": [
+          {
+            "line": [
+              "c7c5",
+              "d4c5",
+              "f8c5",
+              "g1f3",
+              "b8c6"
+            ],
+            "explanation": "If White takes on c5, the d-pawn leaves the center and the bishop develops with the recapture."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Which push attacks the base of the chain right away?",
+        "line": [
+          "c7c5",
+          "c2c3",
+          "b8c6"
+        ],
+        "explanation": "The c-pawn attacks d4 immediately. The knight can keep up the pressure after c3.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "g1f3"
+            ],
+            "explanation": "The h-pawn move leaves d4 alone and White can develop with the center intact."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h7h6",
+            "explanation": "This pawn move spends a turn on the wing without challenging the center."
+          },
+          {
+            "uci": "c7c5",
+            "explanation": "The c-pawn attacks d4, the pawn that supports e5."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4",
+        "prompt": "Play the same idea from White’s side. Follow the c-pawn’s attack on d5.",
+        "line": [
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "c4d5",
+          "e6d5"
+        ],
+        "explanation": "White’s c-pawn put pressure on the base at d5. After the exchange, Black’s pawn from e6 has to take over the base and the e-file opens for play."
+      },
+      {
+        "kind": "practice",
+        "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+        "prompt": "As Black, develop the knight that pressures d4, then use your queen to make a second threat.",
+        "line": [
+          "b8c6",
+          "g1f3",
+          "d8b6"
+        ],
+        "explanation": "…Qb6 makes White account for b2 as well as d4. Look at the defender’s duties before exchanging."
+      },
+      {
+        "kind": "practice",
+        "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+        "prompt": "Final challenge. Exchange on d4 and reroute your knight to f5. Then calculate what happens if you take the pawn on d4.",
+        "line": [
+          "c5d4",
+          "c3d4",
+          "g8h6",
+          "e1g1",
+          "h6f5",
+          "b1c3",
+          "f5d4",
+          "f3d4",
+          "b6d4",
+          "d1d4",
+          "c6d4",
+          "c1e3",
+          "d4e2"
+        ],
+        "guidance": {
+          "b1c3": "The queen on b6 and both knights attack d4. Count how the trades work if your knight on f5 takes first.",
+          "d1d4": "White’s queen took yours. Take it back with your knight on c6."
+        },
+        "explanation": "White replaced the d-pawn with the c-pawn. The knight on f5 and queen on b6 pile onto d4. After the queen trade, Black can trade the remaining knight for the bishop on e2 and stay a pawn ahead."
+      }
+    ]
+  }
+]

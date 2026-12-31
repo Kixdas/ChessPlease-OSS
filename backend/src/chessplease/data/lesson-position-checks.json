@@ -1,0 +1,340 @@
+{
+  "wrong-bishop": {
+    "prompt": "Can White win this position?",
+    "positions": [
+      {
+        "fen": "8/8/P1K5/8/3B4/8/7k/8 w - - 0 1",
+        "answer": true,
+        "explanation": "The bishop is on the wrong color for a8, but Black’s king is far away. White can play a7 and promote on the next turn. The wrong-bishop draw requires the defender to reach or control the corner in time."
+      },
+      {
+        "fen": "k7/8/PK6/4B3/8/8/8/8 w - - 0 1",
+        "answer": false,
+        "explanation": "Black’s king is already on a8. The dark-squared bishop can never check that light square. Pushing a7 would cover b8 and leave the king with no legal move, so it would be stalemate."
+      }
+    ],
+    "final": {
+      "explanation": "The bishop can check the h8 corner. Use your king and pawn to cover the escape squares, then give mate or promote if the king runs."
+    }
+  },
+  "greek-gift": {
+    "prompt": "Can White use a Greek Gift sacrifice on h7 here?",
+    "positions": [
+      {
+        "fen": "r1b2rk1/pp1qnppp/2p1p3/n2pP3/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
+        "answer": true,
+        "explanation": "Neither knight can take on h7. After Bxh7+ Kxh7, Ng5+ clears the diagonal for the queen. If the king returns to g8, Qh5 threatens mate on h7. Black can play Re8 to make room on f8, so keep calculating.",
+        "illustrations": [
+          [
+            "d3h7",
+            "g8h7",
+            "f3g5",
+            "h7g8",
+            "d1h5",
+            "f8e8",
+            "h5h7",
+            "g8f8"
+          ]
+        ]
+      },
+      {
+        "fen": "r1b2rk1/ppqb1ppp/2n1pn2/3pP3/3P4/P2B1N2/1PP2PPP/1NBQ1RK1 w - - 0 1",
+        "answer": false,
+        "explanation": "The knight on f6 guards h7. After Bxh7+ it can take with …Nxh7 and keep the king on g8. White can capture that knight with the e-pawn instead.",
+        "illustrations": [
+          [
+            "d3h7",
+            "f6h7"
+          ]
+        ]
+      }
+    ],
+    "final": {
+      "explanation": "The bishop can draw the king out, the knight can follow with check, and the queen can join the attack. Against the king’s forward escape in the exercise, calculate how to win material."
+    }
+  },
+  "key-squares": {
+    "prompt": "Can White force the pawn through to promotion?",
+    "positions": [
+      {
+        "fen": "8/7k/8/5K2/6P1/8/8/8 w - - 0 1",
+        "answer": true,
+        "explanation": "Kf6 reaches a key square two ranks ahead of the g4 pawn. After Kh6, g5+ gains time. Pushing g5 first allows Kg7 and Black holds a draw.",
+        "illustrations": [
+          [
+            "f5f6",
+            "h7h6",
+            "g4g5"
+          ],
+          [
+            "g4g5",
+            "h7g7"
+          ]
+        ]
+      },
+      {
+        "fen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
+        "answer": false,
+        "explanation": "White has the move, so Black has the opposition. After Kd4 Kd6, even e4 is met by …Ke6. Black can keep the white king away from the key squares.",
+        "illustrations": [
+          [
+            "e4d4",
+            "e6d6",
+            "e3e4",
+            "d6e6"
+          ]
+        ]
+      }
+    ],
+    "final": {
+      "explanation": "White can take the opposition with Kc5. When the defender gives ground, get in front of the pawn and escort it to promotion."
+    }
+  },
+  "reserve-tempos": {
+    "prompt": "Can White win the locked-pawn standoff by forcing Black to give ground first?",
+    "positions": [
+      {
+        "fen": "8/8/8/2Kp4/3Pk3/8/P7/8 w - - 0 1",
+        "answer": true,
+        "explanation": "White can play a3 and leave the two kings where they are. Black has to leave the d5 pawn. For example, after Kd3, Kxd5 wins it and protects d4.",
+        "illustrations": [
+          [
+            "a2a3",
+            "e4d3",
+            "c5d5"
+          ]
+        ]
+      },
+      {
+        "fen": "8/8/8/8/4Kp2/5Pk1/8/8 w - - 0 1",
+        "answer": false,
+        "explanation": "The f-pawns block each other. White has no waiting move. After Kd4 the black king takes on f3, and every other king move gives up that pawn too.",
+        "illustrations": [
+          [
+            "e4d4",
+            "g3f3"
+          ]
+        ]
+      }
+    ],
+    "final": {
+      "explanation": "White still has a reserve tempo on the h-file. Spend it to put Black on move, then prove the win."
+    }
+  },
+  "smothered-mate": {
+    "prompt": "Can White force smothered mate with the knight?",
+    "positions": [
+      {
+        "fen": "6rk/6pp/7N/8/8/8/6P1/6K1 w - - 0 1",
+        "answer": true,
+        "explanation": "The knight can check from f7. The rook and two pawns occupy every flight square."
+      },
+      {
+        "fen": "6rk/6p1/7N/8/8/8/6P1/6K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The missing h-pawn lets the king escape to h7."
+      }
+    ],
+    "final": {
+      "explanation": "First force the king into the corner, then make its rook block the last exit."
+    }
+  },
+  "knight-forks": {
+    "prompt": "Can White win the queen with a knight fork, possibly after a rook sacrifice?",
+    "positions": [
+      {
+        "fen": "4k3/7q/8/3N4/8/8/6P1/6K1 w - - 0 1",
+        "answer": true,
+        "explanation": "The knight can fork the two targets from f6."
+      },
+      {
+        "fen": "4k3/6pq/8/3N4/8/8/6P1/6K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The g-pawn is free to capture the knight on f6."
+      }
+    ],
+    "final": {
+      "explanation": "The rook on the g-file pins the pawn. Use the other rook to draw the queen onto the fork square."
+    }
+  },
+  "skewer": {
+    "prompt": "Can White use a check to skewer the king and queen, allowing for promotion?",
+    "positions": [
+      {
+        "fen": "3q4/8/8/3k4/8/8/6P1/R5K1 w - - 0 1",
+        "answer": true,
+        "explanation": "The rook can check along the d-file. The king blocks any defense by the queen."
+      },
+      {
+        "fen": "3q4/8/8/3k4/8/3P4/8/R5K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The pawn on d3 blocks the rook’s line to the king."
+      }
+    ],
+    "final": {
+      "explanation": "Look at the diagonal between the two promotion squares if both sides push their pawns."
+    }
+  },
+  "two-knights": {
+    "prompt": "Can White attack both the queen and rook by taking on f7 with the knight?",
+    "positions": [
+      {
+        "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w - - 0 1",
+        "answer": true,
+        "explanation": "The knight on g5 attacks f7. After the capture, it attacks both d8 and h8."
+      },
+      {
+        "fen": "r1bqkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQK2R w - - 0 1",
+        "answer": false,
+        "explanation": "The knight on f3 is too far away to join the bishop immediately."
+      }
+    ],
+    "final": {
+      "explanation": "The knight can take on f7. Prepare to check again if the king takes it."
+    }
+  },
+  "ladder-mate": {
+    "prompt": "Can White force mate with alternating rook checks in three moves or fewer?",
+    "positions": [
+      {
+        "fen": "5k2/R7/1R6/8/8/8/8/5K2 w - - 0 1",
+        "answer": true,
+        "explanation": "The seventh rank is closed. A rook check on the eighth rank finishes it."
+      },
+      {
+        "fen": "8/8/8/8/4k3/R7/1R6/6K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The king starts on the fourth rank. After three alternating checks it can still retreat to the seventh rank."
+      }
+    ],
+    "final": {
+      "explanation": "The king starts on the sixth rank, so three alternating checks are enough."
+    }
+  },
+  "back-rank": {
+    "prompt": "Can White force back-rank mate in at most three moves by checking up the e-file?",
+    "positions": [
+      {
+        "fen": "3r2k1/5ppp/8/8/4R3/8/7P/4R1K1 w - - 0 1",
+        "answer": true,
+        "explanation": "The rear rook can replace the checking rook after the capture."
+      },
+      {
+        "fen": "3r2k1/5ppp/8/8/8/8/6PP/4R1K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The black rook takes the only attacker. White has no follow-up check."
+      }
+    ],
+    "final": {
+      "explanation": "Three attackers can use the file in turn. Black has two defenders and no escape square."
+    }
+  },
+  "discovered-attack": {
+    "prompt": "Can the bishop check from c5 while uncovering a rook attack on the white queen?",
+    "positions": [
+      {
+        "fen": "3r2k1/5ppp/3b4/8/7P/8/3Q2P1/6K1 b - - 0 1",
+        "answer": true,
+        "explanation": "The diagonal is open and the queen is still on d2."
+      },
+      {
+        "fen": "3r2k1/5ppp/3b4/8/3p4/8/3Q2PP/6K1 b - - 0 1",
+        "answer": false,
+        "explanation": "The pawn on d4 blocks both the checking diagonal and the rook’s file."
+      }
+    ],
+    "final": {
+      "explanation": "The front rook sees the queen once the bishop steps away with check. Calculate the recapture too."
+    }
+  },
+  "reti-study": {
+    "prompt": "Can White still catch the h-pawn if Black spends the necessary king moves to capture the c-pawn first?",
+    "positions": [
+      {
+        "fen": "8/8/1kP5/4K3/7p/8/8/8 w - - 0 1",
+        "answer": true,
+        "explanation": "The white king can head for the h-pawn as soon as Black commits to the capture."
+      },
+      {
+        "fen": "8/8/1kP5/7K/8/8/7p/8 w - - 0 1",
+        "answer": false,
+        "explanation": "Even after the black king takes the c-pawn, the h-pawn is one step from promotion and White is too far away."
+      }
+    ],
+    "final": {
+      "explanation": "Travel diagonally. Every turn Black spends on the c-pawn gives the white king time to get back."
+    }
+  },
+  "queens-gambit-accepted": {
+    "prompt": "Is the queen’s route through f3 to the corner rook available after the pawn chain breaks?",
+    "positions": [
+      {
+        "fen": "rnbqkb1r/p3pppp/5n2/1p6/2pP4/4P2P/1P3PP1/RNBQKBNR w KQkq - 1 7",
+        "answer": true,
+        "explanation": "The diagonal is open and the corner rook is still boxed in."
+      },
+      {
+        "fen": "rnbqkb1r/p3pppp/5n2/1p6/2pP4/4PN2/1P3PPP/RNBQKB1R w KQkq - 2 7",
+        "answer": false,
+        "explanation": "The white knight occupies f3. The queen cannot use that square immediately."
+      }
+    ],
+    "final": {
+      "explanation": "The a-pawn can challenge b5. If Black supports and recaptures with the c-pawn, the diagonal opens."
+    }
+  },
+  "anastasia-mate": {
+    "prompt": "Can White force Anastasia’s mate in three moves or fewer?",
+    "positions": [
+      {
+        "fen": "5r1k/4Nppp/8/1R6/7Q/8/6P1/6K1 w - - 0 1",
+        "answer": true,
+        "explanation": "The knight and pawn close the exits. The queen can open the h-file for the rook."
+      },
+      {
+        "fen": "5r2/4Np1k/8/1R6/8/8/6P1/6K1 w - - 0 1",
+        "answer": false,
+        "explanation": "The king can escape through g7. A rook check on the h-file does not finish the pattern."
+      }
+    ],
+    "final": {
+      "explanation": "A knight check clears a rank for the rook and guards two future escape squares."
+    }
+  },
+  "evergreen-game": {
+    "prompt": "Can White reach a double check on the d-file in this combination?",
+    "positions": [
+      {
+        "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+        "answer": true,
+        "explanation": "A queen sacrifice draws the king onto the file behind the bishop."
+      },
+      {
+        "fen": "1r3kr1/pbpBnp1p/1b3P2/8/8/B1P2q2/P4PPP/3R2K1 w - - 4 24",
+        "answer": false,
+        "explanation": "The king is already on f8. A single bishop check is enough to finish."
+      }
+    ],
+    "final": {
+      "explanation": "After the rook sacrifice, the queen can draw the king to d7. Find the bishop move that unlocks the rook."
+    }
+  },
+  "shilling-trap": {
+    "prompt": "Can Black use the queen on the e-file to set up a knight mate on f3 in this line?",
+    "positions": [
+      {
+        "fen": "r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2 b Qkq - 1 6",
+        "answer": true,
+        "explanation": "The e-pawn falls with check. If the bishop interposes, the knight can finish."
+      },
+      {
+        "fen": "r1bqkbnr/ppp2ppp/3p4/8/2BpP3/3P4/PPP2PPP/RNBQ1RK1 b kq - 0 6",
+        "answer": false,
+        "explanation": "White has castled and traded off the attacking knight."
+      }
+    ],
+    "final": {
+      "explanation": "The fork looks scary. The queen has time to attack g2, then pin a defender on the e-file."
+    }
+  }
+}

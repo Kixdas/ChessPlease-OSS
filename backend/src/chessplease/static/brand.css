@@ -1,0 +1,91 @@
+.brand-knight {
+  width: auto;
+  height: .85em;
+  vertical-align: -.045em;
+  margin-inline-end: .025em;
+}
+
+#account-username {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.account-knight {
+  width: auto;
+  height: 1.15em;
+  flex: none;
+}
+
+#account-name {
+  min-width: 0;
+}
+
+:root {
+  --background: #0d1420;
+  --panel: #182333;
+  --raised: #233249;
+  --line: #314156;
+  --accent: #78f0c3;
+  --muted: #adbbce;
+  --surface: linear-gradient(135deg, #1c2a3e, var(--panel) 74%);
+  --shadow: 0 12px 36px #040a1426;
+}
+body:has(.site-header, .intro, .sheet-layout, .preview-shell, .legal-page) {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 80% 20%, #21425980, transparent 56%), var(--background);
+}
+.site-header .wordmark, header .brand { color: var(--ink); }
+.site-header nav a, header nav[aria-label="Early access"] a {
+  font-size: .92rem; font-weight: 600; color: var(--muted); text-decoration: none;
+}
+.site-header nav a:is(:hover, [aria-current]), header nav[aria-label="Early access"] a:hover { color: var(--accent); }
+.site-header button, .site-header #account-signup, .preview-header .button, .demo .controls button {
+  border-radius: 10px; padding: 10px 14px;
+}
+.site-kicker {
+  display: flex; align-items: center; gap: 10px; color: var(--accent);
+  font-size: .74rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px;
+}
+.site-kicker::before {
+  content: ""; width: 17px; height: 17px; border-radius: 4px;
+  background: repeating-conic-gradient(currentColor 0 25%, #78f0c333 0 50%) center/12px 12px;
+}
+body .board-stage, body .demo {
+  background: radial-gradient(ellipse at 85% 100%, #246358, transparent 65%), var(--surface);
+  border: 1px solid #ffffff18; border-radius: 26px; box-shadow: 0 25px 56px #0309154a;
+}
+.board-stage .stage-grid {
+  mask-image: linear-gradient(120deg, transparent, black 80%);
+  background: repeating-conic-gradient(#94f5db22 0 25%, transparent 0 50%) center / 112px 112px;
+}
+.board-stage .demo-caption, .demo .match { color: var(--accent); font-weight: 660; letter-spacing: .01em; }
+.board-stage .demo-move { color: #e1edf5; font-size: .9rem; }
+.hero .primary-link { padding: 14px 20px; }
+body .features a, body .sheet-card, body .preview-card {
+  background: var(--surface); border-color: #ffffff16; border-radius: 16px; box-shadow: var(--shadow);
+}
+body .features a { padding: 22px; }
+.features h2 { letter-spacing: -.02em; }
+.preview-banner { border-radius: 16px; padding: 18px 22px; background: linear-gradient(125deg, #174039, #192739); }
+.preview-nav a { padding: 10px 12px; font-weight: 600; font-size: .92rem; }
+.preview-nav a[aria-current] { background: #174039; }
+.preview-header .button { text-decoration: none; }
+@media (max-width: 600px) {
+  .site-header nav, header nav[aria-label="Early access"] { gap: 4px 15px; }
+  .site-header nav a, header nav[aria-label="Early access"] a { font-size: .83rem; padding-block: 5px; }
+  .demo .controls button { padding: 9px; }
+  .site-header #account-controls button { padding: 8px; }
+  .site-kicker { margin-bottom: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview-nav a, .site-header nav a, .demo button, .features a, .sheet-card button {
+    transition: transform .18s ease, color .18s, background-color .18s, border-color .18s;
+  }
+  .preview-content { animation: reveal-page .32s ease-out; }
+  @keyframes reveal-page { from { transform: translateY(8px); opacity: 0; } }
+}
+.wordmark, .brand { white-space: nowrap; }
+@media(max-width: 560px) {
+  .premium .site-header { flex-wrap: wrap; padding-block: 14px; }
+}

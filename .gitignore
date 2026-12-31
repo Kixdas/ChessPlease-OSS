@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated analysis output and OS files
+analysis.json
+.DS_Store
+.neon
+node_modules/
+
+backend/dist/
+backend/build/
+
+# Local accounts and credentials
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.p12
+*.log
+*.dump
+*.sql
+*.pgpass

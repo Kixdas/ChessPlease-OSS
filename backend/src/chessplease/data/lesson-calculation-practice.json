@@ -1,0 +1,603 @@
+[
+  {
+    "id": "back-rank",
+    "title": "Break through on the back rank",
+    "category": "tactics",
+    "concept": "back_rank_weakness",
+    "minutes": 7,
+    "theory": "The pawns in front of a castled king can become a wall. Picture a rook checking along the eighth rank. Count every piece that can take it or block the check. If you can replace each attacker as it falls, you may have a forced mate.",
+    "conditions": [
+      "Can the king step through its pawn wall?",
+      "Which defender can take the first rook?",
+      "What will give the last check?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "6k1/5ppp/8/8/8/8/6PP/4R1K1 w - - 0 1",
+        "prompt": "Name the three pieces that keep the black king on the back rank.",
+        "line": [],
+        "explanation": "The pawns on f7, g7 and h7 take away all three exits. One rook can cover the entire eighth rank."
+      },
+      {
+        "kind": "example",
+        "fen": "6k1/5ppp/8/8/8/8/6PP/4R1K1 w - - 0 1",
+        "prompt": "Use the open file to reach the eighth rank.",
+        "line": [
+          "e1e8"
+        ],
+        "explanation": "The king cannot move along the checking line. There is no defender to capture the rook or block the check."
+      },
+      {
+        "kind": "example",
+        "fen": "6k1/5pp1/7p/8/8/8/6PP/4R1K1 w - - 0 1",
+        "prompt": "One pawn has moved. Predict where the king goes.",
+        "line": [
+          "e1e8",
+          "g8h7"
+        ],
+        "explanation": "The pawn on h6 leaves h7 open. When you defend a similar position, look for a safe escape square before the check arrives."
+      },
+      {
+        "kind": "choice",
+        "fen": "3r2k1/5ppp/8/8/8/4R3/6PP/4R1K1 w - - 0 1",
+        "prompt": "Should the first rook check immediately or leave the e-file?",
+        "line": [
+          "e3e8",
+          "d8e8",
+          "e1e8"
+        ],
+        "explanation": "The front rook pulls the defender onto the same file as the rear rook.",
+        "replies": [
+          {
+            "line": [
+              "e3d3",
+              "d8d3"
+            ],
+            "explanation": "The rook on d8 can capture down the open file. White has lost the second wave of the attack."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "e3e8",
+            "explanation": "The front rook pulls the defender onto the same file as the rear rook."
+          },
+          {
+            "uci": "e3d3",
+            "explanation": "The rook on d8 can capture down the open file. White has lost the second wave of the attack."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "3r2k1/5ppp/8/8/8/4R3/6PP/4R1K1 w - - 0 1",
+        "prompt": "Make the defender take your first rook. Recapture with the second one.",
+        "line": [
+          "e3e8",
+          "d8e8",
+          "e1e8"
+        ],
+        "explanation": "The second rook recaptures with mate. Count the attackers that can reach the checking square in turn."
+      },
+      {
+        "kind": "theory",
+        "fen": "r2r2k1/5ppp/4Q3/8/8/4R3/6PP/4R1K1 w - - 0 1",
+        "prompt": "Now two rooks guard the back rank. Trace your three attackers from front to back.",
+        "line": [],
+        "explanation": "The nearer black rook blocks the farther one. The queen can clear the file for both white rooks."
+      },
+      {
+        "kind": "practice",
+        "fen": "r2r2k1/5ppp/4Q3/8/8/4R3/6PP/4R1K1 w - - 0 1",
+        "prompt": "Force mate in three. Offer the front piece first and keep checking on the same square.",
+        "line": [
+          "e6e8",
+          "d8e8",
+          "e3e8",
+          "a8e8",
+          "e1e8"
+        ],
+        "explanation": "Both defenders had to capture. The final rook reaches the eighth rank with nothing left to stop it."
+      }
+    ]
+  },
+  {
+    "id": "discovered-attack",
+    "title": "Uncover an attack with check",
+    "category": "middlegame",
+    "concept": "discovered_attack",
+    "minutes": 7,
+    "theory": "Look for two pieces on the same line as an enemy queen. If the front piece can move with check, the piece behind it may get a free shot at the queen. Play these positions as Black.",
+    "conditions": [
+      "What is hidden behind your bishop?",
+      "Which bishop move checks the king and clears the file?",
+      "Can White save the queen while answering the check?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q2PP/6K1 b - - 0 1",
+        "prompt": "Follow the d-file from your rook to White’s queen. Which piece interrupts the attack?",
+        "line": [],
+        "explanation": "Your bishop blocks the rook. If the bishop simply moves aside, the queen can run. Find a way to make the king respond first."
+      },
+      {
+        "kind": "example",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q2PP/6K1 b - - 0 1",
+        "prompt": "Compare a king retreat with blocking the check.",
+        "line": [
+          "d6c5",
+          "g1h1",
+          "d8d2"
+        ],
+        "explanation": "The bishop checks along the diagonal to g1. While the king moves, the rook gains access to the queen.",
+        "replies": [
+          {
+            "line": [
+              "d6c5",
+              "d2d4",
+              "c5d4"
+            ],
+            "explanation": "The queen tries to close the diagonal. The bishop takes it with another check."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q1PPP/6K1 b - - 0 1",
+        "prompt": "Notice the extra white pawn before playing the same move.",
+        "line": [
+          "d6c5",
+          "d2d8"
+        ],
+        "explanation": "The pawn on f2 stops the check. The queen can take the rook first."
+      },
+      {
+        "kind": "choice",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q2PP/6K1 b - - 0 1",
+        "prompt": "Which bishop move clears the file with tempo?",
+        "line": [
+          "d6c5",
+          "g1h1",
+          "d8d2"
+        ],
+        "explanation": "The bishop gives check and the rook attacks the queen. Two different pieces create the threats.",
+        "replies": [
+          {
+            "line": [
+              "d6e5",
+              "d2d8"
+            ],
+            "explanation": "The queen gets the first capture. Moving the bishop without check even allows back-rank mate."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d6e5",
+            "explanation": "The queen gets the first capture. Moving the bishop without check even allows back-rank mate."
+          },
+          {
+            "uci": "d6c5",
+            "explanation": "The bishop gives check and the rook attacks the queen. Two different pieces create the threats."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q2PP/3R2K1 b - - 0 1",
+        "prompt": "Check the king and take the queen even though a rook now protects it.",
+        "line": [
+          "d6c5",
+          "g1h1",
+          "d8d2"
+        ],
+        "explanation": "The rook on d1 can recapture, but giving up one rook for a queen is a favorable exchange."
+      },
+      {
+        "kind": "example",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/3Q2PP/3R2K1 b - - 0 1",
+        "prompt": "Calculate the cost of a recapture before adding another attacker.",
+        "line": [
+          "d6c5",
+          "g1h1",
+          "d8d2",
+          "d1d2"
+        ],
+        "explanation": "White recovers the rook. Imagine another black rook waiting behind the first."
+      },
+      {
+        "kind": "practice",
+        "fen": "3r2k1/3r1ppp/3b4/8/8/8/3Q2PP/3R2K1 b - - 0 1",
+        "prompt": "Uncover the attack, win the queen and answer the rook recapture.",
+        "line": [
+          "d6c5",
+          "g1h1",
+          "d7d2",
+          "d1d2",
+          "d8d2"
+        ],
+        "explanation": "The rear rook finishes the exchange. Black has captured a queen and rook for one rook."
+      }
+    ]
+  },
+  {
+    "id": "reti-study",
+    "title": "Catch a pawn by taking a detour",
+    "category": "endgame",
+    "concept": null,
+    "minutes": 7,
+    "theory": "In Réti’s 1921 study the white king looks too far away. On a chessboard a diagonal step can do two jobs. Every step toward the middle brings the king closer to the running pawn and to its own passer. Make Black spend a turn choosing which race to fight.",
+    "conditions": [
+      "How many pushes does the black pawn need?",
+      "Can Black stop your passed pawn without spending a king move?",
+      "Which square keeps both plans alive?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+        "prompt": "Count the distance from your king to each pawn. What happens if you chase only the h-pawn?",
+        "line": [],
+        "explanation": "The h-pawn starts three ranks ahead. White’s c-pawn is the reason the black king cannot ignore the other side of the board."
+      },
+      {
+        "kind": "example",
+        "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+        "prompt": "Compare a straight chase and a diagonal approach.",
+        "line": [
+          "h8g7",
+          "h5h4",
+          "g7f6"
+        ],
+        "explanation": "The king has moved two ranks toward the h-pawn while gaining two files toward the c-pawn.",
+        "replies": [
+          {
+            "line": [
+              "h8h7",
+              "h5h4",
+              "h7h6",
+              "h4h3",
+              "h6g5",
+              "h3h2"
+            ],
+            "explanation": "The black pawn is one push away. White waited too long to threaten promotion on the other wing."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "8/8/k1P2K2/8/8/7p/8/8 w - - 0 1",
+        "prompt": "Black has kept pushing. Which king move brings White close enough to support the c-pawn?",
+        "line": [
+          "f6e7",
+          "h3h2",
+          "c6c7"
+        ],
+        "explanation": "White can reach d7 if needed. The pawn is ready to promote.",
+        "replies": [
+          {
+            "line": [
+              "f6g5",
+              "h3h2",
+              "c6c7",
+              "a6b7"
+            ],
+            "explanation": "Black can take the c-pawn if the white king stays far away. The pawn on h2 still threatens promotion."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "f6e7",
+            "explanation": "White can reach d7 if needed. The pawn is ready to promote."
+          },
+          {
+            "uci": "f6g5",
+            "explanation": "Black can take the c-pawn if the white king stays far away. The pawn on h2 still threatens promotion."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/8/k1P2K2/8/8/7p/8/8 w - - 0 1",
+        "prompt": "Switch to the c-pawn. If Black races, promote with check.",
+        "line": [
+          "f6e7",
+          "h3h2",
+          "c6c7",
+          "h2h1q",
+          "c7c8q"
+        ],
+        "explanation": "Both sides have a queen. White checks the king along the diagonal to a6."
+      },
+      {
+        "kind": "example",
+        "fen": "8/8/1kP5/4K3/7p/8/8/8 b - - 0 1",
+        "prompt": "Now play through Black’s two options after the white king has reached e5.",
+        "line": [
+          "b6c6",
+          "e5f4",
+          "h4h3",
+          "f4g3",
+          "h3h2",
+          "g3h2"
+        ],
+        "explanation": "Capturing on c6 costs Black a turn. White gets back just in time and the bare kings draw.",
+        "replies": [
+          {
+            "line": [
+              "h4h3",
+              "e5d6",
+              "h3h2",
+              "c6c7",
+              "h2h1q",
+              "c7c8q"
+            ],
+            "explanation": "The white king protects the c-pawn. Both sides promote."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 1",
+        "prompt": "Black’s king is closing in. Keep both options open and catch the h-pawn after the capture.",
+        "line": [
+          "f6e5",
+          "b6c6",
+          "e5f4",
+          "h4h3",
+          "f4g3",
+          "h3h2",
+          "g3h2"
+        ],
+        "explanation": "The detour through e5 kept the threat of helping your pawn alive until Black spent a move taking it."
+      },
+      {
+        "kind": "practice",
+        "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+        "prompt": "Start from Réti’s diagram. Head for the center and switch to the chase when Black takes your pawn.",
+        "line": [
+          "h8g7",
+          "h5h4",
+          "g7f6",
+          "a6b6",
+          "f6e5",
+          "b6c6",
+          "e5f4",
+          "h4h3",
+          "f4g3",
+          "h3h2",
+          "g3h2"
+        ],
+        "explanation": "You drew the game by making the black king spend two turns on the c-pawn. The straight chase would have failed."
+      }
+    ]
+  },
+  {
+    "id": "queens-gambit-accepted",
+    "title": "Challenge the extra pawn in the Queen’s Gambit",
+    "category": "opening",
+    "concept": null,
+    "minutes": 7,
+    "theory": "In the Queen’s Gambit Accepted, Black can take the c-pawn. The real question is how much time Black spends trying to keep it. Challenge the pawn chain at its base, then look at the diagonal that opens when the pawns move.",
+    "conditions": [
+      "Which pawn supports the extra pawn on c4?",
+      "What opens when the b-pawn moves again?",
+      "Which rook is trapped behind its own knight?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+        "prompt": "Find the shortest way to bring the bishop on f1 into the game.",
+        "line": [],
+        "explanation": "Moving the e-pawn frees the diagonal toward c4. A bishop recapture would restore material while developing a piece."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Compare returning the pawn and trying to hold it.",
+        "line": [
+          "g8f6",
+          "f1c4",
+          "e7e6"
+        ],
+        "explanation": "Black has a developed knight and a solid center. White has recovered the pawn.",
+        "replies": [
+          {
+            "line": [
+              "b7b5",
+              "a2a4"
+            ],
+            "explanation": "The pawn on b5 protects c4, but White can immediately attack its base."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+        "prompt": "Which pawn move challenges the defender before Black can consolidate?",
+        "line": [
+          "a2a4",
+          "c7c6",
+          "a4b5"
+        ],
+        "explanation": "The a-pawn attacks b5. A recapture with the c-pawn leaves the long diagonal open.",
+        "replies": [
+          {
+            "line": [
+              "h2h3",
+              "g8f6"
+            ],
+            "explanation": "The h-pawn does nothing to challenge the pawn chain. Black has time to develop a knight."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h2h3",
+            "explanation": "The h-pawn does nothing to challenge the pawn chain. Black has time to develop a knight."
+          },
+          {
+            "uci": "a2a4",
+            "explanation": "The a-pawn attacks b5. A recapture with the c-pawn leaves the long diagonal open."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "rnbqkbnr/p3pppp/2p5/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 5",
+        "prompt": "Trade on b5 and aim the queen at the corner rook.",
+        "line": [
+          "a4b5",
+          "c6b5",
+          "d1f3"
+        ],
+        "explanation": "The c-pawn left c6 when it recaptured. The long diagonal is open."
+      },
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        "prompt": "Look from f3 toward a8. Can the rook on a8 move sideways?",
+        "line": [],
+        "explanation": "The queen can reach f3 because the knight is still on g1. The rook’s own knight occupies b8 and the a-pawn blocks its file."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        "prompt": "Compare a knight block and a developing move that ignores the threat.",
+        "line": [
+          "d1f3",
+          "b8c6",
+          "f3c6"
+        ],
+        "explanation": "The knight interrupts the diagonal and frees b8, but the queen can take it with check.",
+        "replies": [
+          {
+            "line": [
+              "d1f3",
+              "g8f6",
+              "f3a8"
+            ],
+            "explanation": "The kingside knight develops, leaving the rook in the corner exposed."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+        "prompt": "Challenge the chain, trade on b5 and aim at the corner. If the knight blocks, capture it with check.",
+        "line": [
+          "a2a4",
+          "c7c6",
+          "a4b5",
+          "c6b5",
+          "d1f3",
+          "b8c6",
+          "f3c6"
+        ],
+        "explanation": "The pawn exchange opened the diagonal. White recovered a knight with check because Black tried to hold the gambit pawn."
+      }
+    ]
+  },
+  {
+    "id": "anastasia-mate",
+    "title": "Open the h-file for Anastasia’s mate",
+    "category": "tactics",
+    "concept": "forced_mating_combination",
+    "minutes": 7,
+    "theory": "Anastasia’s mate uses a rook along the edge and a knight that guards two escape squares. A pawn belonging to the defending side blocks the third exit. Build the pattern backward from the final check before offering material.",
+    "conditions": [
+      "Which two squares does the knight cover?",
+      "What stops the king from crossing to g7?",
+      "Can the rook reach the open file in one move?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "5r2/4Nppk/8/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "Account for all three squares beside the king on the g-file.",
+        "line": [],
+        "explanation": "The knight covers g8 and g6. The pawn occupies g7. A rook checking down the h-file would leave the king nowhere to go."
+      },
+      {
+        "kind": "example",
+        "fen": "5r2/4Nppk/8/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "Finish with the rook.",
+        "line": [
+          "a5h5"
+        ],
+        "explanation": "The rook covers every escape on the h-file. The knight and pawn seal the side exits."
+      },
+      {
+        "kind": "example",
+        "fen": "5r2/4Np1k/8/R7/8/8/8/6K1 w - - 0 1",
+        "prompt": "One black pawn is missing. Test the same check.",
+        "line": [
+          "a5h5",
+          "h7g7"
+        ],
+        "explanation": "The knight cannot guard the gap between its two targets. The king steps through g7."
+      },
+      {
+        "kind": "choice",
+        "fen": "5r1k/4Nppp/8/R7/7Q/8/8/6K1 w - - 0 1",
+        "prompt": "Which piece should remove the h-pawn first?",
+        "line": [
+          "h4h7",
+          "h8h7",
+          "a5h5"
+        ],
+        "explanation": "The queen draws the king out onto the opened file. The rook gives the last check from a distance.",
+        "replies": [
+          {
+            "line": [
+              "a5h5",
+              "g7g6"
+            ],
+            "explanation": "The pawn on h7 shields the king. Black can move the g-pawn with an attack on the rook."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h4h7",
+            "explanation": "The queen draws the king out onto the opened file. The rook gives the last check from a distance."
+          },
+          {
+            "uci": "a5h5",
+            "explanation": "The pawn on h7 shields the king. Black can move the g-pawn with an attack on the rook."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "5r1k/4Nppp/8/R7/7Q/8/8/6K1 w - - 0 1",
+        "prompt": "Give up the queen to open the h-file and deliver mate.",
+        "line": [
+          "h4h7",
+          "h8h7",
+          "a5h5"
+        ],
+        "explanation": "The queen’s job was to remove the pawn. The rook needed a clear file and a king with no side exit."
+      },
+      {
+        "kind": "theory",
+        "fen": "5rk1/5ppp/8/R2N4/7Q/8/8/6K1 w - - 0 1",
+        "prompt": "Two pieces still need to change squares. Which move frees the rook and sets up the knight’s control of the exits?",
+        "line": [],
+        "explanation": "The knight blocks the fifth rank. A knight check can clear the rook’s route and push the king into the corner in one move."
+      },
+      {
+        "kind": "practice",
+        "fen": "5rk1/5ppp/8/R2N4/7Q/8/8/6K1 w - - 0 1",
+        "prompt": "Force the king into the corner, open the file and finish with the rook.",
+        "line": [
+          "d5e7",
+          "g8h8",
+          "h4h7",
+          "h8h7",
+          "a5h5"
+        ],
+        "explanation": "The first check cleared the fifth rank. The second cleared the h-file. The rook now uses both lines."
+      }
+    ]
+  }
+]

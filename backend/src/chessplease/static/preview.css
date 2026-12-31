@@ -1,0 +1,35 @@
+.preview-shell { width: min(1160px, calc(100% - 32px)); }
+.preview-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.preview-header .brand { display: inline-flex; align-items: center; gap: 1px; }
+.preview-header .brand img { width: 28px; height: auto; }
+.preview-banner { margin: 20px 0; padding: 13px 16px; background: #24383f; border: 1px solid #42615f; border-radius: 10px; }
+.preview-banner span { margin-left: 8px; color: var(--muted); }
+.preview-banner p { margin: 4px 0 0; }
+.preview-layout { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 20px; }
+.preview-nav { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.preview-nav a { padding: 7px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; }
+.preview-nav a:hover, .preview-nav a[aria-current] { background: var(--raised); color: var(--accent); }
+.preview-content h1 { margin: 0 0 14px; font-size: clamp(1.5rem, 4vw, 2.15rem); }
+.preview-card { display: block; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+a.preview-card { text-decoration: none; }
+a.preview-card:hover { border-color: var(--accent); }
+.preview-card h3 { margin-top: 12px; }
+.preview-card button:not(.square-reference), .preview-card details { margin-top: 12px; }
+.preview-card progress { display: block; width: 100%; margin: 5px 0; accent-color: var(--accent); }
+.preview-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.preview-card + .preview-tiles { margin-top: 12px; }
+.preview-rows { margin: 12px 0 0; }
+.preview-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.preview-rows dd { margin: 0; text-align: right; }
+.preview-board-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: start; gap: 14px; }
+.preview-board-layout .board { width: 100%; }
+.preview-moves { font-variant-numeric: tabular-nums; }
+.preview-error { color: #ff9c97; }
+.preview-badge { color: var(--accent); font-size: .75rem; vertical-align: middle; }
+@media (max-width: 740px) {
+  .preview-layout, .preview-board-layout { grid-template-columns: minmax(0, 1fr); }
+  .preview-nav { flex-direction: row; flex-wrap: wrap; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .preview-board-layout { grid-template-columns: min(48%, calc(100svh - 64px)) minmax(0, 1fr); }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessPlease — Premium</title>
+  <link rel="icon" type="image/png" href="/static/knight-c.png">
+  <link rel="stylesheet" href="/static/home.css">
+  <link rel="stylesheet" href="/static/premium.css">
+  <script type="module" src="/static/premium.js"></script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+</head>
+<body class="premium">
+  <header class="site-header wrap">
+    <a href="/" class="wordmark" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a>
+    <nav aria-label="Main navigation"><a href="/review">Review</a><a href="/puzzles">Puzzles</a><a href="/premium" aria-current="page">Premium</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="premium-hero">
+      <div>
+        <p class="eyebrow">Membership preview</p>
+        <h1>Good games.<br><em>Better moves.</em></h1>
+        <p class="premium-intro">Review what happened, find the patterns, and know what to practice next.</p>
+        <a class="primary-link" href="#plans">Compare plans <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="premium-board" aria-hidden="true">
+        <span class="board-source"></span><span class="board-track"></span><span class="board-landing">!!</span>
+        <img src="/static/pieces/cburnett/wN.svg" alt="">
+      </div>
+    </section>
+
+    <section id="plans" aria-labelledby="plans-title">
+      <header class="plans-heading">
+        <div><h2 id="plans-title">Choose your next move</h2><p>Proposed prices in USD. Paid plans are coming soon.</p></div>
+        <fieldset class="period">
+          <legend class="visually-hidden">Billing period</legend>
+          <label><input type="radio" name="period" value="month" checked>Monthly</label>
+          <label><input type="radio" name="period" value="year">Yearly</label>
+        </fieldset>
+      </header>
+      <div class="premium-grid">
+        <article class="plan best">
+          <div class="move-mark" aria-hidden="true">★</div>
+          <h3>Best</h3><p class="plan-description">Review and practice after every game.</p>
+          <p class="plan-price"><strong>$0</strong><span>Forever</span></p>
+          <ul><li>Game review and move explanations</li><li>Daily Puzzle and Daily Plan</li><li>Rated puzzles and core Stats</li></ul>
+          <a class="plan-action" href="/review">Review a game</a>
+        </article>
+        <article class="plan great">
+          <div class="move-mark" aria-hidden="true">!</div>
+          <h3>Great</h3><p class="plan-description">Study the patterns across your games.</p>
+          <p class="plan-price" aria-live="polite"><strong data-month="5" data-year="45">$5</strong><span data-period>per month</span></p>
+          <ul><li>Everything in Best</li><li>Longer Stats history</li><li>Deeper opening and mistake breakdowns</li><li>Custom training sets from your games</li></ul>
+          <p class="plan-action availability">Planned membership</p>
+        </article>
+        <article class="plan brilliant">
+          <div class="move-mark" aria-hidden="true">!!</div>
+          <h3>Brilliant</h3><p class="plan-description">Work on your game with an AI coach.</p>
+          <p class="plan-price" aria-live="polite"><strong data-month="10" data-year="90">$10</strong><span data-period>per month</span></p>
+          <ul><li>Everything in Great</li><li>Follow-up questions about your moves</li><li>Weekly training plans built around recurring mistakes</li></ul>
+          <p class="plan-action availability">Planned membership</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a href="/home">Back to ChessPlease</a><a href="/privacy">Privacy</a></footer>
+</body>
+</html>

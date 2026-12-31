@@ -1,0 +1,42 @@
+[
+  {
+    "title": "The Opera Game",
+    "place": "Paris · 1858",
+    "white": "Paul Morphy",
+    "black": "Duke of Brunswick & Count Isouard",
+    "setup": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5",
+    "blunder": "b5",
+    "finish": "Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
+    "why": "Morphy gives up a knight on b5 to open the lines. The finish is a queen sacrifice followed by Rd8#."
+  },
+  {
+    "title": "Réti’s double check",
+    "place": "Vienna · 1910",
+    "white": "Richard Réti",
+    "black": "Savielly Tartakower",
+    "setup": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O",
+    "blunder": "Nxe4",
+    "finish": "Qd8+ Kxd8 Bg5+ Kc7 Bd8#",
+    "why": "The knight takes the bait. Réti gives up his queen on d8 and uncovers a double check with Bg5+."
+  },
+  {
+    "title": "Légal’s mate",
+    "place": "Paris · c. 1750",
+    "white": "Kermur de Légal",
+    "black": "Saint Brie",
+    "setup": "e4 e5 Nf3 d6 Bc4 Nc6 Nc3 Bg4 h3 Bh5 Nxe5",
+    "blunder": "Bxd1",
+    "finish": "Bxf7+ Ke7 Nd5#",
+    "why": "Black pockets the queen. A bishop and two knights finish the game before Black can use it."
+  },
+  {
+    "title": "The Evergreen Game",
+    "place": "Berlin · 1852",
+    "white": "Adolf Anderssen",
+    "black": "Jean Dufresne",
+    "setup": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1",
+    "blunder": "Qxf3",
+    "finish": "Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
+    "why": "Dufresne threatens mate on g2. Anderssen gets there first with a rook check and a queen sacrifice."
+  }
+]

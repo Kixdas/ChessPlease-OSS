@@ -1,0 +1,6 @@
+[data-theme=forest] { --board-light:#e6efd4; --board-dark:#679373; }
+[data-theme=walnut] { --board-light:#f7dfbd; --board-dark:#b27d58; }
+[data-theme=ocean] { --board-light:#d4edf6; --board-dark:#4486a5; }
+[data-theme=amethyst] { --board-light:#e6dff8; --board-dark:#8875ad; }
+[data-theme=ember] { --board-light:#ffe3cb; --board-dark:#c67466; }
+.board-piece { user-select: none; -webkit-touch-callout: none; }

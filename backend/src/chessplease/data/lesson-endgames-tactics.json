@@ -1,0 +1,807 @@
+[
+  {
+    "id": "passed-pawn",
+    "title": "Make the passed pawn count",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 9,
+    "theory": "A passed pawn has no opposing pawn in front of it on its own file or either neighboring file. Equal pawns can still produce a passer if you make your opponent’s pawns change files. Then you have to win the race, promote safely, and finish the game.",
+    "conditions": [
+      "Are the enemy pawns still side by side? Either outside pawn can take on b6.",
+      "After one pawn leaves its file, can you pull the other blocker away?",
+      "Count the moves to promotion. Can the king on h8 catch your last pawn?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "7k/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
+        "prompt": "Inspect the three queenside files. Which opposing pawn stands between each of your pawns and promotion?",
+        "line": [],
+        "explanation": "All three white pawns are stopped. The b-pawn is the lever: from b6 it offers both outside pawns a capture. Whichever pawn captures moves off its original file. That is the file your other pawns can clear."
+      },
+      {
+        "kind": "example",
+        "fen": "7k/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
+        "prompt": "Step through each capture of the middle pawn. Predict which pawn will get through before you click each reply.",
+        "line": [
+          "b5b6",
+          "a7b6",
+          "c5c6",
+          "b7c6",
+          "a5a6",
+          "h8g7",
+          "a6a7",
+          "g7f6",
+          "a7a8q"
+        ],
+        "explanation": "When the a-pawn captures on b6, c6 makes the b7 pawn decide. After …bxc6, both defending pawns have moved away from the a-file. The a-pawn has a clear route.",
+        "replies": [
+          {
+            "line": [
+              "b5b6",
+              "c7b6",
+              "a5a6",
+              "b7a6",
+              "c5c6",
+              "h8g7",
+              "c6c7",
+              "g7f6",
+              "c7c8q"
+            ],
+            "explanation": "When the c-pawn takes on b6, use a6 to pull the b7 pawn onto the a-file. Now the c-pawn is the one that runs."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "7k/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
+        "prompt": "Black’s king is far away. Which push opens a route against either capture?",
+        "line": [
+          "b5b6",
+          "a7b6",
+          "c5c6",
+          "b7c6",
+          "a5a6"
+        ],
+        "explanation": "Working from the middle lets you use either wing. Verify each capture before advancing the passer.",
+        "replies": [
+          {
+            "line": [
+              "a5a6",
+              "b7a6",
+              "b5b6",
+              "c7b6",
+              "c5b6",
+              "a7b6"
+            ],
+            "explanation": "Black uses both c7 and a7 to capture on b6. White runs out of pawns."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "a5a6",
+            "explanation": "After …bxa6, the reply …cxb6 holds the a7 pawn back to recapture. White runs out of pawns before creating a passer."
+          },
+          {
+            "uci": "b5b6",
+            "explanation": "If …axb6, play c6. If …cxb6, play a6. In both lines you redirect the remaining pawn on b7 and free the far file."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "8/p5k1/ppP5/8/8/8/5K2/8 w - - 1 4",
+        "prompt": "Count the moves to promotion and count Black’s king moves to the promotion file.",
+        "line": [],
+        "explanation": "c7 and c8=Q take two turns. The black king on g7 needs too many moves to reach c8. If the king is closer in another game, count both routes and check whose turn it is before racing.",
+        "illustrations": [
+          [
+            "c6c7",
+            "g7f6",
+            "c7c8q"
+          ]
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "8/2k5/8/8/5ppp/8/5PPP/K7 b - - 0 1",
+        "prompt": "Play the breakthrough as Black. After White captures with the h-pawn, clear the other defender and promote.",
+        "line": [
+          "g4g3",
+          "h2g3",
+          "f4f3",
+          "g2f3",
+          "h4h3",
+          "a1b2",
+          "h3h2",
+          "b2c3",
+          "h2h1q"
+        ],
+        "explanation": "The first sacrifice removes the h-pawn from its file. The second takes the g-pawn off g2. Your h-pawn wins the race, but check the remaining white pawns before spending time on king moves."
+      },
+      {
+        "kind": "example",
+        "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+        "prompt": "A queen close to the corner can stalemate. Compare the two queen moves with White’s king already in place.",
+        "line": [
+          "g1g8"
+        ],
+        "explanation": "Qg8# checks the king along the eighth rank. The king on b6 covers a7 and b7, and the queen covers b8.",
+        "replies": [
+          {
+            "line": [
+              "g1g7"
+            ],
+            "explanation": "The queen removes b8 as an escape without checking a8. a7 and b7 are also covered. Black has no move and it is stalemate."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "k7/5ppp/8/5PPP/8/8/2K5/8 w - - 0 1",
+        "prompt": "Before the last exercise, plan two jobs for your eventual queen.",
+        "line": [],
+        "explanation": "First, stop and collect any enemy pawns that can still race. Then use your queen to shrink the king’s space and walk your king up to cover the final escape squares. Near a corner, check that your opponent is either in check or still has a move."
+      },
+      {
+        "kind": "conversion",
+        "fen": "k7/5ppp/8/5PPP/8/8/2K5/8 w - - 0 1",
+        "prompt": "Create a passed pawn, promote, and checkmate. You can choose your own winning plan after the breakthrough.",
+        "line": [
+          "g5g6",
+          "h7g6",
+          "f5f6",
+          "g7f6",
+          "h5h6",
+          "a8b7",
+          "h6h7",
+          "b7a6",
+          "h7h8q",
+          "g6g5",
+          "h8f6",
+          "a6b5",
+          "f6f7",
+          "b5c6",
+          "f7g6",
+          "c6b5",
+          "c2d3",
+          "b5c5",
+          "g6g5",
+          "c5c6",
+          "g5g6",
+          "c6d7",
+          "d3e4",
+          "d7c7",
+          "e4d5",
+          "c7b7",
+          "g6c6",
+          "b7a7",
+          "d5c5",
+          "a7b8",
+          "c6d7",
+          "b8a8",
+          "c5c6",
+          "a8b8",
+          "d7b7"
+        ],
+        "explanation": "You changed the pawn structure to make a passer, then used the promoted piece and your king to finish. In your next pawn ending, count the promotion race before the first trade.",
+        "goal": "promotion-mate"
+      }
+    ]
+  },
+  {
+    "id": "key-squares",
+    "title": "Win the key squares with your king",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 8,
+    "theory": "In king-and-pawn endings, the king usually has to do the work before the pawn advances. For a central pawn on the second, third, or fourth rank, its key squares are two ranks in front of it on its file and the neighboring files. Reaching one wins against a lone king. Rook pawns have different rules.",
+    "conditions": [
+      "Who moves first? With the kings on e4 and e6, the player to move would rather wait.",
+      "Can you spend a pawn move without letting the enemy king in?",
+      "When the king steps aside, can yours get in front of the pawn?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+        "prompt": "Both kings face each other with one square between them. Which side has to yield?",
+        "line": [],
+        "explanation": "White is to move, so Black has the direct opposition. But the e-pawn can move one square. That passes the turn to Black while the kings stay in place. Check whether you have a usable waiting move before giving ground."
+      },
+      {
+        "kind": "example",
+        "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+        "prompt": "Let the pawn pass the move to Black, then use the side the king gives up.",
+        "line": [
+          "e2e3",
+          "e6d6",
+          "e4f5",
+          "d6c5",
+          "e3e4"
+        ],
+        "explanation": "Once Black steps to d6, Kf5 heads toward the f6 key square and clears the way for e4.",
+        "replies": [
+          {
+            "line": [
+              "e2e3",
+              "e6f6",
+              "e4d5",
+              "f6f7",
+              "e3e4"
+            ],
+            "explanation": "When Black steps right, go left. Kd5 prepares to enter d6 and escort the pawn."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "8/4k3/8/8/3PK3/8/8/8 w - - 0 1",
+        "prompt": "The pawn can move now. Decide whether you should push it or get the king in front first.",
+        "line": [
+          "e4e5",
+          "e7f7",
+          "e5d6",
+          "f7f6",
+          "d4d5"
+        ],
+        "explanation": "Ke5 takes the opposition. Kd6 then reaches a key square for the d4 pawn before advancing it.",
+        "replies": [
+          {
+            "line": [
+              "d4d5",
+              "e7d6",
+              "e4d4"
+            ],
+            "explanation": "Black reaches d6 and can hold the opposition. White no longer has the same route to a key square."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d4d5",
+            "explanation": "The pawn gets closer to promotion, but …Kd6 challenges the advance before your king is in front."
+          },
+          {
+            "uci": "e4e5",
+            "explanation": "The kings face each other and Black must step aside. After …Kf7 you step to d6, a key square for the d4 pawn."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1",
+        "prompt": "Escort the e-pawn. First use the d6 key square, then use the king to make room for the pawn to advance with check.",
+        "line": [
+          "e5d6",
+          "e8f7",
+          "e4e5",
+          "f7e8",
+          "d6e6",
+          "e8d8",
+          "e6f7",
+          "d8d7",
+          "e5e6",
+          "d7c7",
+          "e6e7",
+          "c7d6",
+          "e7e8q"
+        ],
+        "explanation": "White’s king reached d6 before the pawn went forward. It took away the defender’s path to e8, and e6+ gained the tempo to push again."
+      },
+      {
+        "kind": "example",
+        "fen": "k7/P7/1K6/8/8/8/8/8 w - - 0 1",
+        "prompt": "Test the rule with a rook pawn and a defender in the corner.",
+        "line": [
+          "b6a6"
+        ],
+        "explanation": "On the a-file you can run out of room. Ka6 leaves the black king without a legal move. The king is not in check, so it is stalemate.",
+        "replies": [
+          {
+            "line": [
+              "b6c7",
+              "a8a7"
+            ],
+            "explanation": "Moving the king away lets Black take the pawn. The edge of the board prevents you from outflanking the defender here."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "1Q6/K7/8/8/8/4k3/8/8 w - - 1 8",
+        "prompt": "You’ve promoted. How can your queen limit the other king’s room?",
+        "line": [],
+        "explanation": "One plan is Qf8. The queen cuts off the f-file while your king approaches. Leave Black a legal move until your king is close enough to help give mate."
+      },
+      {
+        "kind": "conversion",
+        "fen": "8/2k5/8/8/1PK5/8/8/8 w - - 0 1",
+        "prompt": "Take a key square, escort the b-pawn, and use your new piece to checkmate. Play out the position even if Black chooses another route.",
+        "line": [
+          "c4c5",
+          "c7d7",
+          "c5b6",
+          "d7d6",
+          "b4b5",
+          "d6d7",
+          "b6a7",
+          "d7e6",
+          "b5b6",
+          "e6d5",
+          "b6b7",
+          "d5e4",
+          "b7b8q",
+          "e4e3",
+          "b8f8",
+          "e3e4",
+          "a7b6",
+          "e4e3",
+          "b6c5",
+          "e3e4",
+          "f8f6",
+          "e4e3",
+          "f6f5",
+          "e3d2",
+          "c5c4",
+          "d2e2",
+          "f5f4",
+          "e2d1",
+          "f4f2",
+          "d1c1",
+          "c4c3",
+          "c1b1",
+          "f2b2"
+        ],
+        "explanation": "The winning turn was the king move that made Black yield a key square. The pawn advance was the result. Look for the same order in your games: gain space with the king, then spend pawn moves.",
+        "goal": "promotion-mate"
+      }
+    ]
+  },
+  {
+    "id": "deflection",
+    "title": "Pull the defender away",
+    "concept": "deflection",
+    "category": "tactics",
+    "minutes": 8,
+    "theory": "Deflection pulls a piece off a square or line it must guard. Attraction draws a target, often the king, onto a square where another tactic works. Before sacrificing, identify the job that changes and test every capture, retreat, or block that could keep it in place.",
+    "conditions": [
+      "What does the bishop on b7 guard? Trace the diagonal to a8.",
+      "Would taking the knight with that bishop leave the rook loose?",
+      "Can a different piece take instead? Test Rxc8 before trusting Nc8+."
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "r7/1b2k3/3N4/8/8/8/8/R5K1 w - - 0 1",
+        "prompt": "The bishop on b7 guards the rook on a8. Can a knight check actually force the bishop to move?",
+        "line": [],
+        "explanation": "Nc8+ attacks the king on e7. A bishop capture would abandon a8. The rook, however, is a second defender of c8. Calculate what happens when that piece captures instead."
+      },
+      {
+        "kind": "example",
+        "fen": "r7/1b2k3/3N4/8/8/8/8/R5K1 w - - 0 1",
+        "prompt": "Compare both captures of the knight, then check what happens when the king steps away.",
+        "line": [
+          "d6c8",
+          "a8c8",
+          "a1a7"
+        ],
+        "explanation": "…Rxc8 answers the check and saves the rook at the same time. Ra7 puts pressure on the bishop but does not win the rook. The apparent deflection has failed.",
+        "replies": [
+          {
+            "line": [
+              "d6c8",
+              "b7c8",
+              "a1a8"
+            ],
+            "explanation": "This is the tempting line. If the bishop takes, the rook on a8 is exposed. You cannot count on this reply."
+          },
+          {
+            "line": [
+              "d6c8",
+              "e7f8"
+            ],
+            "explanation": "Black can decline both captures, too. Counting alternatives matters even when your candidate is a check."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "5qkr/4bR1p/4P2B/8/4N3/8/8/6K1 w - - 0 1",
+        "prompt": "Now look at the bishop on e7. Which threats can it stop while it stays there?",
+        "line": [],
+        "explanation": "The bishop guards f8, so the rook would normally be recaptured there. A knight check on f6 forces that bishop to leave e7. The black rook on h8 cannot reach f6, and the king has no legal escape."
+      },
+      {
+        "kind": "choice",
+        "fen": "5qkr/4bR1p/4P2B/8/4N3/8/8/6K1 w - - 0 1",
+        "prompt": "Choose the knight move that forces the bishop off guard.",
+        "line": [
+          "e4f6",
+          "e7f6",
+          "f7f8"
+        ],
+        "explanation": "After …Bxf6 the bishop no longer guards f8. The rook captures the queen and the h6 bishop cuts off g7.",
+        "replies": [
+          {
+            "line": [
+              "e4g3",
+              "f8f7",
+              "e6f7",
+              "g8f7"
+            ],
+            "explanation": "Black can take the rook because Ng3 is not a check. After the pawn recaptures, the king can take it."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "e4g3",
+            "explanation": "This knight move creates no forcing threat. Black can take the rook right away."
+          },
+          {
+            "uci": "e4f6",
+            "explanation": "Only …Bxf6 answers the knight check. That opens f8 for Rxf8#."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "5qkr/4bR1p/4P2B/8/4N3/8/8/6K1 w - - 0 1",
+        "prompt": "Reverse the order of the threats. Look at what the bishop protects after each capture.",
+        "line": [
+          "e4f6",
+          "e7f6",
+          "f7f8"
+        ],
+        "explanation": "The bishop leaves the queen’s square unprotected, so the rook mates.",
+        "replies": [
+          {
+            "line": [
+              "f7f8",
+              "e7f8",
+              "e4f6"
+            ],
+            "explanation": "The rook can move first, too. …Bxf8 then leaves the bishop unable to take the knight on f6. The knight delivers mate."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+        "prompt": "The knight on d7 stops the rook from mating on d8. Find the checking sacrifice that pulls it away and finish.",
+        "line": [
+          "b3b8",
+          "d7b8",
+          "d1d8"
+        ],
+        "explanation": "Qb8+ draws the knight away from the d-file. The rook reaches d8, protected by the bishop on g5."
+      },
+      {
+        "kind": "practice",
+        "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+        "prompt": "Final challenge. Start one move earlier. Open up the d-file and calculate what happens after the knight recaptures.",
+        "line": [
+          "b5d7",
+          "f6d7",
+          "b3b8",
+          "d7b8",
+          "d1d8"
+        ],
+        "explanation": "Bxd7+ removes the rook. …Nxd7 replaces it with a defender you can pull away with Qb8+. Starting from the goal square helped you find the moves in order."
+      }
+    ],
+    "themes": [
+      "removing_the_defender",
+      "overloaded_defender",
+      "decoy"
+    ]
+  },
+  {
+    "id": "greek-gift",
+    "title": "When the Greek Gift works",
+    "concept": null,
+    "category": "middlegame",
+    "minutes": 9,
+    "theory": "The Greek Gift begins with Bxh7+ against a castled king. The bishop opens the shelter, a knight check chases the king, and the queen joins quickly. Count how the bishop can be taken and where the king can escape. Some lines win material without forcing mate.",
+    "conditions": [
+      "Can another piece take on h7? Here only the king can take the bishop. A knight on f6 could spoil the attack.",
+      "Can the knight check right away? After Bxh7+ Kxh7, Ng5+ checks the king and clears f3.",
+      "Can the queen join in time? If the king retreats to h8, Qh5+ Kg8 Qh7# finishes it. Check the escape to g6 too."
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnb2rk1/ppqb1ppp/2n1p3/3pP3/3P4/3B1N2/PPP2PPP/1NBQ1RK1 w - - 0 1",
+        "prompt": "Locate the knight’s checking square and trace the queen’s routes before considering Bxh7+.",
+        "line": [],
+        "explanation": "The knight on f3 can go to g5 with check if the king takes the bishop. Leaving f3 also opens the d1–h5 diagonal. The e5 pawn prevents a black knight from settling on f6 without a fight."
+      },
+      {
+        "kind": "example",
+        "fen": "rnb2rk1/ppqb1ppp/2n1p3/3pP3/3P4/3B1N2/PPP2PPP/1NBQ1RK1 w - - 0 1",
+        "prompt": "Compare taking the gift with refusing it. Look for the move that brings another piece to the attack.",
+        "line": [
+          "d3h7",
+          "g8h7",
+          "f3g5",
+          "h7h8",
+          "d1h5",
+          "h8g8",
+          "h5h7"
+        ],
+        "explanation": "If the king accepts and then hides on h8, Qh5+ forces it back to g8. The knight protects h7 for the mate.",
+        "replies": [
+          {
+            "line": [
+              "d3h7",
+              "g8h8",
+              "f3g5",
+              "g7g6",
+              "d1g4"
+            ],
+            "explanation": "When Black refuses the bishop, Ng5 is not check. …g6 blocks the approach through h5, so the queen can join through g4 while the bishop on h7 still matters."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "rnb2r2/ppqb1ppk/2n1p3/3pP1N1/3P4/8/PPP2PPP/1NBQ1RK1 b - - 1 2",
+        "prompt": "The king can head into the open. See why the queen should change diagonals.",
+        "line": [
+          "h7g6",
+          "d1d3",
+          "f7f5",
+          "d3g3",
+          "f5f4",
+          "c1f4",
+          "f8f4",
+          "g5e6",
+          "g6f7",
+          "e6c7"
+        ],
+        "explanation": "On g6 the king is exposed to a check from d3. When Black blocks on f5 and then attacks the queen with …f4, Bxf4 draws the rook away. Nxe6+ then forks the king and the queen on c7.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "d1d3",
+              "f8h8",
+              "g5f7",
+              "h6h5",
+              "d3h3",
+              "h5g6",
+              "f7h8"
+            ],
+            "explanation": "Against …Kh6, Qd3 prepares Nxf7+. That check also attacks the rook on h8. The queen guides the king back to g6 and the knight finishes."
+          },
+          {
+            "line": [
+              "h7h8",
+              "d1h5",
+              "h8g8",
+              "h5h7"
+            ],
+            "explanation": "If the king goes back to h8, the direct route through h5 is enough."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "r1b2rk1/ppqb1ppp/2n1pn2/3pP3/3P4/3B1N2/PPP2PPP/1NBQ1RK1 w - - 0 1",
+        "prompt": "A black knight on f6 changes the position. Which capture deals with it?",
+        "line": [
+          "e5f6",
+          "e6e5",
+          "b1c3"
+        ],
+        "explanation": "Capturing the knight deals with the h7 defender directly. The resulting position gives White time to develop.",
+        "replies": [
+          {
+            "line": [
+              "d3h7",
+              "f6h7",
+              "f3g5",
+              "h7g5"
+            ],
+            "explanation": "The f6 knight takes the bishop and can meet Ng5 directly. The king stays on g8."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d3h7",
+            "explanation": "Before counting king moves, check …Nxh7. The knight can take the bishop and keep the king under cover."
+          },
+          {
+            "uci": "e5f6",
+            "explanation": "Take the knight with your pawn and keep your bishop. After …e5 you can develop with Nc3."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "rnb2r2/pppq1pp1/b1n1p1k1/3pP1N1/3P4/8/PPP2PPP/RNBQ1RK1 w - - 2 3",
+        "prompt": "An exposed king can lead you to a material win. What else can your knight attack with a check?",
+        "line": [],
+        "explanation": "The target is the rook on f8. The queen can enter the attack through g4 to support the knight on g5. If Black plays …f6, use e6 as a checking square and look for a way to take the rook with your queen."
+      },
+      {
+        "kind": "practice",
+        "fen": "rnb2r1k/ppqb1pp1/2n1p3/3pP1N1/3P4/8/PPP2PPP/1NBQ1RK1 w - - 2 3",
+        "prompt": "Finish the branch where the king runs to h8. Keep the knight in place to guard the mating square.",
+        "line": [
+          "d1h5",
+          "h8g8",
+          "h5h7"
+        ],
+        "explanation": "The check from h5 drives the king back to g8. Qh7# works because the knight on g5 guards the queen."
+      },
+      {
+        "kind": "practice",
+        "fen": "rnb2rk1/pppq1ppp/b1n1p3/3pP3/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 0 1",
+        "prompt": "Final challenge. Check the sacrifice before making it. Follow the king into the open and calculate through the material win.",
+        "line": [
+          "d3h7",
+          "g8h7",
+          "f3g5",
+          "h7g6",
+          "d1g4",
+          "f7f6",
+          "g5e6",
+          "g6f7",
+          "g4g7",
+          "f7e6",
+          "g7f8"
+        ],
+        "explanation": "The queen entered through g4 instead of h5. After …f6 the knight check clears g5. Qxg7+ pulls the king away, and Qxf8 wins the rook. The payoff is material in this line."
+      }
+    ],
+    "themes": [
+      "sacrifice",
+      "king_exposure"
+    ]
+  },
+  {
+    "id": "clearance-double-check",
+    "title": "Clear a line for double check",
+    "concept": "clearance",
+    "category": "tactics",
+    "minutes": 8,
+    "theory": "When one of your pieces blocks a file, moving it can activate the piece behind it. The strongest version is double check: the moving piece and the piece behind it both attack the king. The defender must move the king, so count its escape squares before you sacrifice.",
+    "conditions": [
+      "Which piece blocks the rook on d1? Find a way to clear the d-file.",
+      "Can you draw the king onto that file first?",
+      "Can the piece that moves also give check? Count every king escape."
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+        "prompt": "Trace the d-file in Réti–Tartakower, Vienna 1910. Which White piece blocks the rook on d1, and where would you like the black king to go?",
+        "line": [],
+        "explanation": "White’s bishop on d2 blocks the rook. If Black’s king is drawn to d8, the bishop can move with tempo and uncover the rook. While looking for a double check, work out a mate for every king escape."
+      },
+      {
+        "kind": "example",
+        "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+        "prompt": "Watch what the queen sacrifice does to the king, then compare the two king moves.",
+        "line": [
+          "d3d8",
+          "e8d8",
+          "d2g5",
+          "d8e8",
+          "d1d8"
+        ],
+        "explanation": "The king lands on the d-file. Bg5+ attacks d8 diagonally while uncovering the rook. If the king steps onto e8, Rd8# finishes.",
+        "replies": [
+          {
+            "line": [
+              "d3d8",
+              "e8d8",
+              "d2g5",
+              "d8c7",
+              "g5d8"
+            ],
+            "explanation": "If the king goes to c7, the bishop mates from d8. The rook guards the bishop, and the bishop on d8 covers c7 and b6."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+        "prompt": "Both bishop moves uncover the rook. Which also checks the king with the moving piece?",
+        "line": [
+          "d2g5",
+          "d8e8",
+          "d1d8"
+        ],
+        "explanation": "From g5 the bishop sees d8 along f6 and e7. The rook sees d8 along the opened file. A single capture or block cannot stop both checks.",
+        "replies": [
+          {
+            "line": [
+              "d2c3",
+              "e5d6",
+              "d1d6",
+              "f8d6"
+            ],
+            "explanation": "With only one check, …Qd6 interposes. Black recaptures the rook with a bishop."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "d2c3",
+            "explanation": "This moves off the d-file, but the bishop itself cannot attack d8 from c3."
+          },
+          {
+            "uci": "d2g5",
+            "explanation": "The bishop and the rook are both checking d8."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "rnbk1b1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR b - - 1 10",
+        "prompt": "Choose each defense. Notice that the final mating piece depends on the king’s destination.",
+        "line": [
+          "d8c7",
+          "g5d8"
+        ],
+        "explanation": "On c7 the king is checked diagonally by the bishop from d8.",
+        "replies": [
+          {
+            "line": [
+              "d8e8",
+              "d1d8"
+            ],
+            "explanation": "On e8 the king is checked horizontally by the rook from d8."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 22",
+        "prompt": "In Anderssen–Dufresne, Berlin 1852, find the double check. Finish the mate after the king retreats.",
+        "line": [
+          "d3f5",
+          "d7e8",
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "Bf5+ uncovers the rook on d1 and checks along f5–e6–d7. Bd7+ then sends the king to f8, and the other bishop mates on e7."
+      },
+      {
+        "kind": "theory",
+        "fen": "1r2k1r1/pbp1np1p/1b3P2/5B2/8/B1P2q2/P4PPP/3R2K1 w - - 2 23",
+        "prompt": "Pause after the king retreats. A check that simply drives the king across the back rank may still be useful if it lines up the other bishop.",
+        "line": [],
+        "explanation": "The bishop on f5 must guide the king to f8 before the bishop on a3 can mate on e7. Follow the king squares all the way through the finish.",
+        "illustrations": [
+          [
+            "f5d7",
+            "e8f8",
+            "a3e7"
+          ]
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "1r2k1r1/pbppnp1p/1b3P2/8/Q7/B1PB1q2/P4PPP/3R2K1 w - - 0 21",
+        "prompt": "Final challenge. Begin before the king has been drawn out. Calculate the forcing line through checkmate before touching a piece.",
+        "line": [
+          "a4d7",
+          "e8d7",
+          "d3f5",
+          "d7e8",
+          "f5d7",
+          "e8f8",
+          "a3e7"
+        ],
+        "explanation": "The queen sacrifice determines where the black king must deal with the attack. The double check strips away the option of blocking. The bishops finish on the squares you calculated."
+      }
+    ],
+    "themes": [
+      "discovered_check",
+      "discovered_attack"
+    ]
+  }
+]

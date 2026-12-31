@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/static/knight-c.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your chess games, understand key moves, and practice positions from your own games.">
+  <title>ChessPlease</title>
+  <link rel="stylesheet" href="/static/home.css?v=studio1">
+  <link rel="stylesheet" href="/static/accounts.css?v=personal">
+  <script type="module" src="/static/accounts.js?v=knight-brand"></script>
+  <script src="/static/home-motion.js" defer></script>
+  <script>
+    function openLegacyPasswordReset() {
+      if (/^#reset-password=[A-Za-z0-9_-]{43}$/.test(location.hash)) {
+        location.replace("/review" + location.hash);
+      }
+    }
+    window.addEventListener("hashchange", openLegacyPasswordReset);
+    openLegacyPasswordReset();
+  </script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-current="page" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a>
+    <nav aria-label="Main navigation">
+      <a id="account-home" href="/home" hidden>Home</a>
+      <a href="/review">Analyze</a>
+      <a href="/stats">Stats</a>
+      <a href="/coach">Coach</a>
+      <a href="/bot">Play bot</a>
+      <a href="/puzzles">Puzzles</a>
+      <a href="/lessons">Lessons</a>
+      <a href="/feed">Feed</a>
+      <a href="/premium">Premium</a>
+    </nav>
+    <div id="account-controls" class="account-controls" hidden>
+      <button type="button" class="secondary" id="account-signin">Sign in</button>
+      <button type="button" id="account-signup">Create account</button>
+      <a id="account-username" href="/home" hidden><img class="account-knight" src="/static/knight-c.png" alt=""><span id="account-name"></span></a>
+      <button type="button" id="account-signout" hidden>Log out</button>
+      <span id="account-header-status" role="status"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="site-kicker">Game review &amp; training</span>
+        <h1 id="hero-title">Make your<br>next move<br><em>better.</em></h1>
+        <p>Find the turning point in your game, see why it mattered, and practice the position on your own board.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="/review">Review a game <span class="link-arrow" aria-hidden="true"></span></a>
+          <a class="quiet-link" href="/scoresheet">Enter a scoresheet</a>
+        </div>
+      </div>
+
+      <figure class="board-stage">
+        <div class="stage-grid" aria-hidden="true"></div>
+        <figcaption class="demo-caption">
+          <span>Knight fork</span>
+          <button id="replay-fork" type="button" hidden>Replay move</button>
+        </figcaption>
+        <div class="board-frame" aria-hidden="true">
+          <div class="hero-board" id="fork-board">
+            <span class="demo-square fork-start"></span>
+            <span class="demo-square fork-end"></span>
+            <span class="demo-square fork-king"></span>
+            <span class="demo-square fork-rook"></span>
+            <img class="b-king" src="/static/pieces/cburnett/bK.svg" alt="">
+            <img class="b-rook" src="/static/pieces/cburnett/bR.svg" alt="">
+            <img class="b-pawn" src="/static/pieces/cburnett/bP.svg" alt="">
+            <img class="w-pawn" src="/static/pieces/cburnett/wP.svg" alt="">
+            <img class="w-knight" src="/static/pieces/cburnett/wN.svg" alt="">
+            <img class="w-king" src="/static/pieces/cburnett/wK.svg" alt="">
+          </div>
+          <div class="demo-files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+        </div>
+        <p class="demo-move">Nd5 checks the king and attacks the rook.</p>
+      </figure>
+    </section>
+
+    <section class="features" aria-label="ChessPlease tools">
+      <a href="/review">
+        <h2>Game review</h2>
+        <p>Import a PGN, FEN, or recent game and explore what happened.</p>
+        <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+      <a href="/stats">
+        <h2>Stats</h2>
+        <p>See your results, strengths, and recurring mistakes across games.</p>
+        <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+      <a href="/puzzles">
+        <h2>Personal puzzles</h2>
+        <p>Practice the positions that gave you trouble.</p>
+        <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+
+
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+  </footer>
+  <!-- ACCOUNT_DIALOG -->
+</body>
+</html>

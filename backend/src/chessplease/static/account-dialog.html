@@ -1,0 +1,80 @@
+<dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+      <header class="account-dialog-header">
+        <h2 id="account-title">Sign in</h2>
+        <form method="dialog"><button class="account-close" type="submit" aria-label="Close account dialog">×</button></form>
+      </header>
+      <div class="account-content">
+        <form id="account-signin-form" class="account-form" method="post">
+          <label for="account-identifier">Username or email</label>
+          <input id="account-identifier" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+          <label for="account-current-password">Password</label>
+          <input id="account-current-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="submit">Sign in</button>
+          <button id="account-switch-to-signup" class="text-button" type="button">Create an account</button>
+          <button id="account-forgot-password" class="text-button" type="button" hidden>Forgot password?</button>
+        </form>
+        <form id="signup-policy-form" class="account-form" hidden>
+          <label for="signup-age">What is your age range?</label>
+          <select id="signup-age" name="age_band" required>
+            <option value="">Choose your age range</option>
+            <option value="under13">Under 13</option>
+            <option value="13to17">13–17</option>
+            <option value="18plus">18 or older</option>
+          </select>
+          <label class="policy-check"><input type="checkbox" name="accepted" required>
+            <span>I’ve read and accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <button type="submit">Continue</button>
+        </form>
+        <form id="account-signup-form" class="account-form" method="post" hidden>
+          <label for="account-new-email">Email</label>
+          <input id="account-new-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="account-new-username">Username</label>
+          <input id="account-new-username" name="username" autocomplete="username" autocapitalize="none" pattern="[a-zA-Z0-9_]{3,24}" required aria-describedby="account-username-hint">
+          <small id="account-username-hint" class="muted">3–24 letters, numbers, or underscores.</small>
+          <label for="account-new-password">Password</label>
+          <input id="account-new-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="account-password-hint">
+          <small id="account-password-hint" class="muted">Use at least 8 characters, including an uppercase letter, a number, and a symbol.</small>
+          <label for="account-confirm-password">Confirm password</label>
+          <input id="account-confirm-password" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="account-status" data-confirm-password>
+          <button type="submit">Create account</button>
+          <button id="account-switch-to-signin" class="text-button" type="button">Already have an account? Sign in</button>
+        </form>
+        <form id="account-forgot-form" class="account-form" method="post" hidden>
+          <label for="account-reset-email">Account email</label>
+          <input id="account-reset-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <button type="submit">Send reset link</button>
+          <button id="account-back-to-signin" class="text-button" type="button">Back to sign in</button>
+        </form>
+        <form id="account-reset-form" class="account-form" method="post" hidden>
+          <label for="account-reset-password">New password</label>
+          <input id="account-reset-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="account-reset-hint">
+          <small id="account-reset-hint" class="muted">Use at least 8 characters, including an uppercase letter, a number, and a symbol.</small>
+          <label for="account-reset-confirm">Confirm new password</label>
+          <input id="account-reset-confirm" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="account-status" data-confirm-password>
+          <button type="submit">Reset password</button>
+        </form>
+        <p id="account-status" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog id="account-policy-dialog" class="account-dialog" aria-labelledby="account-policy-title">
+      <header class="account-dialog-header"><h2 id="account-policy-title">Complete your account setup</h2></header>
+      <div class="account-content">
+        <form id="existing-policy-form" class="account-form">
+          <label for="existing-age">What is your age range?</label>
+          <select id="existing-age" name="age_band" required>
+            <option value="">Choose your age range</option>
+            <option value="under13">Under 13</option>
+            <option value="13to17">13–17</option>
+            <option value="18plus">18 or older</option>
+          </select>
+          <label class="policy-check"><input type="checkbox" name="accepted" required>
+            <span>I’ve read and accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <button type="submit">Continue</button>
+        </form>
+        <p id="account-policy-status" role="status"></p>
+        <button type="button" id="account-policy-signout" class="text-button">Sign out</button>
+      </div>
+    </dialog>

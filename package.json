@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@neon/config": "^1.14.14",
+    "@neon/env": "^2.1.17"
+  },
+  "scripts": {
+    "build": "python -m pip wheel --no-deps --wheel-dir backend/dist ./backend"
+  },
+  "name": "chessplease",
+  "type": "module",
+  "private": true
+}

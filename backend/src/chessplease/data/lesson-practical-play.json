@@ -1,0 +1,882 @@
+[
+  {
+    "id": "lucena-bridge",
+    "title": "Build a bridge in the Lucena position",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 9,
+    "theory": "In the Lucena position, your king is standing on the promotion square and the opposing rook keeps checking it. First cut off the defending king. Then put your rook where it can block a check while your king protects it.",
+    "conditions": [
+      "Is your pawn one step from promotion, with your king in its way?",
+      "Can your rook check the defending king away and keep it cut off?",
+      "Can your rook reach the fourth rank and block a check on a square your king guards?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+        "prompt": "Find the pawn’s promotion square. Which piece has to move before you can use it?",
+        "line": [],
+        "explanation": "The pawn needs b8, but its own king is there. Once White steps to c7, the opposing rook can start checking down the c-file. Driving the defending king away first makes room for your king and rook to cooperate."
+      },
+      {
+        "kind": "example",
+        "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+        "prompt": "Compare stepping out immediately with preparing shelter on the fourth rank.",
+        "line": [
+          "d1d4",
+          "a2a1",
+          "b8c7",
+          "a1c1",
+          "c7b6",
+          "c1b1",
+          "b6c6",
+          "b1c1",
+          "c6b5",
+          "c1b1",
+          "d4b4"
+        ],
+        "explanation": "Keeping the rook on the d-file cuts the king off. On d4 it can slide across to b4 as soon as White’s king lands on b5.",
+        "replies": [
+          {
+            "line": [
+              "b8c7",
+              "a2c2",
+              "c7b6",
+              "c2b2",
+              "b6a7",
+              "b2a2",
+              "a7b8"
+            ],
+            "explanation": "The checks drive the king back to the promotion square in this line. White can still win the starting position by preparing the rook before stepping out."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+        "prompt": "Both moves can win. Which one sets up a rook block on b4 before the king steps out?",
+        "line": [
+          "d1d4",
+          "a2a1",
+          "b8c7",
+          "a1c1",
+          "c7b6"
+        ],
+        "explanation": "The rook on d4 can reach b4 in one move. The king gets shelter after leaving b8.",
+        "replies": [
+          {
+            "line": [
+              "b8c7",
+              "a2c2",
+              "c7b6",
+              "c2b2",
+              "b6a7",
+              "b2a2",
+              "a7b8"
+            ],
+            "explanation": "After the early king move, the rook on d1 is too far back to get in the way of the checks in this line."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "b8c7",
+            "explanation": "Kc7 can still win, but Black can check you right away. For this exercise, put your rook on the fourth rank first."
+          },
+          {
+            "uci": "d1d4",
+            "explanation": "The rook is ready to slide sideways onto a square protected by your king."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 13 7",
+        "prompt": "Check what happens if Black trades rooks or abandons the checking file.",
+        "line": [
+          "b1b4",
+          "b5b4",
+          "e7d7",
+          "b7b8q"
+        ],
+        "explanation": "The supported block makes …Rxb4+ harmless. White recaptures and the pawn promotes before the king can return.",
+        "replies": [
+          {
+            "line": [
+              "b1d1",
+              "b7b8q"
+            ],
+            "explanation": "Without a check or a rook controlling b8, White promotes immediately. The original reason for the checks was to keep the pawn off the eighth rank."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "R7/8/8/3r4/8/8/1p2K3/1k6 b - - 4 3",
+        "prompt": "Play as Black. Guide your king to b4 and put your rook on b5 to shield it.",
+        "line": [
+          "b1c2",
+          "a8c8",
+          "c2b3",
+          "c8b8",
+          "b3c3",
+          "b8c8",
+          "c3b4",
+          "c8b8",
+          "d5b5"
+        ],
+        "explanation": "For Black the bridge is on the fifth rank. The protected rook interrupts the checks and the b2 pawn is still ready to promote."
+      },
+      {
+        "kind": "theory",
+        "fen": "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",
+        "prompt": "The pawn moved over to the c-file. Locate the bridge square and name the first check.",
+        "line": [],
+        "explanation": "Re1+ can push the defending king toward f7. The bridge will be Rc4 once the king reaches c5. If the defender varies, keep your rook ready to meet checks and look for a safe promotion."
+      },
+      {
+        "kind": "conversion",
+        "fen": "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",
+        "prompt": "Build the bridge for the c-pawn and finish against the defending rook.",
+        "line": [
+          "d1e1",
+          "e7f7",
+          "e1e4",
+          "b2b1",
+          "c8d7",
+          "b1d1",
+          "d7c6",
+          "d1c1",
+          "c6d6",
+          "c1d1",
+          "d6c5",
+          "d1c1",
+          "e4c4",
+          "c1c4",
+          "c5c4",
+          "f7g6",
+          "c7c8q",
+          "g6h5",
+          "c8h3",
+          "h5g5",
+          "c4d5",
+          "g5f4",
+          "d5d4",
+          "f4g5",
+          "d4e5",
+          "g5g6",
+          "e5e6",
+          "g6g7",
+          "h3h5",
+          "g7g8",
+          "e6f6",
+          "g8f8",
+          "h5f7"
+        ],
+        "explanation": "The protected block made promotion possible. When the defender chooses a different check, focus on shelter for your king and keeping control of the promotion square.",
+        "goal": "mate"
+      }
+    ]
+  },
+  {
+    "id": "wrong-bishop",
+    "title": "The wrong bishop and the rook pawn",
+    "concept": null,
+    "category": "endgame",
+    "minutes": 8,
+    "theory": "With a rook pawn, the promotion square is in a corner. If your remaining bishop cannot control that corner and the opponent’s king reaches it, an otherwise winning-looking bishop and pawn can be held to a draw.",
+    "conditions": [
+      "Is the last pawn on the a-file or h-file?",
+      "Can your bishop control the promotion corner? Compare d4 with a8.",
+      "Can the other king get there in time? A distant king may lose even against the wrong bishop."
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "k7/8/1K6/P7/3B4/8/8/8 w - - 0 1",
+        "prompt": "Compare the square colors of d4 and a8. What job can this bishop never do?",
+        "line": [],
+        "explanation": "The bishop on d4 stays on dark squares and a8 is light. White’s king can close b7, and the pawn on a7 can close b8. That still leaves the corner itself. Forcing the king to stay there may only cause stalemate."
+      },
+      {
+        "kind": "example",
+        "fen": "k7/8/1K6/P7/3B4/8/8/8 w - - 0 1",
+        "prompt": "Follow the defender into the corner. Watch what happens after the pawn advances to a7.",
+        "line": [
+          "a5a6",
+          "a8b8",
+          "a6a7",
+          "b8a8",
+          "b6c6"
+        ],
+        "explanation": "White removes every escape but gives no check. The result is stalemate. The bishop cannot reach a square that attacks a8.",
+        "replies": [
+          {
+            "line": [
+              "a5a6",
+              "a8b8",
+              "a6a7",
+              "b8a8",
+              "d4f2"
+            ],
+            "explanation": "Moving the bishop along its own color cannot check the corner. In this setup the king still has no legal move."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "k7/8/1K6/P7/2B5/8/8/8 w - - 0 1",
+        "prompt": "Only the bishop’s square changed. Trace its diagonal toward the promotion corner.",
+        "line": [],
+        "explanation": "The bishop on c4 is light-squared, so it can go to d5 and check along d5–c6–b7–a8. The defending king can no longer hide permanently. Its route through b8 is limited by the white king on b6."
+      },
+      {
+        "kind": "choice",
+        "fen": "k7/P7/1K6/8/2B5/8/8/8 w - - 1 3",
+        "prompt": "Which bishop move gives check in the corner?",
+        "line": [
+          "c4d5"
+        ],
+        "explanation": "The bishop uses the long diagonal to check a8. The king on b6 covers b7 and the pawn covers b8.",
+        "replies": [
+          {
+            "line": [
+              "c4d3"
+            ],
+            "explanation": "Black has no move and the bishop does not check a8. The game is drawn by stalemate."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "c4d3",
+            "explanation": "This move leaves the corner untouched. There is no legal black move, so it is a draw."
+          },
+          {
+            "uci": "c4d5",
+            "explanation": "Bd5# checks the king on a8 along the d5–c6–b7–a8 diagonal. The king on b6 covers a7 and b7, and the pawn on a7 covers b8."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "7k/8/6KP/8/4B3/8/8/8 b - - 0 1",
+        "prompt": "Defend as Black. Stay close to the corner, then return when the pawn checks.",
+        "line": [
+          "h8g8",
+          "h6h7",
+          "g8h8"
+        ],
+        "explanation": "The attacker’s bishop still cannot reach h8. By returning to the corner you take away White’s way to make progress."
+      },
+      {
+        "kind": "theory",
+        "fen": "7k/8/5K1P/8/8/8/3B4/8 w - - 0 1",
+        "prompt": "What changes if you move your king closer to the corner?",
+        "line": [],
+        "explanation": "The bishop on d2 can reach the dark diagonal to h8. Your king needs to guard g7. Once the pawn reaches h7, it guards g8, and a bishop check can finish the game if the black king stays on h8."
+      },
+      {
+        "kind": "conversion",
+        "fen": "7k/8/6K1/7P/5B2/8/8/8 w - - 0 1",
+        "prompt": "Prove the right bishop wins. Checkmate with the bishop if the king stays, or promote and finish if it runs.",
+        "line": [
+          "f4g5",
+          "h8g8",
+          "g5e7",
+          "g8h8",
+          "h5h6",
+          "h8g8",
+          "h6h7",
+          "g8h8",
+          "e7f6"
+        ],
+        "explanation": "When your bishop can reach the promotion corner, the defending king has to deal with checks as well as the pawn.",
+        "goal": "mate"
+      }
+    ]
+  },
+  {
+    "id": "knight-outpost",
+    "title": "Build a knight outpost",
+    "concept": null,
+    "category": "middlegame",
+    "minutes": 8,
+    "theory": "A knight outpost is a useful forward square that enemy pawns cannot chase it from. A pawn or piece should protect the knight. Once it arrives, ask what it attacks and what happens if the opponent trades it off.",
+    "conditions": [
+      "Which enemy pawns could attack d3? Look on the c-file and e-file.",
+      "Can your bishop on f5 protect a knight there?",
+      "What does the knight attack on arrival, and can White afford to trade it off?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/1n6/N1N2B2/PP1Q1PPP/3R1RK1 b - - 1 16",
+        "prompt": "Look at d3 in Karpov–Kasparov, Moscow 1985. Which white pawns could ever attack that square?",
+        "line": [],
+        "explanation": "White’s c-pawn is gone and its e-pawn has captured onto d5. Neither can challenge a knight on d3. The f5 bishop can guard d3 along f5–e4–d3, and the knight on b4 can land there now."
+      },
+      {
+        "kind": "example",
+        "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/1n6/N1N2B2/PP1Q1PPP/3R1RK1 b - - 1 16",
+        "prompt": "Follow the game, then compare White’s early attempt to trade on f6.",
+        "line": [
+          "b4d3",
+          "a3b1",
+          "h7h6",
+          "g5h4",
+          "b5b4",
+          "c3a4",
+          "c5d6",
+          "h4g3",
+          "a8c8"
+        ],
+        "explanation": "On d3 the knight attacks b2 and f2 and limits where White’s pieces can go. Black then uses the b-pawn and brings the a8 rook onto the c-file. The rest of the army uses the time the knight gains.",
+        "replies": [
+          {
+            "line": [
+              "b4d3",
+              "g5f6",
+              "d8f6",
+              "a3b1",
+              "b5b4",
+              "c3e2",
+              "d3b2"
+            ],
+            "explanation": "Trading on f6 leaves the other knight on d3. It can later take b2 when Black gains time with the queenside pawn push."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/1n6/N1N2B2/PP1Q1PPP/3R1RK1 b - - 1 16",
+        "prompt": "Which move uses the d3 outpost immediately and makes a threat from it?",
+        "line": [
+          "b4d3",
+          "a3b1",
+          "h7h6",
+          "g5h4",
+          "b5b4"
+        ],
+        "explanation": "The knight lands on a protected square, pressures two pawns, and interferes with White’s coordination.",
+        "replies": [
+          {
+            "line": [
+              "h7h6",
+              "g5e3"
+            ],
+            "explanation": "…h6 is playable, but White can move the bishop to e3 and you have spent a turn without taking d3."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "h7h6",
+            "explanation": "This asks the bishop to move. It delays occupation of d3."
+          },
+          {
+            "uci": "b4d3",
+            "explanation": "The bishop on f5 protects the knight and White’s pawns cannot chase it away."
+          }
+        ]
+      },
+      {
+        "kind": "example",
+        "fen": "2r3k1/pbp1qppp/1p6/8/4P3/2N2Q2/PP3PPP/3R2K1 w - - 0 1",
+        "prompt": "A move that looks like the same outpost can be temporary. Watch the c-pawn.",
+        "line": [
+          "c3d5",
+          "e7f8",
+          "f3d3",
+          "c7c6",
+          "d5e3"
+        ],
+        "explanation": "The queen has to move because the knight attacks e7, so White gains a tempo. The c7 pawn then advances to c6 and forces the knight to retreat. Both statements can be true: the move gained time and d5 was only a temporary post."
+      },
+      {
+        "kind": "theory",
+        "fen": "2r3k1/pb2qppp/1p6/8/4P3/2N2Q2/PP3PPP/3R2K1 w - - 0 1",
+        "prompt": "Compare this diagram with the last one. What can Black still do about d5 now?",
+        "line": [],
+        "explanation": "The c-pawn is gone, so White can occupy d5 without a pawn chasing the knight. The b7 bishop can still exchange on d5. If you can recapture with the e4 pawn, you get a passed pawn and bring your rook into play behind it."
+      },
+      {
+        "kind": "practice",
+        "fen": "r2qr1k1/5ppp/p4n2/1pbP1bB1/8/2Nn1B2/PP1Q1PPP/1N1R1RK1 b - - 3 17",
+        "prompt": "Keep the knight on d3 while improving two other pieces’ prospects.",
+        "line": [
+          "h7h6",
+          "g5h4",
+          "b5b4",
+          "c3a4",
+          "c5d6"
+        ],
+        "explanation": "The pawn advances send both a bishop and knight to less active squares. …Bd6 activates the c5 bishop. The d3 knight can keep its job while you play elsewhere."
+      },
+      {
+        "kind": "practice",
+        "fen": "2r3k1/pb2qppp/1p6/8/4P3/2N2Q2/PP3PPP/3R2K1 w - - 0 1",
+        "prompt": "Final challenge. Use d5 with tempo. Let Black trade the knight, then simplify into a rook ending and advance the new passed pawn.",
+        "line": [
+          "c3d5",
+          "b7d5",
+          "e4d5",
+          "c8e8",
+          "g2g3",
+          "e7e2",
+          "f3e2",
+          "e8e2",
+          "d5d6"
+        ],
+        "explanation": "White’s knight forced a decision. After the bishop exchange, exd5 created the passed pawn. g3 gives your king room, the queen trade reduces threats on the back rank, and d6 uses the space before Black can blockade."
+      }
+    ]
+  },
+  {
+    "id": "gambit-pawn",
+    "title": "Decide when to give back a gambit pawn",
+    "concept": null,
+    "category": "opening",
+    "minutes": 9,
+    "theory": "When you accept a gambit, compare the extra pawn with the time you would spend defending it. Returning material can open a file for your pieces, break up the opponent’s coordination, or give your king time to get safe.",
+    "conditions": [
+      "How many moves would it cost to keep the pawn on c4?",
+      "After the bishop takes it back, which pieces could you have developed instead?",
+      "If you push a wing pawn, what happens to the rook on a8?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "You are Black and up the c-pawn. What will White do if you simply develop?",
+        "line": [],
+        "explanation": "White’s e3 move opens the f1 bishop’s diagonal to c4. Defending with …b5 spends time on the wing and may loosen a8. You can let the bishop recapture while developing a knight and contesting the center."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Compare the pawn chase with a normal developing move.",
+        "line": [
+          "b7b5",
+          "a2a4",
+          "c7c6",
+          "a4b5",
+          "c6b5",
+          "d1f3",
+          "d8c7",
+          "f3a8"
+        ],
+        "explanation": "When both black pawns leave the diagonal f3–e4–d5–c6–b7–a8, the queen attacks the rook. This is a consequence of defending the extra pawn with several moves in a row.",
+        "replies": [
+          {
+            "line": [
+              "g8f6",
+              "f1c4",
+              "e7e6",
+              "g1f3",
+              "c7c5"
+            ],
+            "explanation": "Black has given back the pawn, brought out a knight and challenged the center with …c5. The position is ready for normal development."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+        "prompt": "Which move lets the extra pawn go while making progress on development?",
+        "line": [
+          "g8f6",
+          "f1c4",
+          "e7e6",
+          "g1f3"
+        ],
+        "explanation": "White gets the pawn back. Black has a developed knight and can use …c5 against the center.",
+        "replies": [
+          {
+            "line": [
+              "b7b5",
+              "a2a4",
+              "c7c6",
+              "a4b5",
+              "c6b5",
+              "d1f3"
+            ],
+            "explanation": "White opens the queen’s route to a8. …c6 is the move that allows that tactic after …b5."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "b7b5",
+            "explanation": "Trying to hold c4 with more pawn moves creates targets on b5 and a8."
+          },
+          {
+            "uci": "g8f6",
+            "explanation": "You use the turn to develop. The material balance can return to even without leaving your pieces behind."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+        "prompt": "The pawn trade has opened a diagonal. Threaten the corner rook and take it if Black ignores the threat.",
+        "line": [
+          "d1f3",
+          "d8c7",
+          "f3a8"
+        ],
+        "explanation": "The squares c6 and b7 are both clear. The knight on b8 keeps the rook boxed in."
+      },
+      {
+        "kind": "theory",
+        "fen": "rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5",
+        "prompt": "Now Black has two extra pawns, but White already has two active bishops. Find a central move to make White spend time answering you.",
+        "line": [],
+        "explanation": "Black’s d7 pawn can advance to d5 to challenge the c4 bishop and open lines. In this Danish Gambit position you have several playable defenses. The purpose of this one is to give material back while disrupting the bishops and starting development."
+      },
+      {
+        "kind": "example",
+        "fen": "rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5",
+        "prompt": "After …d5, compare a bishop capture with a pawn capture.",
+        "line": [
+          "d7d5",
+          "c4d5",
+          "g8f6",
+          "d5f7",
+          "e8f7",
+          "d1d8",
+          "f8b4",
+          "d8d2",
+          "b4d2",
+          "b1d2"
+        ],
+        "explanation": "After White takes the queen on d8, Black checks with …Bb4+. White can save the king with Qd2. Black takes the queen on d2, and White’s knight takes the bishop. The trades leave equal material and end the immediate attack.",
+        "replies": [
+          {
+            "line": [
+              "d7d5",
+              "e4d5",
+              "g8f6",
+              "b1c3",
+              "f8c5",
+              "d1e2",
+              "d8e7",
+              "e2e7",
+              "c5e7"
+            ],
+            "explanation": "After the pawn capture, Black develops instead of trying to win a pawn back. In this line White trades queens and Black’s king has less to fear."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5",
+        "prompt": "Play as Black. Give back material in the center and develop the knight. When White takes your queen, use a check to force a queen trade.",
+        "line": [
+          "d7d5",
+          "c4d5",
+          "g8f6",
+          "d5f7",
+          "e8f7",
+          "d1d8",
+          "f8b4",
+          "d8d2",
+          "b4d2",
+          "b1d2",
+          "h8e8"
+        ],
+        "guidance": {
+          "d1d8": "White took your queen on d8. A bishop check can force White to give the queen back. Look at your bishop on f8.",
+          "d8d2": "White blocked the check with the queen on d2. Take it with your bishop.",
+          "b1d2": "Queens are off and material is even. Bring your rook to e8 to put pressure on the pawn on e4."
+        },
+        "explanation": "The bishop check on b4 gets the queen back. Black traded away the extra gambit pawns and stopped the attack. With material equal and both queens gone, …Re8 moves the rook onto the open part of the e-file."
+      }
+    ]
+  },
+  {
+    "id": "trade-attacking-queens",
+    "title": "Take the queen out of the attack",
+    "concept": null,
+    "category": "concepts",
+    "minutes": 8,
+    "theory": "When a queen coordinates an attack on your king, offering a trade can make the position manageable. Check whether the square is safe, whether your recapture is legal, and what the opponent can do if they decline.",
+    "conditions": [
+      "Which square near your king is under attack? Follow the queen on h4.",
+      "Can you offer a queen trade where the bishop on d6 cannot take?",
+      "Can you recapture safely, and what if Black refuses the trade?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "4r1k1/pp3ppp/3b4/8/7q/5Q2/PP3PPP/2B2RK1 w - - 0 1",
+        "prompt": "Find the queen and bishop lines toward White’s king.",
+        "line": [],
+        "explanation": "The queen on h4 threatens mate on h2. The bishop on d6 guards h2 through e5, f4, and g3. The same bishop can capture a queen offered on g3. Look for an exchange square outside that diagonal."
+      },
+      {
+        "kind": "example",
+        "fen": "4r1k1/pp3ppp/3b4/8/7q/5Q2/PP3PPP/2B2RK1 w - - 0 1",
+        "prompt": "Compare accepting and declining an offer on h3.",
+        "line": [
+          "f3h3",
+          "h4h3",
+          "g2h3",
+          "g8f8",
+          "c1e3"
+        ],
+        "explanation": "After the queens come off, h2 is a weakness you can defend. Be3 brings the bishop into play and the immediate mating threat has gone.",
+        "replies": [
+          {
+            "line": [
+              "f3h3",
+              "h4e7",
+              "h3f3",
+              "d6c5",
+              "f1d1"
+            ],
+            "explanation": "Black can retreat. The queen has moved away from h2, so White can reoccupy f3 and use the time to contest an open file."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "4r1k1/pp3ppp/3b4/8/7q/5Q2/PP3PPP/2B2RK1 w - - 0 1",
+        "prompt": "Both queen moves offer an exchange. Which one survives the bishop capture test?",
+        "line": [
+          "f3h3",
+          "h4h3",
+          "g2h3"
+        ],
+        "explanation": "The queen is protected on h3 by g2. Black’s bishop cannot capture on h3.",
+        "replies": [
+          {
+            "line": [
+              "f3g3",
+              "d6g3",
+              "h2g3"
+            ],
+            "explanation": "Black uses a bishop instead of a queen for the capture, winning a queen for a bishop."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "f3g3",
+            "explanation": "The bishop on d6 can take on g3. The attempted trade would give up a queen for a bishop."
+          },
+          {
+            "uci": "f3h3",
+            "explanation": "Qh3 is the safer queen move. The g2 pawn guards h3, and the bishop cannot take there. In a game, also look for the stronger pawn move g3. It blocks the bishop and attacks the queen."
+          }
+        ],
+        "illustrations": [
+          [
+            "g2g3",
+            "h4b4"
+          ]
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "4rk2/pp3ppp/3b4/8/8/7P/PP3P1P/2B2RK1 w - - 1 3",
+        "prompt": "The queens are gone. Develop the bishop with an eye on freeing c1, then bring the rook onto that file.",
+        "line": [
+          "c1e3",
+          "e8e6",
+          "f1c1"
+        ],
+        "explanation": "After the trade, the quiet moves matter. Be3 develops and makes c1 available to the rook. Rc1 gives your rook an open file instead of leaving it tied to the king."
+      },
+      {
+        "kind": "theory",
+        "fen": "4r1k1/5p1p/1b6/8/7q/5Q2/5PPP/2B2RK1 w - - 0 1",
+        "prompt": "The g-file is now open and Black’s bishop is on b6. Identify the pinned pawn before offering a queen trade with check.",
+        "line": [],
+        "explanation": "The bishop’s diagonal runs through f2 to g1. The f2 pawn cannot recapture on g3 because that would expose its king. The h2 pawn can. An exchange succeeds only if the piece you are counting on can legally recapture."
+      },
+      {
+        "kind": "example",
+        "fen": "4r1k1/5p1p/1b6/8/7q/5Q2/5PPP/2B2RK1 w - - 0 1",
+        "prompt": "Compare the queen capture with the king walking away from the check.",
+        "line": [
+          "f3g3",
+          "h4g3",
+          "h2g3",
+          "e8e2",
+          "c1e3"
+        ],
+        "explanation": "The check forces Black to answer before starting a new threat. After …Qxg3, hxg3 is the legal recapture. Be3 blocks the b6 bishop’s path toward f2 and lets you confront the rook.",
+        "replies": [
+          {
+            "line": [
+              "f3g3",
+              "g8h8",
+              "g3h4"
+            ],
+            "explanation": "Once the king steps aside, White can take the undefended queen on h4. Taking on g3 was Black’s practical response."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "4r1k1/5p1p/1b6/8/7q/5Q2/5PPP/2B2RK1 w - - 0 1",
+        "prompt": "Final challenge. Offer the trade with check, recapture with the right pawn, then get your bishop between the attacker and your king.",
+        "line": [
+          "f3g3",
+          "h4g3",
+          "h2g3",
+          "e8e2",
+          "c1e3",
+          "b6e3",
+          "f2e3",
+          "e2b2",
+          "e3e4"
+        ],
+        "explanation": "After …Bxe3 the f2 pawn can move along the old pin line and remove the bishop. The queen trade got you out of immediate danger, and e4 activates a pawn while the rooks are still on the board."
+      }
+    ]
+  },
+  {
+    "id": "zwischenzug",
+    "title": "Find the in-between move",
+    "concept": "zwischenzug",
+    "category": "tactics",
+    "minutes": 9,
+    "theory": "An in-between move, or zwischenzug, interrupts an expected sequence with something forcing. Before recapturing, look for a useful check. Then verify that your original capture will still be available after the defender answers.",
+    "conditions": [
+      "If the rook takes on a5 now, which of your pieces is still hanging?",
+      "Can your queen remove the bishop on d6 with check?",
+      "After the king answers, can you still take the queen on a5?"
+    ],
+    "steps": [
+      {
+        "kind": "theory",
+        "fen": "5k2/2r4n/2pb4/qR1p4/P7/7P/5N1Q/7K w - - 0 2",
+        "prompt": "Black’s queen just took a bishop on a5. Why could recapturing immediately allow Black to win your queen back?",
+        "line": [],
+        "explanation": "If the rook takes on a5 first, the bishop on d6 can take the queen on h2 along d6–e5–f4–g3–h2. Use your queen to capture that bishop with check before returning to a5."
+      },
+      {
+        "kind": "example",
+        "fen": "5k2/2r4n/2pb4/qR1p4/P7/7P/5N1Q/7K w - - 0 2",
+        "prompt": "Compare the two capture orders.",
+        "line": [
+          "h2d6",
+          "f8f7",
+          "b5a5",
+          "c7b7",
+          "d6c6"
+        ],
+        "explanation": "The bishop capture checks first. Black must move its king or deal with the check another way. After the king moves, the rook can still take on a5. You have taken both pieces and kept your queen.",
+        "replies": [
+          {
+            "line": [
+              "b5a5",
+              "d6h2",
+              "h1h2"
+            ],
+            "explanation": "The immediate recapture lets Black take your queen in turn. You can take the bishop back. Your own queen is already gone."
+          },
+          {
+            "line": [
+              "h2d6",
+              "c7e7",
+              "b5a5"
+            ],
+            "explanation": "A block on e7 is also legal, but it still leaves a5 available to the rook."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "fen": "5k2/2r4n/2pb4/qR1p4/P7/7P/5N1Q/7K w - - 0 2",
+        "prompt": "Which move removes the threat before you take back on a5?",
+        "line": [
+          "h2d6",
+          "f8f7",
+          "b5a5"
+        ],
+        "explanation": "The check gives you time to address both targets in the right order.",
+        "replies": [
+          {
+            "line": [
+              "b5a5",
+              "d6h2",
+              "h1h2"
+            ],
+            "explanation": "This gets the queen back, but Black’s bishop takes yours."
+          }
+        ],
+        "choices": [
+          {
+            "uci": "b5a5",
+            "explanation": "The bishop on d6 can take your queen on h2."
+          },
+          {
+            "uci": "h2d6",
+            "explanation": "Take the bishop with check first, then the black queen is still available to your rook."
+          }
+        ]
+      },
+      {
+        "kind": "theory",
+        "fen": "6k1/P1pB3n/8/8/rQ6/1N3P1q/4b2p/7K w - - 0 2",
+        "prompt": "Black’s queen took a rook on h3. Find two checks that give you time to take it with the bishop.",
+        "line": [],
+        "explanation": "Qb8+ keeps your a7 pawn alive. Promoting with a8=Q+ also buys time, although the pawn can be traded immediately. In both cases examine the queen’s h3 square after the response before counting the material back."
+      },
+      {
+        "kind": "example",
+        "fen": "6k1/P1pB3n/8/8/rQ6/1N3P1q/4b2p/7K w - - 0 2",
+        "prompt": "Compare starting with the existing queen and starting with promotion.",
+        "line": [
+          "b4b8",
+          "g8f7",
+          "d7h3",
+          "e2f3",
+          "h1h2"
+        ],
+        "explanation": "The king leaves g8 and your bishop takes the queen on h3. You still have the advanced a-pawn and can take on h2 when the bishop checks.",
+        "replies": [
+          {
+            "line": [
+              "a7a8q",
+              "a4a8",
+              "d7h3",
+              "e2f3",
+              "h1h2"
+            ],
+            "explanation": "The promotion also supplies a check before the recapture. Black’s rook takes the promoted queen and you still recover the black queen on h3."
+          }
+        ]
+      },
+      {
+        "kind": "practice",
+        "fen": "6k1/P1pB3n/8/8/rQ6/1N3P1q/4b2p/7K w - - 0 2",
+        "prompt": "Keep the a7 pawn alive. Give check with your existing queen, recover on h3, then answer the bishop’s check.",
+        "line": [
+          "b4b8",
+          "g8f7",
+          "d7h3",
+          "e2f3",
+          "h1h2"
+        ],
+        "explanation": "The check got your queen out of danger with tempo. Recovering the queen on h3 came next, and Kxh2 removes Black’s advanced pawn."
+      },
+      {
+        "kind": "practice",
+        "fen": "5k2/6rB/5p1p/q5Q1/1b2PP2/1N1n4/8/1K6 w - - 0 2",
+        "prompt": "Final challenge. Black just took a rook on a5. Find two checks before recapturing and finish by taking the loose knight.",
+        "line": [
+          "g5f6",
+          "g7f7",
+          "f6h6",
+          "f8e8",
+          "b3a5",
+          "f7f4",
+          "b1c2",
+          "b4a5",
+          "c2d3"
+        ],
+        "explanation": "Against …Rf7, Qxh6+ continues the attack. With the king on e8, the knight can take the queen on a5. After the recapture, Kc2 sets up one more material gain against the knight on d3."
+      }
+    ]
+  }
+]

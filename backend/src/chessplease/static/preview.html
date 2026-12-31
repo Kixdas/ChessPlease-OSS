@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessPlease — Preview</title>
+  <link rel="icon" href="/static/knight-c.png">
+  <link rel="stylesheet" href="/static/review.css?v=board-replay">
+  <link rel="stylesheet" href="/static/preview.css?v=board-replay">
+  <script type="module" src="/static/preview.js?v=board-replay"></script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+</head>
+<body>
+  <main class="preview-shell">
+    <header class="preview-header">
+      <a class="brand" href="/waitlist" aria-label="ChessPlease waitlist"><img src="/static/knight-c.png" alt="">hessPlease</a>
+      <a class="button" href="/waitlist#join">Join the waitlist</a>
+    </header>
+    <aside class="preview-banner">
+      <strong>Read-only preview</strong>
+      <span>Click around with sample data.</span>
+      <p>At 100 signups, we’ll open free game review with move explanations early.</p>
+    </aside>
+    <div class="preview-layout">
+      <nav class="preview-nav" aria-label="Preview sections">
+        <a href="#home">Home</a>
+        <a href="#review">Analyze</a>
+        <a href="#stats">Stats</a>
+        <a href="#coach">Coach <small class="preview-badge">Beta</small></a>
+        <a href="#bot">Play bot</a>
+        <a href="#puzzles">Puzzles</a>
+        <a href="#daily-puzzle">Daily Puzzle</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#feed">Feed</a>
+        <a href="#saved-games">Saved games</a>
+        <a href="#settings">Settings</a>
+      </nav>
+      <div class="preview-content">
+        <section id="home" data-preview>
+          <h1>Your training</h1>
+          <div class="preview-card">
+            <h2>Daily plan</h2>
+            <label for="preview-progress">Today’s progress</label>
+            <progress id="preview-progress" value="2" max="9"></progress>
+            <dl class="preview-rows">
+              <div><dt>Tactics</dt><dd>2 / 6</dd></div>
+              <div><dt>Blunder Preventer</dt><dd>0 / 2</dd></div>
+              <div><dt>Advantage Capitalization</dt><dd>0 / 1</dd></div>
+            </dl>
+          </div>
+          <div class="preview-tiles">
+            <a class="preview-card" href="#daily-puzzle"><small>Daily Puzzle</small><h2>The first check matters</h2></a>
+            <a class="preview-card" href="#lessons"><small>Daily Lesson</small><h2>When the Greek Gift works</h2></a>
+          </div>
+        </section>
+        <section id="review" data-preview hidden>
+          <h1>Game review</h1>
+          <div class="preview-board-layout">
+            <div class="board" id="preview-review-board" aria-label="Sample game board"></div>
+            <div class="preview-card">
+              <h2>5… h6</h2>
+              <p class="preview-error">Blunder</p>
+              <h3>Move explanation</h3>
+              <p>White’s knight can take on f7 and fork the queen and rook. If Black’s king captures the knight, Bg6+ can draw it farther away, and White can take the queen down the open d-file.</p>
+              <h3>Sample continuation</h3>
+              <p class="preview-moves">6. Nxf7 Kxf7 7. Bg6+ Kxg6 8. Qxd8</p>
+              <details><summary>Show game moves</summary><p class="preview-moves">1. e4 d5 2. Nf3 dxe4 3. Ng5 Nf6 4. d3 exd3 5. Bxd3 h6 6. Nxf7 Kxf7 7. Bg6+ Kxg6 8. Qxd8</p></details>
+            </div>
+          </div>
+        </section>
+        <section id="stats" data-preview hidden>
+          <h1>Stats</h1>
+          <div class="preview-card">
+            <h2>Rapid report</h2>
+            <p class="muted">Sample profile · 50 games reviewed</p>
+            <dl class="preview-rows">
+              <div><dt>Win rate</dt><dd>54%</dd></div>
+              <div><dt>Average accuracy</dt><dd>76%</dd></div>
+              <div><dt>Missed forks</dt><dd>8 games</dd></div>
+              <div><dt>Most played opening</dt><dd>Scotch Game</dd></div>
+            </dl>
+            <a href="#lessons">See the lesson recommended for this profile →</a>
+          </div>
+        </section>
+        <section id="coach" data-preview hidden>
+          <h1>Coach <small class="preview-badge">Beta</small></h1>
+          <div class="preview-card">
+            <h2>ChessPlease Coach</h2>
+            <p>Coach uses your latest Stats report to pick up to three training priorities. Try positions from your games, then replay your move and the suggested alternative.</p>
+            <a href="#stats">View the sample report →</a>
+          </div>
+        </section>
+        <section id="bot" data-preview hidden>
+          <h1>Play bot</h1>
+          <div class="preview-card">
+            <h2>Practice at your level</h2>
+            <p>Choose a color and a level from 200 to 2400 in steps of 200. Ask for a hint, draw arrows or replay a move to read its grade and explanation.</p>
+            <a href="/waitlist#unlock">Enter the beta to play →</a>
+          </div>
+        </section>
+        <section id="puzzles" data-preview hidden>
+          <h1>Puzzles</h1>
+          <div class="preview-board-layout">
+            <div class="board" id="preview-puzzle-board" aria-label="Sample puzzle board"></div>
+            <div class="preview-card">
+              <h2>Retry a mistake</h2>
+              <p>White to move. Can you find a check that also attacks the queen?</p>
+              <details><summary>Show the answer</summary><p>Nf6+ checks the king on e8 and attacks the queen on h7.</p></details>
+              <button type="button" disabled>Play puzzle</button>
+            </div>
+          </div>
+        </section>
+        <section id="lessons" data-preview hidden>
+          <h1>Lessons <small class="preview-badge">Beta</small></h1>
+          <div class="preview-board-layout">
+            <div class="board" id="preview-lesson-board" aria-label="Sample Greek Gift position"></div>
+            <article class="preview-card"><small>Daily Lesson</small><h2>When the Greek Gift works</h2>
+              <p>Before sacrificing on h7, check how your knight and queen can join the attack and where the king could escape.</p>
+              <details><summary>Show the worked example</summary><p>After Bxh7+ Kxh7 Ng5+, the knight clears the way for the queen. If Black retreats with Kh8, White has Qh5+ Kg8 Qh7#. The knight protects the queen on h7.</p></details></article>
+          </div>
+        </section>
+        <section id="daily-puzzle" data-preview hidden>
+          <h1>Daily Puzzle</h1>
+          <div class="preview-board-layout">
+            <div class="board" id="preview-daily-board" aria-label="Sample Daily Puzzle position"></div>
+            <div class="preview-card">
+              <h2>The first check matters</h2>
+              <p class="muted">Sample position · Unrated</p>
+              <p>White to move. How can you draw the king away from e8?</p>
+              <details><summary>Show the first move</summary><p>Qxd7+ starts the attack. If the king takes on d7, Bf5+ keeps White’s attack going.</p></details>
+            </div>
+          </div>
+        </section>
+        <section id="feed" data-preview hidden>
+          <h1>ChessPlease Feed</h1>
+          <article class="preview-card">
+            <h2>Early release goal</h2>
+            <p>At 100 signups, we’ll open free game review with move explanations early.</p>
+            <a href="/waitlist#join">Join the waitlist →</a>
+          </article>
+        </section>
+        <section id="saved-games" data-preview hidden>
+          <h1>Saved games</h1>
+          <div class="preview-card">
+            <h2>Rapid collection</h2>
+            <dl class="preview-rows">
+              <div><dt>How the ICBM trap works</dt><dd><a href="#review">View sample review</a></dd></div>
+              <div><dt>Rook ending practice</dt><dd>Saved game</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section id="settings" data-preview hidden>
+          <h1>Settings</h1>
+          <div class="preview-tiles">
+            <article class="preview-card"><h2>Chess</h2>
+              <dl class="preview-rows"><div><dt>Main platform</dt><dd>Lichess</dd></div><div><dt>Preferred time control</dt><dd>Rapid</dd></div></dl></article>
+            <article class="preview-card"><h2>Personal</h2>
+              <dl class="preview-rows"><div><dt>Display name</dt><dd>Demo player</dd></div></dl></article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,462 @@
+[
+  {
+    "group": "King and pawn",
+    "title": "Win the opposition",
+    "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "line": "Kd6 Kf7 e6+ Kf6 e7 Kf7 Kd7 Kg6 e8=Q+",
+    "notes": {
+      "0": "Your king has reached the sixth rank ahead of a central pawn. Step aside while keeping the pawn protected. Leave the e-file open for its advance.",
+      "1": "Kd6 guards e5 and e6. The black king must give ground. Kf6 is the mirror idea.",
+      "4": "Now e7 travels under the king’s protection. Check where the defending king can go before pushing.",
+      "6": "Do not rush to promote into the black king. Walk to d7 to guard e8.",
+      "9": "The king built a bridge to the last square. Use the new queen to finish the game."
+    },
+    "course": "pawn-endings",
+    "key": "pawn-endings-3"
+  },
+  {
+    "group": "King and pawn",
+    "title": "Three against three",
+    "fen": "7k/ppp5/8/PPP5/8/8/5K2/8 w - - 0 1",
+    "line": "b6 axb6 c6 bxc6 a6 Kg7 a7 Kf6 a8=Q",
+    "notes": {
+      "0": "Three pawns each. Black’s king is too far away. Offer the middle pawn to force one outside defender off its file.",
+      "2": "The a-file is clear of black pawns, but b7 still controls a6. Offer c6 to draw that pawn away. Against …cxb6, use a6 instead.",
+      "4": "Now the a-pawn can run. Count both promotion races before using this trick in a game.",
+      "9": "The new queen can stop Black’s pawns. Watch their promotion squares."
+    },
+    "course": "pawn-endings",
+    "key": "pawn-endings-4"
+  },
+  {
+    "group": "King and pawn",
+    "title": "Block the rook pawn",
+    "fen": "7k/8/8/8/8/p1K5/8/8 w - - 0 1",
+    "line": "Kb3 a2 Kxa2",
+    "notes": {
+      "0": "A rook pawn gives its defender a corner to hide in. Black needs only two pushes. Get inside the square of the pawn in one move.",
+      "1": "Kb3 reaches a2. If the pawn waits, Kxa3 is available. Either way the distant black king cannot protect it.",
+      "3": "Bare kings. The same race can be lost if you take one sideways step too many."
+    },
+    "draw": true,
+    "course": "pawn-endings",
+    "key": "pawn-endings-1"
+  },
+  {
+    "group": "King and pawn",
+    "title": "Draw • Invite the final check",
+    "fen": "8/8/8/8/8/3kp3/8/2K5 w - - 0 1",
+    "line": "Kd1 e2+ Ke1 Ke3",
+    "notes": {
+      "0": "Black is two moves from promotion. Step into opposition, directly across from the king. Force the pawn to give check as it reaches the second rank.",
+      "1": "If Black retreats, stay in front of the pawn. If Black pushes, move to its promotion square.",
+      "3": "Your king blocks e1. Now …Ke3 would protect e2, but what legal move would you have?",
+      "4": "Stalemate. The pawn covers d1 and f1. The king covers d2, e2 and f2. White is not in check."
+    },
+    "draw": true,
+    "course": "pawn-endings",
+    "key": "pawn-endings-2"
+  },
+  {
+    "group": "Checkmate patterns",
+    "title": "Queen and king • Build a box",
+    "fen": "7k/8/4K3/8/8/8/8/3Q4 w - - 0 1",
+    "line": "Kf7 Kh7 Qh1#",
+    "notes": {
+      "0": "A queen can fence off an edge by herself. Bring your king close enough to seal the g-file exits. Leave the defender a move.",
+      "1": "The king now controls g8, g7 and g6. If you take away h7 as well without checking, it is stalemate.",
+      "3": "Check along the edge from a safe distance. Your king does the rest."
+    },
+    "mate": true,
+    "practice": "7k/8/8/8/3K4/8/8/2Q5 w - - 0 1",
+    "course": "mating-endings",
+    "key": "mating-endings-2"
+  },
+  {
+    "group": "Checkmate patterns",
+    "title": "Two rooks • The ladder",
+    "fen": "7k/8/8/8/8/1R6/R7/7K w - - 0 1",
+    "line": "Ra7 Kg8 Rb8#",
+    "notes": {
+      "0": "One rook builds a wall while the other gives check. Keep the rooks on different files so neither blocks its partner.",
+      "1": "The seventh rank is sealed. The king has to stay on the back rank.",
+      "3": "The b-rook checks across the eighth rank. If the king approaches a rook in practice, swing it to the far side."
+    },
+    "mate": true,
+    "practice": "8/8/5k2/8/8/1R6/R7/7K w - - 0 1",
+    "course": "mating-endings",
+    "key": "mating-endings-1"
+  },
+  {
+    "group": "Checkmate patterns",
+    "title": "Rook and king • Take the last file",
+    "fen": "7k/8/5K2/8/8/8/6R1/8 w - - 0 1",
+    "line": "Kf7 Kh7 Rh2#",
+    "notes": {
+      "0": "The rook cuts off the g-file. Move your king up to cover the squares the rook will leave behind.",
+      "1": "Kf7 protects g6, g7 and g8. The enemy king can only step to h7.",
+      "3": "The rook checks from h2. In practice shrink the box one rank or file at a time and keep your rook out of reach."
+    },
+    "mate": true,
+    "practice": "8/6k1/8/4K3/8/8/R7/8 w - - 0 1",
+    "course": "mating-endings",
+    "key": "mating-endings-3"
+  },
+  {
+    "group": "Checkmate patterns",
+    "title": "Two bishops • Close both diagonals",
+    "fen": "7k/8/5K2/8/8/8/8/2BB4 w - - 0 1",
+    "line": "Kf7 Kh7 Bc2+ Kh8 Bb2#",
+    "notes": {
+      "0": "The bishops cover different colors. Use your king to fence off the g-file and leave h7 as the only exit.",
+      "2": "Force the king back with the light-squared bishop. Trace c2–d3–e4–f5–g6–h7.",
+      "4": "The first bishop covers h7. Which diagonal can the dark-squared bishop use to reach h8?",
+      "5": "The bishops cover h7 and h8. The king covers g7 and g8."
+    },
+    "mate": true,
+    "course": "mating-endings",
+    "key": "mating-endings-4"
+  },
+  {
+    "group": "Bishops and pawns",
+    "title": "Win • Clear the promotion square",
+    "fen": "3b4/3P3k/3K4/2B5/8/8/8/8 w - - 0 1",
+    "line": "Kc6 Kg7 Kb7 Kf7 Kc8 Bf6 Bb6 Ke6 Bd8 Bxd8 Kxd8 Kf5 Ke7",
+    "notes": {
+      "0": "The black bishop blocks the pawn. Your king can attack the blockader from c8, then your bishop can challenge it on the promotion square.",
+      "5": "Kc8 protects d7 and attacks d8. Once the bishop moves away, check whether it still controls d8.",
+      "7": "Bb6 prepares Bd8. The king is near enough to take back.",
+      "10": "Recapture with your king. Black’s king cannot get to the pawn in time.",
+      "13": "The king clears d8 while still guarding it. Notice how the bishop exchange removed the last obstacle."
+    },
+    "course": "bishop-endings",
+    "key": "bishop-endings-2"
+  },
+  {
+    "group": "Bishops and pawns",
+    "title": "Draw • Give up the bishop",
+    "fen": "8/8/6b1/8/8/1B6/2p1k3/7K w - - 0 1",
+    "line": "Bxc2",
+    "notes": {
+      "0": "Black threatens to promote. The pawn looks protected, but ask what material would remain if you gave up your bishop for it.",
+      "1": "Both bishops are on light squares. Neither side can deliver checkmate. The pawn was the last winning chance."
+    },
+    "draw": true,
+    "course": "bishop-endings",
+    "key": "bishop-endings-1"
+  },
+  {
+    "group": "Rook and bishop vs rook",
+    "title": "Win • The Philidor position",
+    "fen": "3rk3/R7/4K3/8/2B5/8/8/8 w - - 0 1",
+    "line": "Rh7 Kf8 Rh8+ Kg7 Rxd8 Kg6 Rd5 Kg7 Rg5+ Kh7 Kf6 Kh6 Rc5 Kh7 Rh5#",
+    "notes": {
+      "0": "Many rook and bishop versus rook endings are drawn. This particular edge position wins. Your king seals d7, e7 and f7, and the bishop covers f7 and g8. Switch the rook to the other wing.",
+      "1": "Rh7 threatens Rh8. Watch the alignment if the king moves in front of its own rook.",
+      "3": "The king on f8 shields the rook on d8. Check along the rank to skewer them.",
+      "5": "After …Kg7 the rook falls. Other defenses need different replies. Use the king and bishop to build a smaller box.",
+      "11": "Your king guards g5, g6 and g7. Slide the rook away from the king while keeping it on the fifth rank.",
+      "15": "The rook seals the h-file. The bishop takes away g8."
+    },
+    "mate": true,
+    "course": "philidor-ending",
+    "key": "philidor-ending-3"
+  },
+  {
+    "group": "English • Reversed Sicilian",
+    "title": "Your fianchetto and f4 plan",
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq - 0 3",
+    "line": "Nc6 Bg2 Bc5 e3 d6 Nge2 O-O O-O Re8 h3 a6 Kh2 Ba7 f4",
+    "notes": {
+      "0": "Your position after 3.g3. Black moves first. This is a plan against …Nc6 and …Bc5. If Black breaks with …d5, deal with the center first.",
+      "2": "Bg2 looks toward b7 and supports the fight for d5. Keep the f-pawn free by developing the knight via e2.",
+      "4": "e3 frees e2 and supports d4. The d2-pawn still protects e3.",
+      "6": "Nge2 means the g-knight moves. The c3-knight stays in place and the bishop keeps its diagonal.",
+      "8": "Castle first. With the bishop on c5 aiming through d4 and e3 toward f2 and g1, check the diagonal before moving pawns.",
+      "10": "h3 creates a square for the king. Only spend this tempo when Black cannot punish you in the center.",
+      "12": "Kh2 steps off the c5–g1 diagonal. It is the f-pawn that can become pinned if e3 clears. The bishop on g2 is not pinned to the pawn.",
+      "14": "f4 challenges e5 and opens attacking chances against Black’s king. After …exf4 consider recapturing with a pawn. If the center opens against you, pause the attack."
+    },
+    "side": "w",
+    "opening": true,
+    "setup": "c4 e5 Nc3 Nf6 g3",
+    "course": "english-repertoire",
+    "key": "english-repertoire-1"
+  },
+  {
+    "group": "English • Reversed Sicilian",
+    "title": "Trap • Deflect the knight",
+    "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2P5/2N2NP1/PP1PPPBP/R1BQ1RK1 b - - 6 6",
+    "line": "a6 Nxe5 Nxe5 d4 Ba7 dxe5",
+    "notes": {
+      "0": "This branch uses Nf3. Black has developed the bishop to c5, where a d-pawn push could hit it. Look for a way to put another target on e5.",
+      "1": "…a6 spends a tempo. The d-pawn has not reached d6 to help defend e5.",
+      "2": "Nxe5 temporarily offers the knight. Calculate the fork before making this capture.",
+      "4": "d4 hits the bishop on c5 and knight on e5. The queen on d1 supports the pawn.",
+      "6": "White gets the piece back with an extra pawn in this line. With a black pawn already on d6, the same fork is less profitable."
+    },
+    "side": "w",
+    "opening": true,
+    "setup": "c4 e5 Nc3 Nf6 g3 Nc6 Bg2 Bc5 Nf3 O-O O-O",
+    "trap": 0,
+    "course": "english-repertoire",
+    "key": "english-repertoire-4"
+  },
+  {
+    "group": "English • Reversed Sicilian",
+    "title": "Warning • When f4 opens e3",
+    "fen": "4rrk1/pppq1ppp/2np1n2/2b1p2b/2P5/2NPP1PP/PP2NPBK/R1BQ1R2 w - - 5 11",
+    "line": "f4 exf4 Rxf4 Bxe3 Bxe3 Rxe3",
+    "notes": {
+      "0": "Compare this position to your first plan. Moving the d-pawn to d3 left e3 undefended by pawns after f4. Black’s rook is already on e8. Play through the tempting mistake before choosing a safer plan.",
+      "2": "…exf4 clears the e-file. Now the rook on e8 backs up the bishop’s attack on e3.",
+      "4": "The bishop takes on e3. Recapturing trades bishops but loses a pawn and allows an active rook.",
+      "6": "Black has invaded. Before f4 consider defending e3 or changing the center with d4. Use free play to compare your options."
+    },
+    "side": "w",
+    "opening": true,
+    "setup": "c4 e5 Nc3 Nf6 g3 Bc5 Bg2 Nc6 e3 d6 Nge2 Bg4 h3 Bh5 d3 O-O O-O Qd7 Kh2 Rae8",
+    "trap": 0,
+    "course": "english-repertoire",
+    "key": "english-repertoire-5",
+    "warning": true
+  },
+  {
+    "group": "Accelerated Dragon • Sicilian",
+    "title": "Save a tempo for …d5",
+    "fen": "r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+    "line": "g6 Nc3 Bg7 Be3 Nf6 f3 O-O Qd2 d5 O-O-O dxe4 Nxc6 Qxd2+ Bxd2 bxc6",
+    "notes": {
+      "0": "Against the Open Sicilian, fianchetto before playing …d6. The option to go directly from d7 to d5 gives the Accelerated Dragon its name.",
+      "3": "The bishop points at d4. …Nf6 adds pressure to e4. If White plays c4 instead of Nc3, the Maróczy Bind makes …d5 harder.",
+      "7": "Both sides want king safety. White has spent time on f3 and Qd2. Calculate a central break now.",
+      "9": "…d5 challenges the center in one move. White may castle long instead of taking.",
+      "12": "The knight leaves d4. The queens now face each other on the d-file, so check first.",
+      "15": "After the queen trade recover the knight on c6. The g7-bishop has open lines."
+    },
+    "side": "b",
+    "opening": true,
+    "setup": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4",
+    "course": "dragon-repertoire",
+    "key": "dragon-repertoire-1"
+  },
+  {
+    "group": "Accelerated Dragon • Sicilian",
+    "title": "Trap • A fork that fails",
+    "fen": "r1bqk2r/pp1pppbp/2n2np1/8/2BNP3/2N1B3/PPP2PPP/R2QK2R b KQkq - 5 7",
+    "line": "O-O Bb3 a5 O-O a4",
+    "notes": {
+      "0": "The tempting …Nxe4? Nxe4 d5 appears to fork bishop and knight. White can play Bb5, pinning the c6-knight to the king on e8. Avoid the premature sacrifice.",
+      "1": "Castle to take the king off the diagonal and connect the rook to the center.",
+      "3": "…a5 gains space with tempo in mind. Check whether the bishop can retreat, and remember that White can stop the pawn with a4.",
+      "5": "…a4 attacks the bishop. It can retreat to c4. Black gains space, but White can save the bishop."
+    },
+    "side": "b",
+    "opening": true,
+    "setup": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4",
+    "trap": 0,
+    "trapMove": "Nxe4",
+    "course": "dragon-repertoire",
+    "key": "dragon-repertoire-2"
+  },
+  {
+    "group": "Leningrad Dutch • Against d4",
+    "title": "Prepare the central break",
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "line": "f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 b3 e5",
+    "notes": {
+      "0": "…f5 grabs e4 but weakens the diagonal to your king. Develop and castle before extending the attack.",
+      "3": "…Nf6 controls e4 and prepares the kingside fianchetto.",
+      "7": "The bishop on g7 looks toward the center. Castle before opening lines.",
+      "11": "…d6 supports the e5 break. White may try to push d5 first.",
+      "13": "…Qe8 adds a defender to e5 and can later swing toward the kingside.",
+      "15": "Strike with …e5. After dxe5, check …dxe5 and count attackers before committing to a pawn storm."
+    },
+    "side": "b",
+    "opening": true,
+    "setup": "d4",
+    "course": "dutch-repertoire",
+    "key": "dutch-repertoire-1"
+  },
+  {
+    "group": "Leningrad Dutch • Against d4",
+    "title": "Trap • Fork on e4",
+    "fen": "rnb1qrk1/ppp1p1bp/3p1np1/5p2/2PP4/1PNBPN2/P4PPP/R1BQ1RK1 b - - 0 8",
+    "line": "e5 Bb2 e4 Be2 exf3 Bxf3",
+    "notes": {
+      "0": "White’s bishop and knight sit on d3 and f3. A black pawn on e4 would attack both. Start by putting the pawn on e5.",
+      "2": "White ignored the threat with Bb2. Your f5-pawn protects e4.",
+      "3": "The fork forces White to deal with two attacks. Check if White has a forcing move before collecting a piece.",
+      "6": "Black traded the e-pawn for a knight. Remember the geometry even if White develops in another order."
+    },
+    "side": "b",
+    "opening": true,
+    "setup": "d4 f5 Nf3 Nf6 e3 g6 Bd3 Bg7 O-O O-O c4 d6 Nc3 Qe8 b3",
+    "trap": 1,
+    "course": "dutch-repertoire",
+    "key": "dutch-repertoire-2"
+  },
+  {
+    "group": "Leningrad Dutch • Against d4",
+    "title": "Warning • The poisoned bishop",
+    "fen": "rnbqkbnr/ppppp3/7p/6p1/3P1p2/4P1B1/PPP2PPP/RN1QKBNR b KQkq - 0 5",
+    "line": "fxg3 Qh5#",
+    "notes": {
+      "0": "See why chasing the bishop can be dangerous. Black has weakened f7 and moved the g-pawn. This is a warning line. Replay the mistake once to remember the punishment.",
+      "1": "…fxg3 takes the bait. Trace h5–g6–f7–e8. Black has no blocker and the king has no exit.",
+      "2": "Checkmate. Against 2.Bg5, develop with …Nf6 instead of chasing the bishop with both wing pawns."
+    },
+    "side": "b",
+    "opening": true,
+    "setup": "d4 f5 Bg5 h6 Bh4 g5 Bg3 f4 e3",
+    "trap": 0,
+    "course": "dutch-repertoire",
+    "key": "dutch-repertoire-4",
+    "warning": true
+  },
+  {
+    "group": "English • Reversed Sicilian",
+    "setup": "c4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 e3 d6 Nge2 Be6",
+    "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/2P5/2N1P1P1/PP1PNPBP/R1BQK2R w KQkq - 2 7",
+    "line": "d4 Bxc4 dxc5 O-O cxd6 cxd6 b3",
+    "opening": true,
+    "side": "w",
+    "title": "The double attack on move seven",
+    "notes": {
+      "0": "Two bishops line up on c5 and e6. Strike before Black castles.",
+      "1": "The bishop on c5 must reckon with d5, a fork on c6 and e6.",
+      "2": "The bishop on c4 took a pawn. Which bishop can you take in return?",
+      "3": "The d-pawn takes a bishop and attacks d6.",
+      "7": "The b-pawn chases the remaining bishop. Castle next."
+    },
+    "course": "english-repertoire",
+    "key": "english-repertoire-2"
+  },
+  {
+    "group": "English • Reversed Sicilian",
+    "setup": "c4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 e3 d6 Nge2 Be6",
+    "fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/2P5/2N1P1P1/PP1PNPBP/R1BQK2R w KQkq - 2 7",
+    "line": "d4 Bb6 d5 Bd7 dxc6",
+    "opening": true,
+    "side": "w",
+    "title": "The bishop retreats",
+    "notes": {
+      "0": "Recognize the same setup with a different reply.",
+      "2": "The bishop moved, but the knight and the second bishop are still a fork apart.",
+      "5": "Even if Black takes back on c6, White has traded a pawn for a knight."
+    },
+    "course": "english-repertoire",
+    "key": "english-repertoire-3"
+  },
+  {
+    "group": "Accelerated Dragon • Sicilian",
+    "setup": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4",
+    "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R b KQkq - 0 5",
+    "line": "Bg7 Be3 Nf6 Nc3 O-O",
+    "opening": true,
+    "side": "b",
+    "title": "Facing the Maróczy Bind",
+    "notes": {
+      "0": "White has c4 and e4 controlling d5. Develop before challenging that grip.",
+      "3": "Attack e4 with tempo. White can add a defender on c3.",
+      "5": "The king is safe. Prepare …d6 and pressure on the c-file."
+    },
+    "course": "dragon-repertoire",
+    "key": "dragon-repertoire-3"
+  },
+  {
+    "group": "Leningrad Dutch • Against d4",
+    "setup": "d4 f5 Bg5",
+    "fen": "rnbqkbnr/ppppp1pp/8/5pB1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+    "line": "Nf6 Bxf6 exf6",
+    "opening": true,
+    "side": "b",
+    "title": "Meet an early Bg5",
+    "notes": {
+      "0": "Develop before chasing the bishop. White can give up the bishop for your knight.",
+      "3": "The doubled pawns control e5 and e4. The e-file is open for your rook after castling."
+    },
+    "course": "dutch-repertoire",
+    "key": "dutch-repertoire-3"
+  },
+  {
+    "group": "Rook and bishop vs rook",
+    "title": "Finish • Close the last file",
+    "fen": "8/7k/4K3/6R1/2B5/8/8/8 w - - 5 6",
+    "line": "Kf6 Kh6 Rc5 Kh7 Rh5#",
+    "notes": {
+      "0": "Use the king to take away the g-file, then set up a rook check along the h-file.",
+      "1": "Your king guards g5, g6 and g7. Slide the rook away from the king while keeping it on the fifth rank.",
+      "5": "The rook seals the h-file. The bishop takes away g8."
+    },
+    "mate": true,
+    "course": "philidor-ending",
+    "key": "philidor-ending-1"
+  },
+  {
+    "group": "Rook and bishop vs rook",
+    "title": "Skewer • Win the rook first",
+    "fen": "3r1k2/7R/4K3/8/2B5/8/8/8 w - - 2 2",
+    "line": "Rh8+ Kg7 Rxd8 Kg6 Rd5 Kg7 Rg5+ Kh7 Kf6 Kh6 Rc5 Kh7 Rh5#",
+    "notes": {
+      "0": "Black has stepped in front of the rook. Line up both targets and give check.",
+      "1": "The king on f8 shields the rook on d8. Check along the rank to skewer them.",
+      "3": "After …Kg7 the rook falls. Other defenses need different replies. Use the king and bishop to build a smaller box.",
+      "9": "Your king guards g5, g6 and g7. Slide the rook away from the king while keeping it on the fifth rank.",
+      "13": "The rook seals the h-file. The bishop takes away g8."
+    },
+    "mate": true,
+    "course": "philidor-ending",
+    "key": "philidor-ending-2"
+  },
+  {
+    "course": "knight-rescue",
+    "key": "knight-rescue-0",
+    "group": "Knight endings • Save a draw or win the race",
+    "title": "Fork to draw",
+    "fen": "7k/8/8/4N3/7r/8/8/K7 w - - 0 1",
+    "line": "Ng6+ Kg7 Nxh4",
+    "draw": true,
+    "notes": {
+      "0": "Find a check that attacks the rook too.",
+      "3": "The king must move. Taking the rook leaves insufficient material for mate."
+    }
+  },
+  {
+    "course": "knight-rescue",
+    "key": "knight-rescue-1",
+    "group": "Knight endings • Save a draw or win the race",
+    "title": "Fork to promote",
+    "fen": "7k/8/P7/4N3/7r/8/8/K7 w - - 0 1",
+    "line": "Ng6+ Kg7 Nxh4 Kf6 a7",
+    "draw": false,
+    "notes": {
+      "0": "Find a check that attacks the rook too.",
+      "3": "The fork clears the rook from the race. The king cannot catch the a-pawn."
+    }
+  },
+  {
+    "course": "paired-passers",
+    "key": "paired-passers-0",
+    "group": "Two passers against a rook",
+    "title": "Queenside race",
+    "fen": "r7/7k/1PP5/8/8/8/4K3/8 w - - 0 1",
+    "line": "b7 Rb8 c7 Rxb7 c8=Q",
+    "notes": {
+      "0": "Watch the rook try to stop both pawns.",
+      "5": "After the rook blocks the b-pawn, c7 attacks the rook on b8. Taking one pawn lets the other queen. The example ends with queen against rook, so you still need to convert."
+    }
+  },
+  {
+    "course": "paired-passers",
+    "key": "paired-passers-1",
+    "group": "Two passers against a rook",
+    "title": "Kingside race",
+    "fen": "7r/k7/5PP1/8/8/8/4K3/8 w - - 0 1",
+    "line": "g7 Rg8 f7 Rxg7 f8=Q",
+    "notes": {
+      "0": "Reverse the pattern. Hit the rook twice, then promote.",
+      "5": "Each pawn attacked the rook in turn. When the rook captured, it left the other promotion square unguarded."
+    }
+  }
+]

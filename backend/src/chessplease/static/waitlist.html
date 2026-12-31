@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessPlease — Join the waitlist</title>
+  <meta name="description" content="Try Morphy’s mate in two. Join the ChessPlease waitlist for game reviews that explain your mistakes and help you practice them.">
+  <link rel="icon" href="/static/knight-c.png">
+  <link rel="stylesheet" href="/static/review.css">
+  <link rel="stylesheet" href="/static/waitlist.css">
+  <script type="module" src="/static/waitlist.js"></script>
+  <link rel="stylesheet" href="/static/brand.css?v=studio2">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/waitlist" aria-label="ChessPlease"><img class="brand-knight" src="/static/knight-c.png" alt="">hessPlease</a>
+    <nav aria-label="Early access">
+      <a href="/preview">Preview</a>
+      <a href="/preview#review">Analyze</a>
+      <a href="/preview#stats">Stats</a>
+      <a href="/preview#coach">Coach</a>
+      <a href="/preview#bot">Play bot</a>
+      <a href="/preview#puzzles">Puzzles</a>
+      <a href="/preview#lessons">Lessons</a>
+      <a href="/preview#feed">Feed</a>
+      <a href="#unlock" class="button secondary">Enter beta</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <span class="site-kicker">Early access</span>
+      <h1>See the move.<br><em>Learn why.</em></h1>
+      <p>Review your Chess.com or Lichess games for free. Find the turning point, see why a move worked, and play the position again.</p>
+      <form id="join" method="post" action="/api/waitlist/join">
+        <label for="email">Email address</label>
+        <div class="fields">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <label class="age"><input type="checkbox" name="age_confirmed" required> I’m 13 or older.</label>
+        <p role="status"></p>
+      </form>
+      <p class="early-release">At <strong>100 signups</strong>, we’ll open free game review with move explanations early.</p>
+    </section>
+    <section class="demo" aria-labelledby="challenge">
+      <div class="match">Morphy’s Opera Game · Paris, 1858</div>
+      <h2 id="challenge">White to move · Mate in two</h2>
+      <div id="demo-board" class="board"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <div class="controls">
+        <button class="secondary" id="previous">← Back</button>
+        <button class="text-button" id="hint">Hint</button>
+        <button id="advance">Show move →</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <details>
+      <summary>Have a beta password?</summary>
+      <form id="unlock" method="post" action="/api/waitlist/unlock">
+        <label for="beta-password">Beta password</label>
+        <div class="fields">
+          <input type="password" id="beta-password" name="password" autocomplete="current-password" maxlength="256" required>
+          <button type="submit">Enter beta</button>
+        </div>
+        <p role="status"></p>
+      </form>
+    </details>
+    <nav aria-label="Legal"><a href="/privacy">Privacy Policy</a> <a href="/terms">Terms of Service</a></nav>
+  </footer>
+</body>
+</html>
