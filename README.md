@@ -1,8 +1,32 @@
 # ChessPlease
 
-ChessPlease is a chess coaching project for competitive K–12 players. The goal is to turn a player's own games into lessons they can understand, replay, and eventually practice. After a game, a player should be able to spot the turning point, understand why a move mattered, try a stronger move, and build a practice plan from recurring patterns.
+[![Tests](https://github.com/Kixdas/ChessPlease-OSS/actions/workflows/tests.yml/badge.svg)](https://github.com/Kixdas/ChessPlease-OSS/actions/workflows/tests.yml)
 
-Stockfish supplies the evaluations and candidate lines. The backend checks legal moves and tactical evidence before the review explains a position. The current coach uses rules and templates. The eventual interactive AI coach would use the same verified analysis to answer follow-up questions.
+**Find the turning point in a chess game, understand the tactic and practice it on the board.**
+
+[Explore the live demo](https://chessplease.org/preview#review) · [Run locally](#install) · [Contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/Kixdas/ChessPlease-OSS/labels/good%20first%20issue)
+
+The demo uses sample positions and needs no account. It is read-only. Run the app locally to analyze your own games.
+
+## Review a game
+
+Why might moving a pawn to h6 lose a rook? Step through the [sample review](https://chessplease.org/preview#review) and look for the knight fork on f7. ChessPlease uses Stockfish to evaluate moves and checks the lines with chess rules before explaining them.
+
+![Sample game review showing the board and explanation of the knight fork](docs/review.png)
+
+## Practice the idea
+
+In the [Greek Gift lesson](https://chessplease.org/preview#lessons), look for a way to bring the queen and knight into the attack before sacrificing a bishop. The full app lets you compare moves, try alternatives and play out endings against Stockfish.
+
+![Greek Gift lesson showing the attacking pieces and the bishop sacrifice](docs/lessons.png)
+
+- **Analyze** a PGN or FEN, replay variations and retry mistakes.
+- **Train** with opening trees, spaced recall, endgame challenges and a practice bot.
+- **Track progress** with saved games, reports and personalized recommendations when accounts are enabled.
+
+## Help improve ChessPlease
+
+Try [a starter issue](https://github.com/Kixdas/ChessPlease-OSS/labels/good%20first%20issue), report a confusing explanation with an anonymous position or suggest a better lesson. The [contribution guide](CONTRIBUTING.md) covers setup, tests and pull requests.
 
 ## License and distribution
 
