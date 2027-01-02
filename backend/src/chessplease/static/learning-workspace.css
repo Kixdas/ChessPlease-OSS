@@ -53,6 +53,7 @@
 .lesson-filter select { width: auto; font-size: .88rem; }
 #lesson-filter-empty { margin-top: 16px; }
 .lesson-search { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
+#lesson-search-count { margin: 0; align-self: center; white-space: nowrap; }
 #lesson-search {
   min-width: 0; flex: 1; min-height: 44px; padding: 8px 12px;
   font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
