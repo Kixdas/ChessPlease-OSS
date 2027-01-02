@@ -120,6 +120,11 @@ function control(text, action, pressed) {
   return button;
 }
 
+export function matchCountLabel(count) {
+  if (count === 0) return "";
+  return count === 1 ? "1 lesson" : `${count} lessons`;
+}
+
 export function matchesLesson(lesson, text) {
   const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "")
     .toLowerCase().replace(/[’']/g, "").replace(/[-_]/g, " ");
@@ -188,6 +193,7 @@ function connectLessons(currentAccount) {
   const flip = el("lesson-flip");
   const filter = el("lesson-filter");
   const search = el("lesson-search");
+  const searchCount = el("lesson-search-count");
   const clearFilters = el("lesson-clear");
   const isFlipped = () => {
     const stage = view?.fromGame || view?.stage;
@@ -743,6 +749,9 @@ function connectLessons(currentAccount) {
       (filter.value === "all" || (item.step >= item.total) === (filter.value === "complete")) &&
       (!query || matchesLesson(item, query)));
     el("lesson-filter-empty").hidden = filtered.length > 0;
+    const countText = matchCountLabel(filtered.length);
+    if (searchCount.textContent !== countText) searchCount.textContent = countText;
+    searchCount.hidden = !countText;
     el("lesson-cards").replaceChildren(...filtered.map(item => lessonCard(item, "", open, prefetch)));
   }
 

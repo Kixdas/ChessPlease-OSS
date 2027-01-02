@@ -4,7 +4,7 @@ import test from "node:test";
 import { boardReferences } from "../src/chessplease/static/board-annotations.js";
 import { Chess } from "../src/chessplease/static/chess-rules-1.4.0.js";
 import { mergeReportHistory } from "../src/chessplease/static/coach-profile.js";
-import { conversionResult, lessonBranch, lessonReferenceLines, matchesLesson } from "../src/chessplease/static/learning-workspace.js";
+import { conversionResult, lessonBranch, lessonReferenceLines, matchCountLabel, matchesLesson } from "../src/chessplease/static/learning-workspace.js";
 import { referencePath } from "../src/chessplease/static/reference-path.js";
 
 const practical = JSON.parse(await readFile(new URL("../src/chessplease/data/lesson-practical-play.json", import.meta.url)));
@@ -101,4 +101,21 @@ test("lesson search handles accents, punctuation and multiple words in any order
   assert.ok(matchesLesson(opening, "gambit queen's"));
   assert.ok(matchesLesson(opening, "queens-gambit"));
   assert.ok(!matchesLesson(study, "reti fork"));
+});
+
+test("lesson search match count covers zero, one and several results without duplicating the empty message", async () => {
+  assert.equal(matchCountLabel(0), "");
+  assert.equal(matchCountLabel(1), "1 lesson");
+  assert.equal(matchCountLabel(4), "4 lessons");
+  const html = await readFile(new URL("../src/chessplease/static/review.html", import.meta.url), "utf8");
+  const source = await readFile(new URL("../src/chessplease/static/learning-workspace.js", import.meta.url), "utf8");
+  const search = html.slice(html.indexOf('<div class="lesson-search">'), html.indexOf('<div id="lesson-categories"'));
+  assert.match(search, /<p id="lesson-search-count"[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(html, /<p id="lesson-filter-empty" class="muted" role="status" hidden>No lessons match these filters\.<\/p>/);
+  const results = source.slice(source.indexOf("function drawResults()"), source.indexOf("function drawLibrary()"));
+  assert.match(results, /matchCountLabel\(filtered\.length\)/);
+  assert.match(results, /searchCount\.hidden = !countText/);
+  assert.match(results, /if \(searchCount\.textContent !== countText\) searchCount\.textContent = countText/);
+  assert.match(source, /search\.addEventListener\("input", drawResults\)/);
+  assert.match(source, /clearFilters\.addEventListener\("click"/);
 });
